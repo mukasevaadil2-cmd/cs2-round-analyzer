@@ -1,0 +1,14 @@
+{
+  "map": "de_mirage",
+  "source_demo": "aurora-vs-spirit-m1-mirage.dem",
+  "rounds": [
+    {
+      "round": 2,
+      "file": "round_2.json",
+      "duration": 130.69,
+      "events": 10,
+      "has_plant": true
+    }
+  ],
+  "default_round": 2
+}

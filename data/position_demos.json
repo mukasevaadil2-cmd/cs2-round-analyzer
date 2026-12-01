@@ -1,0 +1,66 @@
+[
+  {
+    "file": "vitality-vs-fut-m1-mirage.dem",
+    "split": "train",
+    "sha256": "0018a3e5b214c682c606b6ece03d2dbd07ebef5e7ead5e8227996f5856f73224",
+    "matches_reference": true,
+    "states": 379,
+    "rounds": 22
+  },
+  {
+    "file": "aurora-vs-spirit-m1-mirage.dem",
+    "split": "test",
+    "sha256": "17accc02fe6ec2727063ba225593cab0efbf096033bb84e1f81c77173317eff7",
+    "matches_reference": true,
+    "states": 408,
+    "rounds": 22
+  },
+  {
+    "file": "vitality-vs-natus-vincere-m2-mirage.dem",
+    "split": "train",
+    "sha256": "2cfa3c32e79451075651c712d37fe6b1b723b8e17f0ff54bc10e9a44d333c2d6",
+    "matches_reference": true,
+    "states": 412,
+    "rounds": 22
+  },
+  {
+    "file": "spirit-vs-furia-m3-mirage.dem",
+    "split": "test",
+    "sha256": "a97332744b47f84c2df2012bb51e5e61e24080b4f73bba014e551d1adac63e82",
+    "matches_reference": false,
+    "states": 332,
+    "rounds": 21
+  },
+  {
+    "file": "natus-vincere-vs-falcons-m2-mirage.dem",
+    "split": "train",
+    "sha256": "c1470a95f0203eb33c275fa19f6dd34eb7f639bd5bfb470f51ae116edca70852",
+    "matches_reference": true,
+    "states": 420,
+    "rounds": 24
+  },
+  {
+    "file": "mouz-vs-furia-m2-mirage.dem",
+    "split": "test",
+    "sha256": "f61b5098c80d0256439ba920678482dd404cd655eb8bd35dd9937c7925f2b1a7",
+    "matches_reference": false,
+    "states": 630,
+    "rounds": 35
+  },
+  {
+    "file": "the-mongolz-vs-mouz-m2-mirage.dem",
+    "split": "train",
+    "sha256": "f040ec75c8e543c1d8bcb87f5c5fe9cac986704cac5c5e351563ba2aba50e2d4",
+    "matches_reference": true,
+    "states": 373,
+    "rounds": 22
+  },
+  {
+    "file": "spirit-vs-mouz-m3-mirage.dem",
+    "split": "train",
+    "sha256": "ff69b0e6a65cfb9454323c96f75dcb1d1e7dc3a38e00d29c2fe5c6eee4d5419f",
+    "matches_reference": true,
+    "states": 554,
+    "rounds": 30
+  }
+]

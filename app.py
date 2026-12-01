@@ -26,14 +26,30 @@ st.markdown("""
 </style>
 """, unsafe_allow_html=True)
 
-replay_folder = folder / "data" / "local_replays"
-index_file = replay_folder / "index.json"
+replay_root = folder / "data" / "local_replays"
+sample_root = folder / "data" / "sample_replay"
+replay_sources = []
+for source in [sample_root, replay_root, *sorted(replay_root.glob("*/"))]:
+    if (source / "radar.png").exists() and ((source / "index.json").exists()
+                                           or (source / "replay.json").exists()):
+        if source == sample_root:
+            label = "Демонстрационный раунд · Aurora — Spirit"
+        elif source == replay_root:
+            label = "Исходная локальная демка"
+        else:
+            label = source.name
+        index_path = source / "index.json"
+        if source not in (sample_root, replay_root) and index_path.exists():
+            label = json.loads(index_path.read_text(encoding="utf-8")).get("source_demo", label)
+        replay_sources.append((label, source))
 
 
 @st.cache_data(show_spinner="Считаем прогнозы по раундам...")
-def load_match(index_updated, model_updated):
+def load_match(replay_dir, index_updated, model_updated, model_file):
+    replay_folder = Path(replay_dir)
+    index_file = replay_folder / "index.json"
     index = json.loads(index_file.read_text(encoding="utf-8"))
-    bundle = joblib.load(folder / "replay_model.joblib")
+    bundle = joblib.load(folder / model_file)
     replays = {}
     for item in index["rounds"]:
         replay = json.loads((replay_folder / item["file"]).read_text(encoding="utf-8"))
@@ -42,15 +58,31 @@ def load_match(index_updated, model_updated):
     return index, replays
 
 
-replay_ready = (replay_folder / "radar.png").exists() and (
-    index_file.exists() or (replay_folder / "replay.json").exists()
-)
-if replay_ready:
+if replay_sources:
     view = st.segmented_control("Раздел", ["Повтор матча", "Анализ модели"], default="Повтор матча")
     if view == "Повтор матча":
+        labels = [label for label, _ in replay_sources]
+        default_match = next((i for i, label in enumerate(labels) if "aurora-vs-spirit" in label), 0)
+        selected_match = st.selectbox("Матч для повтора", labels, index=default_match)
+        replay_folder = replay_sources[labels.index(selected_match)][1]
+        index_file = replay_folder / "index.json"
+        choices = {"Исходная модель · 271 демка": "replay_model.joblib"}
+        if (folder / "position_model.joblib").exists() and (
+                folder / "position_baseline_model.joblib").exists():
+            choices = {"Пилот · с позициями (8 демок)": "position_model.joblib",
+                       "Пилот · без позиций (8 демок)": "position_baseline_model.joblib",
+                       **choices}
+        choice = st.selectbox("Прогноз раунда", list(choices))
+        model_file = choices[choice]
+        if model_file == "position_model.joblib":
+            pilot_metrics = json.loads((folder / "position_model_metrics.json").read_text(encoding="utf-8"))
+            with_positions = pilot_metrics["models"]["С позициями"]["accuracy"]
+            without_positions = pilot_metrics["models"]["Без позиций"]["accuracy"]
+            st.caption(f"Пилот на {pilot_metrics['test_demos']} тестовых демках: "
+                       f"с позициями {with_positions:.1%}, без них {without_positions:.1%}.")
         if index_file.exists():
-            index, replays = load_match(index_file.stat().st_mtime_ns,
-                                        (folder / "replay_model.joblib").stat().st_mtime_ns)
+            index, replays = load_match(str(replay_folder), index_file.stat().st_mtime_ns,
+                                        (folder / model_file).stat().st_mtime_ns, model_file)
             rounds = [item["round"] for item in index["rounds"]]
             chosen = st.selectbox(f"Раунд демки · доступно {len(rounds)}", rounds,
                                   index=rounds.index(index["default_round"]))
@@ -64,7 +96,7 @@ if replay_ready:
                 } for number, item in replays.items()]), hide_index=True)
         else:
             replay = json.loads((replay_folder / "replay.json").read_text(encoding="utf-8"))
-            replay_model = joblib.load(folder / "replay_model.joblib")
+            replay_model = joblib.load(folder / model_file)
             replay = predict_replay(replay, replay_model)
             replay["model_metrics"] = replay_model["metrics"]
         radar = base64.b64encode((replay_folder / "radar.png").read_bytes()).decode("ascii")
@@ -73,6 +105,20 @@ if replay_ready:
         html = html.replace("__REPLAY_JSON__", payload).replace("__RADAR_BASE64__", radar)
         components.html(html, height=1050, scrolling=False)
         st.stop()
+
+if (folder / "position_model_metrics.json").exists():
+    pilot = json.loads((folder / "position_model_metrics.json").read_text(encoding="utf-8"))
+    st.subheader("Пилот: помогают ли позиции игроков?")
+    comparison = pd.DataFrame({
+        "Вариант": ["Без позиций", "С позициями"],
+        "Точность, %": [100 * pilot["models"][name]["accuracy"]
+                          for name in ("Без позиций", "С позициями")],
+    }).set_index("Вариант")
+    st.bar_chart(comparison, y="Точность, %")
+    without_positions = pilot["models"]["Без позиций"]["accuracy"]
+    with_positions = pilot["models"]["С позициями"]["accuracy"]
+    st.caption(f"Проверка на {pilot['test_demos']} демках: без позиций — {without_positions:.1%}, "
+               f"с позициями — {with_positions:.1%}. Пять обучающих демок — малый набор.")
 
 
 @st.cache_data

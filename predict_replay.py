@@ -2,12 +2,18 @@
 
 import pandas as pd
 
+from position_features import frame_features
+
 
 def predict_replay(replay, bundle):
     rows = []
     plants = [event for event in replay["events"] if event["type"] == "finish_plant"]
+    from_snapshots = bundle.get("feature_source") == "snapshot"
     for frame in replay["frames"]:
         plant = next((e for e in reversed(plants) if e["time"] <= frame["time"]), None)
+        if from_snapshots:
+            rows.append(frame_features(frame["players"], frame["time"], bool(plant)))
+            continue
         ct = [p for p in frame["players"] if p["side"] == "CT"]
         t = [p for p in frame["players"] if p["side"] == "T"]
         row = {
@@ -29,8 +35,11 @@ def predict_replay(replay, bundle):
             for field in ("fire_grenades", "smoke_grenades", "he_grenades", "flashbangs", "equipment_value"):
                 row[f"{side}_{field}"] = sum(p[field] for p in alive)
         rows.append(row)
-    X = pd.get_dummies(pd.DataFrame(rows)[bundle["features"]], dummy_na=True, dtype=int)
-    X = X.reindex(columns=bundle["columns"], fill_value=0)
+    if from_snapshots:
+        X = pd.DataFrame(rows)[bundle["features"]]
+    else:
+        X = pd.get_dummies(pd.DataFrame(rows)[bundle["features"]], dummy_na=True, dtype=int)
+        X = X.reindex(columns=bundle["columns"], fill_value=0)
     probabilities = bundle["model"].predict_proba(X)[:, 1]
     outcome_time = replay.get("outcome_time", replay["duration"])
     last_active_probability = float(probabilities[0])

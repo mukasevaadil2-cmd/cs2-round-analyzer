@@ -4,3 +4,4 @@ __pycache__/
 *.dem
 demos/
 data/local_replays/
+streamlit_position_*.log

@@ -17,6 +17,7 @@ ASSET_VERSION = 2000950  # Закреплённая версия карты.
 parser = argparse.ArgumentParser(description="Извлечь позиции и события из CS2 .dem")
 parser.add_argument("demo", type=Path, help="Путь к файлу .dem")
 parser.add_argument("--round", type=int, help="Извлечь только один раунд; без этого — все")
+parser.add_argument("--output", type=Path, help="Папка для повтора; по умолчанию data/local_replays")
 args = parser.parse_args()
 if not args.demo.is_file():
     parser.error(f"Файл не найден: {args.demo}")
@@ -35,7 +36,7 @@ if rounds.is_empty():
 
 kills, bomb = demo.kills, demo.bomb
 meta = data.map_data(ASSET_VERSION)[map_name]
-out = Path(__file__).resolve().parent / "data" / "local_replays"
+out = args.output or Path(__file__).resolve().parent / "data" / "local_replays"
 out.mkdir(parents=True, exist_ok=True)
 shutil.copyfile(data.radar_path(map_name, version=ASSET_VERSION), out / "radar.png")
 
@@ -111,7 +112,8 @@ index = [result for item in rounds.iter_rows(named=True)
 if not index:
     parser.error("Awpy не нашёл позиции игроков в выбранных раундах")
 default = max(index, key=lambda item: (item["has_plant"], min(item["events"], 5)))
-(out / "index.json").write_text(json.dumps({"map": map_name, "rounds": index,
+(out / "index.json").write_text(json.dumps({"map": map_name, "source_demo": args.demo.name,
+                                           "rounds": index,
                                            "default_round": default["round"]}, ensure_ascii=False),
                                 encoding="utf-8")
 print(f"Готово: {len(index)} раундов из {map_name}. Откройте Streamlit.")

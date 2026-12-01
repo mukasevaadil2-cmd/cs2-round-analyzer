@@ -54,7 +54,7 @@ models = {
     "Логистическая регрессия": make_pipeline(
         StandardScaler(), LogisticRegression(max_iter=1000)
     ),
-    "Случайный лес": RandomForestClassifier(
+    "RandomForest": RandomForestClassifier(
         n_estimators=100, min_samples_leaf=5, random_state=42, n_jobs=-1
     ),
 }
