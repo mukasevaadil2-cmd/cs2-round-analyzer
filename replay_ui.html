@@ -39,6 +39,8 @@ $('startForecast').textContent='CT '+Math.round(replay.summary.initial_ct_probab
 const impact=replay.summary.biggest_event;
 $('impactText').textContent=impact?fmt(impact.time)+' · '+impact.text:'Нет измеренного сдвига рядом с событием';
 $('impactDelta').textContent=impact?(impact.delta_pp>0?'+':'')+impact.delta_pp+' п.п. CT':'';
+$('impactCard').style.cursor=impact?'pointer':'default';
+$('impactCard').onclick=()=>{if(impact){playing=false;$('play').textContent='▶ ИГРАТЬ';t=impact.after_time??impact.time;draw()}};
 $('impactCard').onclick=()=>{if(impact){t=impact.after_time;draw()}};
 $('seek').max=duration;
 for(const e of replay.events){const m=document.createElement('span');m.className='marker '+e.type;m.style.left=(e.time/duration*100)+'%';m.title=fmt(e.time)+' · '+e.text;$('markers').appendChild(m)}
