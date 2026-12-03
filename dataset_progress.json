@@ -1,0 +1,230 @@
+{
+  "schema_version": 1,
+  "protocol": {
+    "algorithm": "Логистическая регрессия",
+    "features": [
+      "elapsed",
+      "bomb_planted",
+      "ct_alive",
+      "t_alive",
+      "ct_hp",
+      "t_hp",
+      "ct_equipment",
+      "t_equipment",
+      "ct_defuse_kits",
+      "ct_mean_x",
+      "ct_mean_y",
+      "ct_spread",
+      "t_mean_x",
+      "t_mean_y",
+      "t_spread",
+      "nearest_opponents",
+      "ct_zone_0",
+      "ct_zone_1",
+      "ct_zone_2",
+      "ct_zone_3",
+      "ct_zone_4",
+      "ct_zone_5",
+      "ct_zone_6",
+      "ct_zone_7",
+      "ct_zone_8",
+      "t_zone_0",
+      "t_zone_1",
+      "t_zone_2",
+      "t_zone_3",
+      "t_zone_4",
+      "t_zone_5",
+      "t_zone_6",
+      "t_zone_7",
+      "t_zone_8"
+    ],
+    "sklearn_version": "1.9.1",
+    "classifier_parameters": {
+      "C": 1.0,
+      "class_weight": null,
+      "dual": false,
+      "fit_intercept": true,
+      "intercept_scaling": 1,
+      "l1_ratio": 0.0,
+      "max_iter": 2000,
+      "n_jobs": null,
+      "penalty": "deprecated",
+      "random_state": 42,
+      "solver": "lbfgs",
+      "tol": 0.0001,
+      "verbose": 0,
+      "warm_start": false
+    },
+    "preprocessing": "median imputation, StandardScaler; fitted separately on each training stage",
+    "training_weights": "equal total weight per round",
+    "threshold": 0.5,
+    "comparison_type": "retrospective controlled reconstruction, not original pilot metrics",
+    "benchmark": {
+      "demo_sha256": [
+        "103336a6551a4fea87763a4a2e5032e893f5e5e7d805f3dcea730b67bd012370",
+        "1c6000e90b3fcf1ef79e61228cfe1ac91aafd69280a75c6efc6e4b34307e1db8",
+        "33895cc7d3d9d8fc26037c2faa3d489332699bf6e831dfe9e9d4409687d8b9ab",
+        "3433a2ab957a174fe18e09297ba0fecbb35bec7e71b5d55cc90c47de6ace090f",
+        "5aca999e7f4d631af0f4998cef2c51ddd730701396de7be1e35514a4714d0569",
+        "5f2d3e5c08c75088b39ef2a48bb48045e7681be0f3ab2e74318e10749b7621c8"
+      ],
+      "demos": 6,
+      "rounds": 137,
+      "states": 2534,
+      "fingerprint": "913e701d3267333d42f77a42838c620f87f743b36a50e89c680ac6c31c4aa690"
+    }
+  },
+  "stages": [
+    {
+      "id": "a3ab0bf7c329a806",
+      "label": "До расширения",
+      "dataset_demos": 8,
+      "train_demos": 5,
+      "train_rounds": 120,
+      "train_states": 2188,
+      "train_demo_sha256": [
+        "0018a3e5b214c682c606b6ece03d2dbd07ebef5e7ead5e8227996f5856f73224",
+        "2cfa3c32e79451075651c712d37fe6b1b723b8e17f0ff54bc10e9a44d333c2d6",
+        "c1470a95f0203eb33c275fa19f6dd34eb7f639bd5bfb470f51ae116edca70852",
+        "f040ec75c8e543c1d8bcb87f5c5fe9cac986704cac5c5e351563ba2aba50e2d4",
+        "ff69b0e6a65cfb9454323c96f75dcb1d1e7dc3a38e00d29c2fe5c6eee4d5419f"
+      ],
+      "train_fingerprint": "a3ab0bf7c329a806aba26fbaa6b117ce890d4275aafeeea5bbc4fed50c5f8d0b",
+      "metrics": {
+        "accuracy": 0.7257300710339384,
+        "brier": 0.17158540143506235,
+        "round_weighted_accuracy": 0.7432587064025106,
+        "round_weighted_brier": 0.16317740826802796,
+        "log_loss": 0.5135704899747883,
+        "roc_auc": 0.8257173546110173,
+        "confusion_matrix": [
+          [
+            1048,
+            422
+          ],
+          [
+            273,
+            791
+          ]
+        ],
+        "class_order": [
+          "T",
+          "CT"
+        ],
+        "classification_report": {
+          "T": {
+            "precision": 0.79333838001514,
+            "recall": 0.7129251700680272,
+            "f1-score": 0.7509853099247582,
+            "support": 1470.0
+          },
+          "CT": {
+            "precision": 0.6521022258862325,
+            "recall": 0.743421052631579,
+            "f1-score": 0.6947738252086079,
+            "support": 1064.0
+          },
+          "accuracy": 0.7257300710339384,
+          "macro avg": {
+            "precision": 0.7227203029506862,
+            "recall": 0.7281731113498031,
+            "f1-score": 0.722879567566683,
+            "support": 2534.0
+          },
+          "weighted avg": {
+            "precision": 0.734034801485875,
+            "recall": 0.7257300710339384,
+            "f1-score": 0.7273826975577558,
+            "support": 2534.0
+          }
+        },
+        "states": 2534
+      }
+    },
+    {
+      "id": "3a8a468eb7d0a698",
+      "label": "После расширения",
+      "dataset_demos": 32,
+      "train_demos": 23,
+      "train_rounds": 528,
+      "train_states": 9599,
+      "train_demo_sha256": [
+        "0018a3e5b214c682c606b6ece03d2dbd07ebef5e7ead5e8227996f5856f73224",
+        "016036e5b8c3b9229d9e09adfeeef958fd911d6e1bad54c006fa757beeda023a",
+        "04f26f0f092f24fd13e7939dc56e72a3783a61872500b97b09810ed5a2363697",
+        "1262d9a0bede3667447a3b39e142f09307d49774f9c699ce43539d491d99836a",
+        "2cfa3c32e79451075651c712d37fe6b1b723b8e17f0ff54bc10e9a44d333c2d6",
+        "3ada17dbeb8b7122f1e96f8041cdd0db60728885c43c217ef82047421884b39b",
+        "48abe437155d58189245028b732016d4b5db09bdaebd6981c3baa86498b40fd0",
+        "585dc788768f6100b762e4560a88ee517ded5f0939945b549934f1dfd16aa732",
+        "6c9d514df35adfe1104dff1db9e6a44de0fab288b8cef0ea8a3cc446cfb594d7",
+        "71929eee06347f82bc0ae760216485e4ce206ab72d27c72e0d1f4a876eed7852",
+        "7c25978d1439164743299e81c2335ff7c3f6c7dc596be22d5bce8f421c70f459",
+        "80e8b0f338d0294de3f87e56e8a4bebcc40330c3b04c2879d25f8e7c81beb078",
+        "9019e9ee6cdeee54d93a73625620f3372ee55b8560240b6381f67fdb84676cbb",
+        "b871426ef794f3841acf859345f4592e76d686b16b93cda7aa499cff19eaecc3",
+        "c1470a95f0203eb33c275fa19f6dd34eb7f639bd5bfb470f51ae116edca70852",
+        "c20f551ef270bd343dd359e671d1c2349eb767b7535a8a4bb2d273b886ea2652",
+        "cbc39301a46806fedb203912d4b067905fd194cb21a731fcb66fdd22e484f246",
+        "d97eb07a1dd396968ec8e70927b5e9c734939e48a32eb357aac39a127a78a4fc",
+        "dda452a6ecf1692d581daf7403d70ab77c2fb434f84c68f576b94ff79a182935",
+        "ddcb964b97fc7437c3cc87bc5687737060b5546d69ddc55ca01889cb93224ad2",
+        "f040ec75c8e543c1d8bcb87f5c5fe9cac986704cac5c5e351563ba2aba50e2d4",
+        "f165599643ae4a6f49a27291ad21591fd9227f2155e8326ef6e736dc4bedb235",
+        "ff69b0e6a65cfb9454323c96f75dcb1d1e7dc3a38e00d29c2fe5c6eee4d5419f"
+      ],
+      "train_fingerprint": "3a8a468eb7d0a698a4475a974e4bdd17c494d1630ba6084e83016ecb73cb1c03",
+      "metrics": {
+        "accuracy": 0.7150749802683505,
+        "brier": 0.17493969635335516,
+        "round_weighted_accuracy": 0.7371520914182923,
+        "round_weighted_brier": 0.1631198533163342,
+        "log_loss": 0.5171091310841657,
+        "roc_auc": 0.8271680476701959,
+        "confusion_matrix": [
+          [
+            948,
+            522
+          ],
+          [
+            200,
+            864
+          ]
+        ],
+        "class_order": [
+          "T",
+          "CT"
+        ],
+        "classification_report": {
+          "T": {
+            "precision": 0.8257839721254355,
+            "recall": 0.6448979591836734,
+            "f1-score": 0.7242169595110771,
+            "support": 1470.0
+          },
+          "CT": {
+            "precision": 0.6233766233766234,
+            "recall": 0.8120300751879699,
+            "f1-score": 0.7053061224489796,
+            "support": 1064.0
+          },
+          "accuracy": 0.7150749802683505,
+          "macro avg": {
+            "precision": 0.7245802977510294,
+            "recall": 0.7284640171858217,
+            "f1-score": 0.7147615409800283,
+            "support": 2534.0
+          },
+          "weighted avg": {
+            "precision": 0.7407952511038349,
+            "recall": 0.7150749802683505,
+            "f1-score": 0.7162764975402516,
+            "support": 2534.0
+          }
+        },
+        "states": 2534
+      }
+    }
+  ],
+  "dataset_sha256": "b7291b620fe2b47802c1f57d3ddf390a475081b30355fe9ebaa3e225170e1825"
+}

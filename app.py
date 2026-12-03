@@ -11,6 +11,7 @@ import streamlit as st
 import streamlit.components.v1 as components
 
 from predict_replay import predict_replay
+from dataset_progress_view import render_dataset_progress
 
 
 folder = Path(__file__).resolve().parent
@@ -108,6 +109,8 @@ if replay_sources:
         html = html.replace("__REPLAY_JSON__", payload).replace("__RADAR_BASE64__", radar)
         components.html(html, height=1050, scrolling=False)
         st.stop()
+
+render_dataset_progress(folder)
 
 if (folder / "position_model_metrics.json").exists():
     pilot = json.loads((folder / "position_model_metrics.json").read_text(encoding="utf-8"))
