@@ -1,4 +1,4 @@
-"""Показать сохранённое сравнение объёмов данных без обучения в интерфейсе."""
+"""История сохранённых результатов и сравнение объёмов на общем тесте."""
 
 import json
 import math
@@ -18,20 +18,28 @@ def _stage_colors(count):
     ]
 
 
-def _comparison_chart(data, labels, field, title, maximum, number_format):
+def _comparison_chart(data, labels, field, title, maximum, number_format,
+                      text_field=None, multiline_labels=False):
+    axis = alt.Axis(title=None, labelAngle=0, labelLimit=220)
+    if multiline_labels:
+        axis = alt.Axis(title=None, labelAngle=0, labelLimit=240,
+                        labelExpr="split(datum.label, '\\n')", labelLineHeight=16)
+    score_tooltip = (alt.Tooltip(field=text_field, type="nominal", title=field)
+                     if text_field else alt.Tooltip(f"{field}:Q", format=number_format))
     base = alt.Chart(data).encode(
         x=alt.X("Этап:N", sort=labels,
-                axis=alt.Axis(title=None, labelAngle=0, labelLimit=220)),
+                axis=axis),
         y=alt.Y(f"{field}:Q", title=title,
                 scale=alt.Scale(domain=[0, maximum], zero=True)),
         color=alt.Color("Этап:N", legend=None,
                         scale=alt.Scale(domain=labels, range=_stage_colors(len(labels)))),
         tooltip=[alt.Tooltip("Этап:N"), alt.Tooltip("Обучающих демок:Q", format="d"),
-                 alt.Tooltip(f"{field}:Q", format=number_format)],
+                 score_tooltip],
     )
     bars = base.mark_bar(cornerRadiusTopLeft=5, cornerRadiusTopRight=5, size=58)
     values = base.mark_text(dy=-9, color="#eaf0f7", fontSize=13).encode(
-        text=alt.Text(f"{field}:Q", format=number_format))
+        text=(alt.Text(field=text_field, type="nominal") if text_field
+              else alt.Text(f"{field}:Q", format=number_format)))
     return (bars + values).properties(height=270, background="#172335").configure_view(
         strokeOpacity=0).configure_axis(
             labelColor="#c3cedd", titleColor="#eaf0f7", domainColor="#42536b",
@@ -39,8 +47,8 @@ def _comparison_chart(data, labels, field, title, maximum, number_format):
         )
 
 
-def render_dataset_progress(folder):
-    """Вызывается из app.py; читает только готовый dataset_progress.json."""
+def _render_controlled_progress(folder):
+    """Показать пересчитанные этапы на одном проверочном наборе."""
     path = Path(folder) / "dataset_progress.json"
     if not path.exists():
         return
@@ -87,25 +95,25 @@ def render_dataset_progress(folder):
     with accuracy_col:
         st.markdown("**Accuracy на одинаковом тесте**")
         st.altair_chart(_comparison_chart(
-            data, labels, "Accuracy, %", "Верных прогнозов, %", 100, ".1f"
+            data, labels, "Accuracy, %", "Верных прогнозов, %", 100, ".2f"
         ), width="stretch")
         difference = 100 * (last["metrics"]["accuracy"] - first["metrics"]["accuracy"])
-        st.metric("Accuracy последнего этапа", f"{last['metrics']['accuracy']:.1%}",
-                  delta=f"{difference:+.1f} п.п.")
+        st.metric("Accuracy последнего этапа", f"{last['metrics']['accuracy']:.2%}",
+                  delta=f"{difference:+.2f} п.п.")
     with brier_col:
         st.markdown("**Brier: меньше — точнее вероятности**")
         maximum = max(0.05, math.ceil(float(data["Brier"].max()) * 1.25 * 100) / 100)
         st.altair_chart(_comparison_chart(
-            data, labels, "Brier", "Ошибка вероятностей Brier", maximum, ".3f"
+            data, labels, "Brier", "Ошибка вероятностей Brier", maximum, ".4f"
         ), width="stretch")
         difference = last["metrics"]["brier"] - first["metrics"]["brier"]
-        st.metric("Brier последнего этапа", f"{last['metrics']['brier']:.3f}",
-                  delta=f"{difference:+.3f}", delta_color="inverse")
+        st.metric("Brier последнего этапа", f"{last['metrics']['brier']:.4f}",
+                  delta=f"{difference:+.4f}", delta_color="inverse")
     st.caption("Изменения указаны относительно первого этапа. У accuracy лучше больше, у Brier — меньше.")
 
     st.dataframe(data, hide_index=True, width="stretch", column_config={
-        "Accuracy, %": st.column_config.NumberColumn(format="%.1f"),
-        "Brier": st.column_config.NumberColumn(format="%.3f"),
+        "Accuracy, %": st.column_config.NumberColumn(format="%.2f"),
+        "Brier": st.column_config.NumberColumn(format="%.4f"),
     })
     with st.expander("Условия сравнения"):
         st.write("**Обучение:** каждому раунду дан одинаковый суммарный вес, "
@@ -123,3 +131,84 @@ def render_dataset_progress(folder):
     if image.exists():
         st.download_button("Скачать сравнение (PNG)", data=image.read_bytes(),
                            file_name="dataset_progress.png", mime="image/png")
+
+
+def _render_history(folder, runs):
+    first, last = runs[0], runs[-1]
+    rows = []
+    for index, run in enumerate(runs, start=1):
+        accuracy = f"{100 * run['accuracy']:.{run['accuracy_digits']}f}%"
+        brier = f"{run['brier']:.{run['brier_digits']}f}"
+        rows.append({
+            "Этап": f"{index}. {run['label']}\n{run['dataset_demos']} демо, тест {run['test_demos']}",
+            "Запуск": run["label"],
+            "Демок в датасете": run["dataset_demos"],
+            "Обучающих демок": run["train_demos"],
+            "Тестовых демок": run["test_demos"],
+            "Accuracy, %": 100 * run["accuracy"], "Brier": run["brier"],
+            "accuracy_label": accuracy, "brier_label": brier,
+        })
+    data = pd.DataFrame(rows)
+    labels = data["Этап"].tolist()
+
+    st.subheader("История результатов проекта")
+    for column, title, field in zip(st.columns(3),
+                                     ("Демок в датасете", "Демок для обучения", "Тестовых демок"),
+                                     ("dataset_demos", "train_demos", "test_demos")):
+        with column, st.container(border=True):
+            st.metric(title, f"{first[field]} → {last[field]}")
+
+    original_accuracy = f"{100 * first['accuracy']:.{first['accuracy_digits']}f}%"
+    st.caption(
+        f"Первое значение {original_accuracy} взято из сохранённого результата первого пилота. "
+        "Тестовые наборы и подготовка данных в этих запусках отличаются. "
+        "Для сопоставления на общем тесте открой блок ниже."
+    )
+    accuracy_col, brier_col = st.columns(2)
+    with accuracy_col:
+        st.markdown("**Accuracy по запускам**")
+        st.altair_chart(_comparison_chart(
+            data, labels, "Accuracy, %", "Верных прогнозов, %", 100, ".2f",
+            text_field="accuracy_label", multiline_labels=True,
+        ), width="stretch")
+    with brier_col:
+        st.markdown("**Brier по запускам: меньше — лучше**")
+        maximum = max(0.05, math.ceil(float(data["Brier"].max()) * 1.25 * 100) / 100)
+        st.altair_chart(_comparison_chart(
+            data, labels, "Brier", "Ошибка вероятностей Brier", maximum, ".4f",
+            text_field="brier_label", multiline_labels=True,
+        ), width="stretch")
+
+    table = data[["Запуск", "Демок в датасете", "Обучающих демок", "Тестовых демок",
+                  "accuracy_label", "brier_label"]].rename(
+                      columns={"accuracy_label": "Accuracy", "brier_label": "Brier"})
+    st.dataframe(table, hide_index=True, width="stretch")
+    with st.expander("Подробности запусков"):
+        st.dataframe(pd.DataFrame([{
+            "Запуск": run["label"], "Алгоритм": run["algorithm"],
+            "Обучающих состояний": run["train_states"],
+            "Тестовых состояний": run["test_states"],
+            "Источник результата": run["source_file"],
+            "Версия": run.get("source_commit", "Текущая версия"),
+        } for run in runs]), hide_index=True, width="stretch")
+    image = Path(folder) / "experiment_history.png"
+    if image.exists():
+        st.download_button("Скачать историю результатов (PNG)", data=image.read_bytes(),
+                           file_name="experiment_history.png", mime="image/png")
+
+
+def render_dataset_progress(folder):
+    """Показать реальные запуски, затем отдельное сравнение на общем тесте."""
+    path = Path(folder) / "experiment_history.json"
+    try:
+        history = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+    except (OSError, json.JSONDecodeError):
+        history = {}
+    runs = history.get("runs", [])
+    if history.get("schema_version") != 1 or len(runs) < 2:
+        _render_controlled_progress(folder)
+        return
+    _render_history(folder, runs)
+    if (Path(folder) / "dataset_progress.json").exists():
+        with st.expander("Сравнение на одинаковых 6 матчах", expanded=False):
+            _render_controlled_progress(folder)
