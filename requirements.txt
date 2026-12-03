@@ -6,3 +6,4 @@ joblib>=1.4,<2
 streamlit>=1.67,<2
 altair>=5,<7
 awpy[plot]>=3,<4
+requests>=2.32,<3

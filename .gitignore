@@ -5,3 +5,8 @@ __pycache__/
 demos/
 data/local_replays/
 streamlit_position_*.log
+data/position_cache/
+*.log
+*.part
+data/*.xlsx
+position_predictions.csv

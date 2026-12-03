@@ -69,8 +69,10 @@ if replay_sources:
         choices = {"Исходная модель · 271 демка": "replay_model.joblib"}
         if (folder / "position_model.joblib").exists() and (
                 folder / "position_baseline_model.joblib").exists():
-            choices = {"Пилот · с позициями (8 демок)": "position_model.joblib",
-                       "Пилот · без позиций (8 демок)": "position_baseline_model.joblib",
+            position_metrics = json.loads((folder / "position_model_metrics.json").read_text(encoding="utf-8"))
+            total_demos = position_metrics["train_demos"] + position_metrics["test_demos"]
+            choices = {f"С позициями · {total_demos} демо": "position_model.joblib",
+                       f"Без позиций · {total_demos} демо": "position_baseline_model.joblib",
                        **choices}
         choice = st.selectbox("Прогноз раунда", list(choices))
         model_file = choices[choice]
@@ -78,8 +80,9 @@ if replay_sources:
             pilot_metrics = json.loads((folder / "position_model_metrics.json").read_text(encoding="utf-8"))
             with_positions = pilot_metrics["models"]["С позициями"]["accuracy"]
             without_positions = pilot_metrics["models"]["Без позиций"]["accuracy"]
-            st.caption(f"Пилот на {pilot_metrics['test_demos']} тестовых демках: "
+            st.caption(f"Проверка на {pilot_metrics['test_demos']} тестовых демках: "
                        f"с позициями {with_positions:.1%}, без них {without_positions:.1%}.")
+            st.caption("Выбранная модель: " + pilot_metrics["models"]["С позициями"]["algorithm"])
         if index_file.exists():
             index, replays = load_match(str(replay_folder), index_file.stat().st_mtime_ns,
                                         (folder / model_file).stat().st_mtime_ns, model_file)
@@ -108,7 +111,7 @@ if replay_sources:
 
 if (folder / "position_model_metrics.json").exists():
     pilot = json.loads((folder / "position_model_metrics.json").read_text(encoding="utf-8"))
-    st.subheader("Пилот: помогают ли позиции игроков?")
+    st.subheader("Сравнение моделей с позициями и без них")
     comparison = pd.DataFrame({
         "Вариант": ["Без позиций", "С позициями"],
         "Точность, %": [100 * pilot["models"][name]["accuracy"]
@@ -118,7 +121,23 @@ if (folder / "position_model_metrics.json").exists():
     without_positions = pilot["models"]["Без позиций"]["accuracy"]
     with_positions = pilot["models"]["С позициями"]["accuracy"]
     st.caption(f"Проверка на {pilot['test_demos']} демках: без позиций — {without_positions:.1%}, "
-               f"с позициями — {with_positions:.1%}. Пять обучающих демок — малый набор.")
+               f"с позициями — {with_positions:.1%}. Обучающих демок: {pilot['train_demos']}.")
+    candidate_rows = []
+    for variant, result in pilot["models"].items():
+        for algorithm, scores in result.get("candidate_test_metrics", {}).items():
+            candidate_rows.append({"Признаки": variant, "Алгоритм": algorithm,
+                "Brier на валидации ↓": result["validation_brier"][algorithm],
+                "Accuracy тест": scores["accuracy"], "Brier тест ↓": scores["brier"],
+                "Выбран": algorithm == result["algorithm"]})
+    if candidate_rows:
+        st.dataframe(pd.DataFrame(candidate_rows), hide_index=True)
+        st.caption("Модель выбирается по Brier на проверках обучающих матчей. "
+                   "Тестовые матчи в выборе не участвуют. Меньше Brier — точнее вероятности.")
+    new_test = pilot["models"]["С позициями"].get("test_cohorts", {}).get("new_holdout")
+    if new_test:
+        st.info(f"Новая проверка: {new_test['demos']} отдельных матчей, "
+                f"accuracy {new_test['accuracy']:.1%}, Brier {new_test['brier']:.3f}. "
+                "Они были отложены до извлечения данных и выбора модели.")
 
 
 @st.cache_data
@@ -127,12 +146,12 @@ def read_states():
 
 
 @st.cache_resource
-def read_model():
+def read_model(model_updated):
     return joblib.load(folder / "model.joblib")
 
 
 df = read_states()
-bundle = read_model()
+bundle = read_model((folder / "model.joblib").stat().st_mtime_ns)
 test = df[df["split"] == "test"].copy()
 
 # Кодирование должно быть точно таким же, как в train.py.

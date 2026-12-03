@@ -1,68 +1,217 @@
-"""Сравнить прогноз без координат и с координатами: python train_position_model.py."""
+"""Group-validated models for round-state prediction. Use --output-dir for a safe trial."""
 
+import argparse
+import hashlib
 import json
 from pathlib import Path
 
 import joblib
+import numpy as np
 import pandas as pd
 from sklearn.base import clone
-from sklearn.ensemble import RandomForestClassifier
+from sklearn.ensemble import HistGradientBoostingClassifier, RandomForestClassifier
+from sklearn.impute import SimpleImputer
 from sklearn.linear_model import LogisticRegression
-from sklearn.metrics import accuracy_score, brier_score_loss
-from sklearn.model_selection import LeaveOneGroupOut
-from sklearn.pipeline import make_pipeline
+from sklearn.metrics import accuracy_score, brier_score_loss, classification_report, confusion_matrix, log_loss, roc_auc_score
+from sklearn.model_selection import StratifiedGroupKFold
+from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
+from threadpoolctl import threadpool_limits
 
 from position_features import BASE_FEATURES, POSITION_FEATURES
 
-
 ROOT = Path(__file__).resolve().parent
-df = pd.read_parquet(ROOT / "data" / "position_states.parquet")
-train, test = df[df.split == "train"], df[df.split == "test"]
-if train.demo_filename.nunique() < 2 or test.demo_filename.nunique() < 1:
-    raise SystemExit("Нужно хотя бы 2 обучающие и 1 проверочная демка")
-assert set(train.demo_filename).isdisjoint(test.demo_filename)
 
-metrics = {}
-for name, features in (("Без позиций", BASE_FEATURES),
-                       ("С позициями", BASE_FEATURES + POSITION_FEATURES)):
-    candidates = {
-        "Логистическая регрессия": make_pipeline(
-            StandardScaler(), LogisticRegression(max_iter=1000)),
-        "Случайный лес": RandomForestClassifier(
-            n_estimators=200, min_samples_leaf=10, random_state=42, n_jobs=-1),
+
+def model_candidates():
+    """Одинаковые кандидаты для экспериментов с позициями и без них."""
+    def imputer():
+        return SimpleImputer(strategy="median", keep_empty_features=True)
+    return {
+        "Логистическая регрессия": Pipeline([
+            ("imputer", imputer()), ("scaler", StandardScaler()),
+            ("classifier", LogisticRegression(C=1.0, max_iter=2000, random_state=42)),
+        ]),
+        "Случайный лес": Pipeline([
+            ("imputer", imputer()),
+            ("classifier", RandomForestClassifier(n_estimators=200, min_samples_leaf=10,
+                max_features=0.8, random_state=42, n_jobs=4)),
+        ]),
+        "Градиентный бустинг": Pipeline([
+            ("imputer", imputer()),
+            # Случайный внутренний validation смешал бы кадры одной демки.
+            ("classifier", HistGradientBoostingClassifier(learning_rate=0.05,
+                max_iter=150, max_leaf_nodes=15, min_samples_leaf=20,
+                l2_regularization=5.0, early_stopping=False, random_state=42)),
+        ]),
     }
-    validation = {}
-    for label, candidate in candidates.items():
-        scores = []
-        for fit, val in LeaveOneGroupOut().split(
-                train[features], train.ct_win, groups=train.demo_filename):
-            trial = clone(candidate).fit(train.iloc[fit][features], train.iloc[fit].ct_win)
-            probability = trial.predict_proba(train.iloc[val][features])[:, 1]
-            scores.append(brier_score_loss(train.iloc[val].ct_win, probability))
-        validation[label] = round(float(sum(scores) / len(scores)), 3)
-    selected = min(validation, key=validation.get)
-    model = candidates[selected]
-    model.fit(train[features], train.ct_win)
-    probability = model.predict_proba(test[features])[:, 1]
-    result = {
-        "algorithm": selected, "validation_brier": validation,
-        "accuracy": round(float(accuracy_score(test.ct_win, probability >= 0.5)), 3),
-        "brier": round(float(brier_score_loss(test.ct_win, probability)), 3),
+
+
+def round_weights(frame, demo_column="demo_filename", round_column="round"):
+    """Суммарный вес каждого раунда одинаков независимо от его длины."""
+    counts = frame.groupby([demo_column, round_column])[round_column].transform("size")
+    weights = 1.0 / counts.to_numpy(dtype=float)
+    return weights / weights.mean()
+
+
+def fit_weighted(model, X, y, weights):
+    model.fit(X, y, classifier__sample_weight=weights)
+    return model
+
+
+def evaluate(y, probability, weights):
+    y, probability = np.asarray(y), np.asarray(probability)
+    predicted = (probability >= 0.5).astype(int)
+    return {
+        "accuracy": float(accuracy_score(y, predicted)),
+        "brier": float(brier_score_loss(y, probability)),
+        "round_weighted_accuracy": float(accuracy_score(y, predicted, sample_weight=weights)),
+        "round_weighted_brier": float(brier_score_loss(y, probability, sample_weight=weights)),
+        "log_loss": float(log_loss(y, probability, labels=[0, 1])),
+        "roc_auc": float(roc_auc_score(y, probability)) if len(np.unique(y)) == 2 else None,
+        "confusion_matrix": confusion_matrix(y, predicted, labels=[0, 1]).tolist(),
+        "class_order": ["T", "CT"],
+        "classification_report": classification_report(y, predicted, labels=[0, 1],
+            target_names=["T", "CT"], zero_division=0, output_dict=True),
+        "states": len(y),
     }
+
+
+def cohort_metrics(test, probability):
+    """Новые отложенные матчи и уже просмотренный пилот считаются отдельно."""
+    result = {}
+    for cohort, subset in test.groupby("cohort", sort=True):
+        positions = subset.index.to_numpy()
+        p = np.asarray(probability)[positions]
+        first = subset.sort_values("tick").drop_duplicates(["demo_filename", "round"])
+        first_p = np.asarray(probability)[first.index.to_numpy()]
+        result[cohort] = {
+            **evaluate(subset.ct_win, p, round_weights(subset)),
+            "demos": int(subset.demo_filename.nunique()),
+            "rounds": len(subset[["demo_filename", "round"]].drop_duplicates()),
+            "round_start_accuracy": float(accuracy_score(first.ct_win, first_p >= 0.5)),
+            "round_start_brier": float(brier_score_loss(first.ct_win, first_p)),
+        }
+    return result
+
+
+def grouped_cv(X, y, metadata, folds=5, demo_column="demo_filename", round_column="round"):
+    """Общие разбиения по целым демкам. Тест сюда не передаётся."""
+    groups = metadata[demo_column].to_numpy()
+    n_splits = min(folds, len(np.unique(groups)))
+    if n_splits < 2:
+        raise ValueError("Need at least two training demos")
+    splitter = StratifiedGroupKFold(n_splits=n_splits, shuffle=True, random_state=42)
+    splits = list(splitter.split(X, y, groups))
+    weights = round_weights(metadata, demo_column, round_column)
+    results = {}
+    for name, candidate in model_candidates().items():
+        oof = np.full(len(X), np.nan)
+        details = []
+        for fold, (fit, val) in enumerate(splits, start=1):
+            assert set(groups[fit]).isdisjoint(groups[val]), "Demo leakage across folds"
+            local_weights = round_weights(metadata.iloc[fit], demo_column, round_column)
+            trial = fit_weighted(clone(candidate), X.iloc[fit], y.iloc[fit], local_weights)
+            oof[val] = trial.predict_proba(X.iloc[val])[:, 1]
+            details.append({"fold": fold, "train_demos": sorted(set(groups[fit])),
+                "validation_demos": sorted(set(groups[val])),
+                "round_weighted_brier": float(brier_score_loss(y.iloc[val], oof[val], sample_weight=weights[val]))})
+        if not np.isfinite(oof).all():
+            raise ValueError("Missing out-of-fold predictions")
+        results[name] = {"round_weighted_brier": float(brier_score_loss(y, oof, sample_weight=weights)),
+            "brier": float(brier_score_loss(y, oof)), "accuracy": float(accuracy_score(y, oof >= 0.5)),
+            "folds": details}
+        print(f"CV {name}: round-weighted Brier={results[name]['round_weighted_brier']:.4f}", flush=True)
+    selected = min(results, key=lambda name: results[name]["round_weighted_brier"])
+    return selected, results
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--data", type=Path, default=ROOT / "data" / "position_states.parquet")
+    parser.add_argument("--output-dir", type=Path, default=ROOT)
+    parser.add_argument("--folds", type=int, default=5)
+    args = parser.parse_args()
+    args.output_dir.mkdir(parents=True, exist_ok=True)
+    with args.data.open("rb") as source:
+        dataset_sha256 = hashlib.file_digest(source, "sha256").hexdigest()
+    df = pd.read_parquet(args.data)
+    if "cohort" not in df:
+        df["cohort"] = "legacy_pilot"
+    if not df.split.isin(["train", "test"]).all():
+        raise ValueError("Only train/test split values are allowed")
+    if not df.loc[df.cohort == "new_holdout", "split"].eq("test").all():
+        raise ValueError("New holdout demos cannot be used for training")
+    if not df.loc[df.cohort == "expansion_train", "split"].eq("train").all():
+        raise ValueError("Expansion training demos have the wrong split")
+    train = df[df.split == "train"].copy().reset_index(drop=True)
+    test = df[df.split == "test"].copy().reset_index(drop=True)
+    if train.demo_filename.nunique() < 2 or test.demo_filename.nunique() < 1:
+        raise SystemExit("Need at least 2 train demos and 1 test demo")
+    assert set(train.demo_filename).isdisjoint(test.demo_filename)
+    if "demo_sha256" in df:
+        assert df.demo_sha256.notna().all(), "Missing demo SHA-256"
+        assert set(train.demo_sha256).isdisjoint(test.demo_sha256), "Same demo hash in train and test"
+        assert not df.duplicated(["demo_sha256", "tick"]).any(), "Duplicate demo-hash snapshots"
+    assert not df.duplicated(["demo_filename", "tick"]).any(), "Duplicate snapshots"
+    assert set(df.ct_win.unique()) <= {0, 1}, "Unknown target label"
+    if not np.isfinite(df[BASE_FEATURES + POSITION_FEATURES].to_numpy(dtype=float)).all():
+        raise ValueError("Missing or non-finite features")
+    metrics, prediction_rows = {}, []
+    test_weights = round_weights(test)
     first = test.sort_values("tick").drop_duplicates(["demo_filename", "round"])
-    first_probability = model.predict_proba(first[features])[:, 1]
-    result["round_start_accuracy"] = round(float(accuracy_score(
-        first.ct_win, first_probability >= 0.5)), 3)
-    metrics[name] = result
-    filename = "position_model.joblib" if name == "С позициями" else "position_baseline_model.joblib"
-    joblib.dump({"model": model, "features": features, "feature_source": "snapshot",
-                 "metrics": {**result, "test_accuracy": result["accuracy"],
-                             "test_matches": int(test.demo_filename.nunique())},
-                 "name": name}, ROOT / filename)
+    for name, features in (("Без позиций", BASE_FEATURES), ("С позициями", BASE_FEATURES + POSITION_FEATURES)):
+        print(f"\n{name}: {len(features)} features", flush=True)
+        selected, validation = grouped_cv(train[features], train.ct_win, train, args.folds)
+        # Выбор уже зафиксирован. Метрики остальных кандидатов нужны для отчёта.
+        candidate_tests, fitted = {}, {}
+        for label, candidate in model_candidates().items():
+            fitted[label] = fit_weighted(candidate, train[features], train.ct_win, round_weights(train))
+            p = fitted[label].predict_proba(test[features])[:, 1]
+            candidate_tests[label] = evaluate(test.ct_win, p, test_weights)
+            candidate_tests[label]["test_cohorts"] = cohort_metrics(test, p)
+        model = fitted[selected]
+        probability = model.predict_proba(test[features])[:, 1]
+        result = {"algorithm": selected, "selection_metric": "out_of_fold_round_weighted_brier",
+            "validation_brier": {label: row["round_weighted_brier"] for label, row in validation.items()},
+            "validation": validation, **candidate_tests[selected], "candidate_test_metrics": candidate_tests}
+        first_p = model.predict_proba(first[features])[:, 1]
+        result["round_start_accuracy"] = float(accuracy_score(first.ct_win, first_p >= 0.5))
+        result["round_start_brier"] = float(brier_score_loss(first.ct_win, first_p))
+        result["per_demo"] = {}
+        for demo, subset in test.groupby("demo_filename", sort=True):
+            p = probability[subset.index.to_numpy()]
+            result["per_demo"][demo] = evaluate(subset.ct_win, p, round_weights(subset))
+        metrics[name] = result
+        filename = "position_model.joblib" if name == "С позициями" else "position_baseline_model.joblib"
+        joblib.dump({"model": model, "features": features, "feature_source": "snapshot",
+            "dataset_sha256": dataset_sha256,
+            "metrics": {"algorithm": selected, "test_accuracy": result["accuracy"], "test_brier": result["brier"],
+                "train_matches": int(train.demo_filename.nunique()),
+                "test_matches": int(test.demo_filename.nunique())}, "name": name}, args.output_dir / filename)
+        metadata = [column for column in ("demo_filename", "demo_sha256", "split", "cohort", "round", "tick", "ct_win") if column in test]
+        predictions = test[metadata].copy()
+        predictions["variant"], predictions["algorithm"], predictions["ct_probability"] = name, selected, probability
+        prediction_rows.append(predictions)
+        print(f"Selected {selected}: test accuracy={result['accuracy']:.3f}, Brier={result['brier']:.3f}", flush=True)
+    cohort_counts = {}
+    for (split, cohort), subset in df.groupby(["split", "cohort"], sort=True):
+        cohort_counts[f"{split}/{cohort}"] = {"demos": int(subset.demo_filename.nunique()),
+            "states": len(subset), "rounds": len(subset[["demo_filename", "round"]].drop_duplicates())}
+    report = {"dataset_sha256": dataset_sha256, "cohorts": cohort_counts,
+        "train_demos": int(train.demo_filename.nunique()), "test_demos": int(test.demo_filename.nunique()),
+        "train_states": len(train), "test_states": len(test),
+        "train_rounds": len(train[["demo_filename", "round"]].drop_duplicates()),
+        "test_rounds": len(test[["demo_filename", "round"]].drop_duplicates()),
+        "evaluation": {"split_unit": "whole demo", "training_weights": "equal total weight per round",
+            "selection": "minimum round-weighted out-of-fold Brier on train demos only",
+            "test_note": "Legacy pilot test matches were inspected before. New holdout is fixed before extraction and reported separately."},
+        "models": metrics}
+    (args.output_dir / "position_model_metrics.json").write_text(
+        json.dumps(report, ensure_ascii=False, indent=2, allow_nan=False), encoding="utf-8")
+    pd.concat(prediction_rows, ignore_index=True).to_csv(args.output_dir / "position_predictions.csv", index=False, encoding="utf-8-sig")
 
-report = {"train_demos": int(train.demo_filename.nunique()),
-          "test_demos": int(test.demo_filename.nunique()),
-          "train_states": len(train), "test_states": len(test), "models": metrics}
-(ROOT / "position_model_metrics.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
-print(json.dumps(report, ensure_ascii=False, indent=2))
+
+if __name__ == "__main__":
+    with threadpool_limits(limits=4):
+        main()
