@@ -1,0 +1,369 @@
+{
+  "status": "passed",
+  "checks": [
+    {
+      "name": "default_old_position_choice",
+      "passed": true
+    },
+    {
+      "name": "all_seven_model_choices",
+      "passed": true
+    },
+    {
+      "name": "no_app_exception_2",
+      "passed": true
+    },
+    {
+      "name": "replay_iframe_3",
+      "passed": true
+    },
+    {
+      "name": "С позициями · 50 демо_valid_probability",
+      "passed": true
+    },
+    {
+      "name": "С позициями · 50 демо_freeze_after_outcome",
+      "passed": true
+    },
+    {
+      "name": "С позициями · 50 демо_summary",
+      "passed": true
+    },
+    {
+      "name": "no_app_exception_7",
+      "passed": true
+    },
+    {
+      "name": "replay_iframe_8",
+      "passed": true
+    },
+    {
+      "name": "Без позиций · 50 демо_valid_probability",
+      "passed": true
+    },
+    {
+      "name": "Без позиций · 50 демо_freeze_after_outcome",
+      "passed": true
+    },
+    {
+      "name": "Без позиций · 50 демо_summary",
+      "passed": true
+    },
+    {
+      "name": "no_app_exception_12",
+      "passed": true
+    },
+    {
+      "name": "replay_iframe_13",
+      "passed": true
+    },
+    {
+      "name": "Исходная модель · 271 демка_valid_probability",
+      "passed": true
+    },
+    {
+      "name": "Исходная модель · 271 демка_freeze_after_outcome",
+      "passed": true
+    },
+    {
+      "name": "Исходная модель · 271 демка_summary",
+      "passed": true
+    },
+    {
+      "name": "no_app_exception_17",
+      "passed": true
+    },
+    {
+      "name": "replay_iframe_18",
+      "passed": true
+    },
+    {
+      "name": "GRU · события + позиции · 50 демо_valid_probability",
+      "passed": true
+    },
+    {
+      "name": "GRU · события + позиции · 50 демо_freeze_after_outcome",
+      "passed": true
+    },
+    {
+      "name": "GRU · события + позиции · 50 демо_summary",
+      "passed": true
+    },
+    {
+      "name": "GRU · события + позиции · 50 демо_token_codes",
+      "passed": true
+    },
+    {
+      "name": "no_app_exception_23",
+      "passed": true
+    },
+    {
+      "name": "replay_iframe_24",
+      "passed": true
+    },
+    {
+      "name": "С экипировкой и позициями · 50 демо_valid_probability",
+      "passed": true
+    },
+    {
+      "name": "С экипировкой и позициями · 50 демо_freeze_after_outcome",
+      "passed": true
+    },
+    {
+      "name": "С экипировкой и позициями · 50 демо_summary",
+      "passed": true
+    },
+    {
+      "name": "С экипировкой и позициями · 50 демо_equipment_context",
+      "passed": true
+    },
+    {
+      "name": "no_app_exception_29",
+      "passed": true
+    },
+    {
+      "name": "replay_iframe_30",
+      "passed": true
+    },
+    {
+      "name": "С экипировкой без позиций · 50 демо_valid_probability",
+      "passed": true
+    },
+    {
+      "name": "С экипировкой без позиций · 50 демо_freeze_after_outcome",
+      "passed": true
+    },
+    {
+      "name": "С экипировкой без позиций · 50 демо_summary",
+      "passed": true
+    },
+    {
+      "name": "С экипировкой без позиций · 50 демо_equipment_context",
+      "passed": true
+    },
+    {
+      "name": "no_app_exception_35",
+      "passed": true
+    },
+    {
+      "name": "replay_iframe_36",
+      "passed": true
+    },
+    {
+      "name": "GRU · события + позиции + экипировка · 50 демо_valid_probability",
+      "passed": true
+    },
+    {
+      "name": "GRU · события + позиции + экипировка · 50 демо_freeze_after_outcome",
+      "passed": true
+    },
+    {
+      "name": "GRU · события + позиции + экипировка · 50 демо_summary",
+      "passed": true
+    },
+    {
+      "name": "GRU · события + позиции + экипировка · 50 демо_equipment_context",
+      "passed": true
+    },
+    {
+      "name": "GRU · события + позиции + экипировка · 50 демо_token_codes",
+      "passed": true
+    },
+    {
+      "name": "analysis_no_exception",
+      "passed": true
+    },
+    {
+      "name": "comparison_six_models",
+      "passed": true
+    },
+    {
+      "name": "comparison_two_feature_stages",
+      "passed": true
+    },
+    {
+      "name": "comparison_actual_metrics_Без позиций",
+      "passed": true
+    },
+    {
+      "name": "comparison_actual_metrics_С позициями",
+      "passed": true
+    },
+    {
+      "name": "comparison_actual_metrics_События + позиции",
+      "passed": true
+    },
+    {
+      "name": "original_271_explanation",
+      "passed": true
+    },
+    {
+      "name": "cold_clone_has_no_raw_demos",
+      "passed": true
+    },
+    {
+      "name": "cold_clone_portable_equipment_base",
+      "passed": true
+    },
+    {
+      "name": "cold_clone_portable_equipment_position",
+      "passed": true
+    },
+    {
+      "name": "cold_clone_portable_equipment_gru",
+      "passed": true
+    },
+    {
+      "name": "bad_exact_sidecar_without_raw_refused",
+      "passed": true
+    }
+  ],
+  "sample_replays": {
+    "С позициями · 50 демо": {
+      "frames": 130,
+      "active_frames": 125,
+      "probability_min": 0.2861,
+      "probability_max": 0.9322,
+      "metrics": {
+        "algorithm": "Логистическая регрессия",
+        "test_accuracy": 0.7231509625126646,
+        "test_brier": 0.1720798907441601,
+        "train_matches": 41,
+        "test_matches": 9
+      }
+    },
+    "Без позиций · 50 демо": {
+      "frames": 130,
+      "active_frames": 125,
+      "probability_min": 0.3866,
+      "probability_max": 0.9076,
+      "metrics": {
+        "algorithm": "Логистическая регрессия",
+        "test_accuracy": 0.7256838905775076,
+        "test_brier": 0.17070305467979635,
+        "train_matches": 41,
+        "test_matches": 9
+      }
+    },
+    "Исходная модель · 271 демка": {
+      "frames": 130,
+      "active_frames": 125,
+      "probability_min": 0.2995,
+      "probability_max": 0.967,
+      "metrics": {
+        "selected": "Логистическая регрессия",
+        "validation_brier": {
+          "Логистическая регрессия": 0.148,
+          "Случайный лес": 0.15
+        },
+        "test_accuracy": 0.76,
+        "test_brier": 0.153,
+        "test_states": 1096,
+        "test_matches": 12
+      }
+    },
+    "GRU · события + позиции · 50 демо": {
+      "frames": 130,
+      "active_frames": 125,
+      "probability_min": 0.1767,
+      "probability_max": 0.9693,
+      "metrics": {
+        "algorithm": "GRU + события и позиции",
+        "test_accuracy": 0.725177304964539,
+        "test_brier": 0.17011857066517558,
+        "train_matches": 41,
+        "test_matches": 9
+      }
+    },
+    "С экипировкой и позициями · 50 демо": {
+      "frames": 130,
+      "active_frames": 125,
+      "probability_min": 0.3047,
+      "probability_max": 0.9721,
+      "metrics": {
+        "algorithm": "Логистическая регрессия",
+        "test_accuracy": 0.7416413373860182,
+        "test_brier": 0.16859688012006926,
+        "train_matches": 41,
+        "test_matches": 9
+      }
+    },
+    "С экипировкой без позиций · 50 демо": {
+      "frames": 130,
+      "active_frames": 125,
+      "probability_min": 0.4159,
+      "probability_max": 0.9513,
+      "metrics": {
+        "algorithm": "Логистическая регрессия",
+        "test_accuracy": 0.7393617021276596,
+        "test_brier": 0.1676573292129104,
+        "train_matches": 41,
+        "test_matches": 9
+      }
+    },
+    "GRU · события + позиции + экипировка · 50 демо": {
+      "frames": 130,
+      "active_frames": 125,
+      "probability_min": 0.1919,
+      "probability_max": 0.9866,
+      "metrics": {
+        "algorithm": "GRU + события и позиции",
+        "test_accuracy": 0.7282168186423505,
+        "test_brier": 0.17152616638563173,
+        "train_matches": 41,
+        "test_matches": 9
+      }
+    }
+  },
+  "comparison": [
+    {
+      "Этап": "До добавления",
+      "Признаки": "Без позиций",
+      "Алгоритм": "Логистическая регрессия",
+      "Accuracy, %": 72.56838905775076,
+      "Brier ↓": 0.17070305467979635,
+      "Log loss ↓": 0.5026545051732638
+    },
+    {
+      "Этап": "До добавления",
+      "Признаки": "С позициями",
+      "Алгоритм": "Логистическая регрессия",
+      "Accuracy, %": 72.31509625126647,
+      "Brier ↓": 0.1720798907441601,
+      "Log loss ↓": 0.5058781358125862
+    },
+    {
+      "Этап": "До добавления",
+      "Признаки": "События + позиции",
+      "Алгоритм": "GRU + события и позиции",
+      "Accuracy, %": 72.51773049645391,
+      "Brier ↓": 0.17011857066517558,
+      "Log loss ↓": 0.49941579692460863
+    },
+    {
+      "Этап": "С экипировкой",
+      "Признаки": "Без позиций",
+      "Алгоритм": "Логистическая регрессия",
+      "Accuracy, %": 73.93617021276596,
+      "Brier ↓": 0.1676573292129104,
+      "Log loss ↓": 0.4986008281669813
+    },
+    {
+      "Этап": "С экипировкой",
+      "Признаки": "С позициями",
+      "Алгоритм": "Логистическая регрессия",
+      "Accuracy, %": 74.16413373860182,
+      "Brier ↓": 0.16859688012006926,
+      "Log loss ↓": 0.5027840541865032
+    },
+    {
+      "Этап": "С экипировкой",
+      "Признаки": "События + позиции",
+      "Алгоритм": "GRU + события и позиции",
+      "Accuracy, %": 72.82168186423506,
+      "Brier ↓": 0.17152616638563173,
+      "Log loss ↓": 0.5075521317261065
+    }
+  ],
+  "portable_sample_equipment_schema": 2
+}

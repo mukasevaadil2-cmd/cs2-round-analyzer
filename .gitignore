@@ -7,6 +7,8 @@ data/local_replays/
 streamlit_position_*.log
 data/position_cache/
 data/event_cache/
+data/equipment_cache/
+data/equipment_replay_cache/
 data/position_dataset_50/event_gru/checkpoints/
 *.log
 *.part

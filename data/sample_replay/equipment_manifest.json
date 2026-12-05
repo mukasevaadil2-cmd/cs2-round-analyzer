@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "equipment_schema_version": 2,
+  "source_sha256": "17accc02fe6ec2727063ba225593cab0efbf096033bb84e1f81c77173317eff7",
+  "requests_sha256": "557837f6f09f4520fcba4985beece9bdc7952b24ba2932dc048a1dadc791cc83",
+  "source_demo": "aurora-vs-spirit-m1-mirage.dem",
+  "tick_rate": 64.0,
+  "frames": 125,
+  "player_rows": 1250,
+  "equipment_sha256": "a9aad64e4828c7ed3b89fd2884259da9d3d8ee5220fb26ad239c91be24aa8822",
+  "policy": "native snapshots on the exact replay ticks; no forward/nearest filling"
+}

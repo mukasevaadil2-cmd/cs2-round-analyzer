@@ -1,0 +1,995 @@
+{
+  "status": "passed",
+  "before": [
+    {
+      "accuracy": 0.7256838905775076,
+      "brier": 0.17070305467979635,
+      "log_loss": 0.5026545051732638,
+      "round_weighted_accuracy": 0.7477574778630237,
+      "round_weighted_brier": 0.16004078225425392,
+      "confusion_matrix": [
+        [
+          1391,
+          800
+        ],
+        [
+          283,
+          1474
+        ]
+      ],
+      "algorithm": "Логистическая регрессия",
+      "variant": "Без позиций"
+    },
+    {
+      "accuracy": 0.7231509625126646,
+      "brier": 0.1720798907441601,
+      "log_loss": 0.5058781358125862,
+      "round_weighted_accuracy": 0.7426278017252601,
+      "round_weighted_brier": 0.16193339107801924,
+      "confusion_matrix": [
+        [
+          1405,
+          786
+        ],
+        [
+          307,
+          1450
+        ]
+      ],
+      "algorithm": "Логистическая регрессия",
+      "variant": "С позициями"
+    },
+    {
+      "accuracy": 0.725177304964539,
+      "brier": 0.17011857066517558,
+      "log_loss": 0.49941579692460863,
+      "round_weighted_accuracy": 0.7443001019327508,
+      "round_weighted_brier": 0.16074442733541303,
+      "confusion_matrix": [
+        [
+          1426,
+          765
+        ],
+        [
+          320,
+          1437
+        ]
+      ],
+      "algorithm": "GRU + события и позиции",
+      "variant": "События + позиции"
+    }
+  ],
+  "after": [
+    {
+      "accuracy": 0.7393617021276596,
+      "brier": 0.1676573292129104,
+      "log_loss": 0.4986008281669813,
+      "round_weighted_accuracy": 0.7564021730626701,
+      "round_weighted_brier": 0.15783819496625584,
+      "confusion_matrix": [
+        [
+          1430,
+          761
+        ],
+        [
+          268,
+          1489
+        ]
+      ],
+      "algorithm": "Логистическая регрессия",
+      "variant": "Без позиций"
+    },
+    {
+      "accuracy": 0.7416413373860182,
+      "brier": 0.16859688012006926,
+      "log_loss": 0.5027840541865032,
+      "round_weighted_accuracy": 0.7567184468792053,
+      "round_weighted_brier": 0.159163628841989,
+      "confusion_matrix": [
+        [
+          1465,
+          726
+        ],
+        [
+          294,
+          1463
+        ]
+      ],
+      "algorithm": "Логистическая регрессия",
+      "variant": "С позициями"
+    },
+    {
+      "accuracy": 0.7282168186423505,
+      "brier": 0.17152616638563173,
+      "log_loss": 0.5075521317261065,
+      "round_weighted_accuracy": 0.7461943697225052,
+      "round_weighted_brier": 0.16168895250672477,
+      "confusion_matrix": [
+        [
+          1436,
+          755
+        ],
+        [
+          318,
+          1439
+        ]
+      ],
+      "algorithm": "GRU + события и позиции",
+      "variant": "События + позиции"
+    }
+  ],
+  "phases": [
+    {
+      "stage": "before",
+      "variant": "Без позиций",
+      "phase": "5v5",
+      "states": 1622,
+      "accuracy": 0.6041923551171393,
+      "brier": 0.22303801222755656,
+      "log_loss": 0.6278328516402403,
+      "round_weighted_accuracy": 0.6216105124305858,
+      "round_weighted_brier": 0.21930665600405075,
+      "confusion_matrix": [
+        [
+          358,
+          505
+        ],
+        [
+          137,
+          622
+        ]
+      ]
+    },
+    {
+      "stage": "before",
+      "variant": "Без позиций",
+      "phase": "preplant",
+      "states": 3280,
+      "accuracy": 0.6853658536585366,
+      "brier": 0.1926036325293163,
+      "log_loss": 0.5602851108275284,
+      "round_weighted_accuracy": 0.7021925395330452,
+      "round_weighted_brier": 0.18384801467063866,
+      "confusion_matrix": [
+        [
+          883,
+          780
+        ],
+        [
+          252,
+          1365
+        ]
+      ]
+    },
+    {
+      "stage": "before",
+      "variant": "Без позиций",
+      "phase": "postplant",
+      "states": 668,
+      "accuracy": 0.9236526946107785,
+      "brier": 0.06316728320311152,
+      "log_loss": 0.2196778786074137,
+      "round_weighted_accuracy": 0.9269982993197279,
+      "round_weighted_brier": 0.061541232620181636,
+      "confusion_matrix": [
+        [
+          508,
+          20
+        ],
+        [
+          31,
+          109
+        ]
+      ]
+    },
+    {
+      "stage": "after",
+      "variant": "Без позиций",
+      "phase": "5v5",
+      "states": 1622,
+      "accuracy": 0.6220715166461159,
+      "brier": 0.21952421033273783,
+      "log_loss": 0.6191308466781923,
+      "round_weighted_accuracy": 0.6243352105530808,
+      "round_weighted_brier": 0.21843551537113626,
+      "confusion_matrix": [
+        [
+          374,
+          489
+        ],
+        [
+          124,
+          635
+        ]
+      ]
+    },
+    {
+      "stage": "after",
+      "variant": "Без позиций",
+      "phase": "preplant",
+      "states": 3280,
+      "accuracy": 0.7051829268292683,
+      "brier": 0.18794642224365415,
+      "log_loss": 0.5535114825981079,
+      "round_weighted_accuracy": 0.7124846229645225,
+      "round_weighted_brier": 0.18078688046332453,
+      "confusion_matrix": [
+        [
+          933,
+          730
+        ],
+        [
+          237,
+          1380
+        ]
+      ]
+    },
+    {
+      "stage": "after",
+      "variant": "Без позиций",
+      "phase": "postplant",
+      "states": 668,
+      "accuracy": 0.907185628742515,
+      "brier": 0.06803423768470776,
+      "log_loss": 0.22897965072073104,
+      "round_weighted_accuracy": 0.9121173469387756,
+      "round_weighted_brier": 0.06551001163511641,
+      "confusion_matrix": [
+        [
+          497,
+          31
+        ],
+        [
+          31,
+          109
+        ]
+      ]
+    },
+    {
+      "stage": "before",
+      "variant": "С позициями",
+      "phase": "5v5",
+      "states": 1622,
+      "accuracy": 0.5967940813810111,
+      "brier": 0.22583081440643413,
+      "log_loss": 0.63515887103667,
+      "round_weighted_accuracy": 0.6046306124855697,
+      "round_weighted_brier": 0.22300086967162314,
+      "confusion_matrix": [
+        [
+          361,
+          502
+        ],
+        [
+          152,
+          607
+        ]
+      ]
+    },
+    {
+      "stage": "before",
+      "variant": "С позициями",
+      "phase": "preplant",
+      "states": 3280,
+      "accuracy": 0.6829268292682927,
+      "brier": 0.1937958161374412,
+      "log_loss": 0.5626407147602959,
+      "round_weighted_accuracy": 0.6954232263505398,
+      "round_weighted_brier": 0.1860418959404921,
+      "confusion_matrix": [
+        [
+          900,
+          763
+        ],
+        [
+          277,
+          1340
+        ]
+      ]
+    },
+    {
+      "stage": "before",
+      "variant": "С позициями",
+      "phase": "postplant",
+      "states": 668,
+      "accuracy": 0.9206586826347305,
+      "brier": 0.06545079599870793,
+      "log_loss": 0.22716367630886225,
+      "round_weighted_accuracy": 0.9258964002267575,
+      "round_weighted_brier": 0.06245000940463752,
+      "confusion_matrix": [
+        [
+          505,
+          23
+        ],
+        [
+          30,
+          110
+        ]
+      ]
+    },
+    {
+      "stage": "after",
+      "variant": "С позициями",
+      "phase": "5v5",
+      "states": 1622,
+      "accuracy": 0.6368680641183724,
+      "brier": 0.2215324419654686,
+      "log_loss": 0.6259269507358075,
+      "round_weighted_accuracy": 0.6354472316069624,
+      "round_weighted_brier": 0.22102959294815702,
+      "confusion_matrix": [
+        [
+          412,
+          451
+        ],
+        [
+          138,
+          621
+        ]
+      ]
+    },
+    {
+      "stage": "after",
+      "variant": "С позициями",
+      "phase": "preplant",
+      "states": 3280,
+      "accuracy": 0.7070121951219512,
+      "brier": 0.18873610383737827,
+      "log_loss": 0.556830165097333,
+      "round_weighted_accuracy": 0.7112464952410859,
+      "round_weighted_brier": 0.1826920032097262,
+      "confusion_matrix": [
+        [
+          966,
+          697
+        ],
+        [
+          264,
+          1353
+        ]
+      ]
+    },
+    {
+      "stage": "after",
+      "variant": "С позициями",
+      "phase": "postplant",
+      "states": 668,
+      "accuracy": 0.9116766467065869,
+      "brier": 0.06970967384346186,
+      "log_loss": 0.23740794073212965,
+      "round_weighted_accuracy": 0.9175205498866214,
+      "round_weighted_brier": 0.06621645602957782,
+      "confusion_matrix": [
+        [
+          499,
+          29
+        ],
+        [
+          30,
+          110
+        ]
+      ]
+    },
+    {
+      "stage": "before",
+      "variant": "События + позиции",
+      "phase": "5v5",
+      "states": 1622,
+      "accuracy": 0.6103575832305795,
+      "brier": 0.21999156935525355,
+      "log_loss": 0.6224257450353745,
+      "round_weighted_accuracy": 0.6126172912494822,
+      "round_weighted_brier": 0.22051803460620872,
+      "confusion_matrix": [
+        [
+          365,
+          498
+        ],
+        [
+          134,
+          625
+        ]
+      ]
+    },
+    {
+      "stage": "before",
+      "variant": "События + позиции",
+      "phase": "preplant",
+      "states": 3280,
+      "accuracy": 0.686890243902439,
+      "brier": 0.1914219456160325,
+      "log_loss": 0.5572252049861711,
+      "round_weighted_accuracy": 0.700149372387091,
+      "round_weighted_brier": 0.18396613667113357,
+      "confusion_matrix": [
+        [
+          923,
+          740
+        ],
+        [
+          287,
+          1330
+        ]
+      ]
+    },
+    {
+      "stage": "before",
+      "variant": "События + позиции",
+      "phase": "postplant",
+      "states": 668,
+      "accuracy": 0.9131736526946108,
+      "brier": 0.0655151727028841,
+      "log_loss": 0.2155612184187326,
+      "round_weighted_accuracy": 0.9133255385487528,
+      "round_weighted_brier": 0.06289311565282346,
+      "confusion_matrix": [
+        [
+          503,
+          25
+        ],
+        [
+          33,
+          107
+        ]
+      ]
+    },
+    {
+      "stage": "after",
+      "variant": "События + позиции",
+      "phase": "5v5",
+      "states": 1622,
+      "accuracy": 0.627003699136868,
+      "brier": 0.219369785323727,
+      "log_loss": 0.6186133479639135,
+      "round_weighted_accuracy": 0.6392369431873716,
+      "round_weighted_brier": 0.2183090070069252,
+      "confusion_matrix": [
+        [
+          401,
+          462
+        ],
+        [
+          143,
+          616
+        ]
+      ]
+    },
+    {
+      "stage": "after",
+      "variant": "События + позиции",
+      "phase": "preplant",
+      "states": 3280,
+      "accuracy": 0.6945121951219512,
+      "brier": 0.19139353835399817,
+      "log_loss": 0.5626153831414744,
+      "round_weighted_accuracy": 0.7033878889399757,
+      "round_weighted_brier": 0.1842627699269617,
+      "confusion_matrix": [
+        [
+          942,
+          721
+        ],
+        [
+          281,
+          1336
+        ]
+      ]
+    },
+    {
+      "stage": "after",
+      "variant": "События + позиции",
+      "phase": "postplant",
+      "states": 668,
+      "accuracy": 0.8937125748502994,
+      "brier": 0.07397380103197625,
+      "log_loss": 0.23718167567459897,
+      "round_weighted_accuracy": 0.8983666383219955,
+      "round_weighted_brier": 0.06989743360219125,
+      "confusion_matrix": [
+        [
+          494,
+          34
+        ],
+        [
+          37,
+          103
+        ]
+      ]
+    }
+  ],
+  "old_baseline_hashes": {
+    "position_model.joblib": "44a40b9e7bbda210168864f4e9121248e905b54268871302179e3d00e0ab7c33",
+    "position_baseline_model.joblib": "3588fc9cd4cb11b297d6d8fc89de0e5cfb1654a2b96a34d0dbe4841dc26c4cba",
+    "position_model_metrics.json": "46a0365ea1f83f281a16c9523160913587bcb4aaba6b5c81c56988ef146656b9",
+    "model.joblib": "b3d2d5b3b1c1f37ec16b96b0936a0923155bc7e16ddf8c7d155cb4e541ad2f60",
+    "results.json": "630ec3dcb9505ed52b96e6ee14598d8a76231082a2c48c36b7f0245a2227e4fd",
+    "replay_model.joblib": "f341ab109fce624d318ae3ae5bccec0fb71e67d66bdf0ed113ac095c08770fc8",
+    "experiment_history.json": "fcc04cc9fa37d9da757b6bbbd512cf41f5f748c40ec7bb52cbec66b69eaf782d",
+    "dataset_progress.json": "5e281380d664f198f70d8558fd7d0d8495dc8efb58ee4f4553553186acbbed6a",
+    "data/position_dataset_50/position_states.parquet": "552280c453de194bc189217f33f00c1e7fb4542abdcd6856414f1058d8eb5c13",
+    "data/position_dataset_50/player_positions.parquet": "2afbd076e0cde88492509bad74f4885b410496772b9f624cd3b48ce46ac3a1fe",
+    "data/position_dataset_50/events/events.parquet": "24a04fec31a80e332fdf271df1bb0d47863621651bb5d2c9985740b3994639c4",
+    "data/position_dataset_50/event_gru/model.keras": "b60033a3b57523cd51bd4fd2b91a2543ffd139df7a5a0ccfb5611575a4d3fe36",
+    "data/position_dataset_50/event_gru/tokenizer.json": "8d8ac315f7429cb2410b56992832c4a6e9fe1b10fed75de6653111a7fc6b6891",
+    "data/position_dataset_50/event_gru/state_scaler.npz": "e4d362faa92ec0857c82df0be0f7700d8b1a7cade9709754f83f979dc0857d08",
+    "data/position_dataset_50/event_gru/metrics.json": "c078b8aa5f5cdcefd5a21fdbaf8573b2a61f98a5ed14676f16bb300cda9db575"
+  },
+  "states": 3948,
+  "train_demos": 41,
+  "test_demos": 9,
+  "checks": [
+    {
+      "name": "preserved_position_model.joblib",
+      "passed": true
+    },
+    {
+      "name": "preserved_position_baseline_model.joblib",
+      "passed": true
+    },
+    {
+      "name": "preserved_position_model_metrics.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_model.joblib",
+      "passed": true
+    },
+    {
+      "name": "preserved_results.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_replay_model.joblib",
+      "passed": true
+    },
+    {
+      "name": "preserved_experiment_history.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_dataset_progress.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/position_states.parquet",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/player_positions.parquet",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/events/events.parquet",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/event_gru/model.keras",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/event_gru/tokenizer.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/event_gru/state_scaler.npz",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/event_gru/metrics.json",
+      "passed": true
+    },
+    {
+      "name": "four_original_history_runs_exact",
+      "passed": true
+    },
+    {
+      "name": "enriched_counts_and_unique_keys",
+      "passed": true
+    },
+    {
+      "name": "all_old_state_values_labels_and_splits_exact",
+      "passed": true
+    },
+    {
+      "name": "all_old_player_values_exact",
+      "passed": true
+    },
+    {
+      "name": "dataset_quality_passed",
+      "passed": true
+    },
+    {
+      "name": "frozen_41_9_whole_demo_partition",
+      "passed": true
+    },
+    {
+      "name": "same_GRU_architecture_and_training_settings",
+      "passed": true
+    },
+    {
+      "name": "protocol_partition_is_actual_train_and_test",
+      "passed": true
+    },
+    {
+      "name": "new_data_old_source_and_unchanged_event_hashes",
+      "passed": true
+    },
+    {
+      "name": "test_snapshot_fingerprints_match",
+      "passed": true
+    },
+    {
+      "name": "before_classic_metrics_Без позиций",
+      "passed": true
+    },
+    {
+      "name": "equipment_feature_order_Без позиций",
+      "passed": true
+    },
+    {
+      "name": "train_CV_selected_Без позиций",
+      "passed": true
+    },
+    {
+      "name": "classic_Без позиций_Логистическая регрессия_fold1",
+      "passed": true
+    },
+    {
+      "name": "classic_Без позиций_Логистическая регрессия_fold2",
+      "passed": true
+    },
+    {
+      "name": "classic_Без позиций_Логистическая регрессия_fold3",
+      "passed": true
+    },
+    {
+      "name": "classic_Без позиций_Логистическая регрессия_fold4",
+      "passed": true
+    },
+    {
+      "name": "classic_Без позиций_Логистическая регрессия_fold5",
+      "passed": true
+    },
+    {
+      "name": "classic_Без позиций_Логистическая регрессия_covers_once",
+      "passed": true
+    },
+    {
+      "name": "classic_Без позиций_Случайный лес_fold1",
+      "passed": true
+    },
+    {
+      "name": "classic_Без позиций_Случайный лес_fold2",
+      "passed": true
+    },
+    {
+      "name": "classic_Без позиций_Случайный лес_fold3",
+      "passed": true
+    },
+    {
+      "name": "classic_Без позиций_Случайный лес_fold4",
+      "passed": true
+    },
+    {
+      "name": "classic_Без позиций_Случайный лес_fold5",
+      "passed": true
+    },
+    {
+      "name": "classic_Без позиций_Случайный лес_covers_once",
+      "passed": true
+    },
+    {
+      "name": "classic_Без позиций_Градиентный бустинг_fold1",
+      "passed": true
+    },
+    {
+      "name": "classic_Без позиций_Градиентный бустинг_fold2",
+      "passed": true
+    },
+    {
+      "name": "classic_Без позиций_Градиентный бустинг_fold3",
+      "passed": true
+    },
+    {
+      "name": "classic_Без позиций_Градиентный бустинг_fold4",
+      "passed": true
+    },
+    {
+      "name": "classic_Без позиций_Градиентный бустинг_fold5",
+      "passed": true
+    },
+    {
+      "name": "classic_Без позиций_Градиентный бустинг_covers_once",
+      "passed": true
+    },
+    {
+      "name": "after_classic_metrics_Без позиций",
+      "passed": true
+    },
+    {
+      "name": "before_classic_metrics_С позициями",
+      "passed": true
+    },
+    {
+      "name": "equipment_feature_order_С позициями",
+      "passed": true
+    },
+    {
+      "name": "train_CV_selected_С позициями",
+      "passed": true
+    },
+    {
+      "name": "classic_С позициями_Логистическая регрессия_fold1",
+      "passed": true
+    },
+    {
+      "name": "classic_С позициями_Логистическая регрессия_fold2",
+      "passed": true
+    },
+    {
+      "name": "classic_С позициями_Логистическая регрессия_fold3",
+      "passed": true
+    },
+    {
+      "name": "classic_С позициями_Логистическая регрессия_fold4",
+      "passed": true
+    },
+    {
+      "name": "classic_С позициями_Логистическая регрессия_fold5",
+      "passed": true
+    },
+    {
+      "name": "classic_С позициями_Логистическая регрессия_covers_once",
+      "passed": true
+    },
+    {
+      "name": "classic_С позициями_Случайный лес_fold1",
+      "passed": true
+    },
+    {
+      "name": "classic_С позициями_Случайный лес_fold2",
+      "passed": true
+    },
+    {
+      "name": "classic_С позициями_Случайный лес_fold3",
+      "passed": true
+    },
+    {
+      "name": "classic_С позициями_Случайный лес_fold4",
+      "passed": true
+    },
+    {
+      "name": "classic_С позициями_Случайный лес_fold5",
+      "passed": true
+    },
+    {
+      "name": "classic_С позициями_Случайный лес_covers_once",
+      "passed": true
+    },
+    {
+      "name": "classic_С позициями_Градиентный бустинг_fold1",
+      "passed": true
+    },
+    {
+      "name": "classic_С позициями_Градиентный бустинг_fold2",
+      "passed": true
+    },
+    {
+      "name": "classic_С позициями_Градиентный бустинг_fold3",
+      "passed": true
+    },
+    {
+      "name": "classic_С позициями_Градиентный бустинг_fold4",
+      "passed": true
+    },
+    {
+      "name": "classic_С позициями_Градиентный бустинг_fold5",
+      "passed": true
+    },
+    {
+      "name": "classic_С позициями_Градиентный бустинг_covers_once",
+      "passed": true
+    },
+    {
+      "name": "after_classic_metrics_С позициями",
+      "passed": true
+    },
+    {
+      "name": "old_GRU_34_plus_2_still_loads",
+      "passed": true
+    },
+    {
+      "name": "before_NN_test_keys_labels",
+      "passed": true
+    },
+    {
+      "name": "before_saved_NN_full_probability_parity",
+      "passed": true
+    },
+    {
+      "name": "before_NN_finite_probabilities",
+      "passed": true
+    },
+    {
+      "name": "before_NN_metrics",
+      "passed": true
+    },
+    {
+      "name": "new_GRU_74_plus_2",
+      "passed": true
+    },
+    {
+      "name": "after_NN_test_keys_labels",
+      "passed": true
+    },
+    {
+      "name": "after_saved_NN_full_probability_parity",
+      "passed": true
+    },
+    {
+      "name": "after_NN_finite_probabilities",
+      "passed": true
+    },
+    {
+      "name": "after_NN_metrics",
+      "passed": true
+    },
+    {
+      "name": "OOF_keys_labels",
+      "passed": true
+    },
+    {
+      "name": "OOF_16324_unique_41_demos",
+      "passed": true
+    },
+    {
+      "name": "GRU_fold_disjoint_1",
+      "passed": true
+    },
+    {
+      "name": "fold_train_only_76_scaler_1",
+      "passed": true
+    },
+    {
+      "name": "fold1_weapon_train_only",
+      "passed": true
+    },
+    {
+      "name": "fold1_grenade_train_only",
+      "passed": true
+    },
+    {
+      "name": "fold_OOF_alignment_1",
+      "passed": true
+    },
+    {
+      "name": "GRU_fold_disjoint_2",
+      "passed": true
+    },
+    {
+      "name": "fold_train_only_76_scaler_2",
+      "passed": true
+    },
+    {
+      "name": "fold2_weapon_train_only",
+      "passed": true
+    },
+    {
+      "name": "fold2_grenade_train_only",
+      "passed": true
+    },
+    {
+      "name": "fold_OOF_alignment_2",
+      "passed": true
+    },
+    {
+      "name": "GRU_fold_disjoint_3",
+      "passed": true
+    },
+    {
+      "name": "fold_train_only_76_scaler_3",
+      "passed": true
+    },
+    {
+      "name": "fold3_weapon_train_only",
+      "passed": true
+    },
+    {
+      "name": "fold3_grenade_train_only",
+      "passed": true
+    },
+    {
+      "name": "fold_OOF_alignment_3",
+      "passed": true
+    },
+    {
+      "name": "GRU_fold_disjoint_4",
+      "passed": true
+    },
+    {
+      "name": "fold_train_only_76_scaler_4",
+      "passed": true
+    },
+    {
+      "name": "fold4_weapon_train_only",
+      "passed": true
+    },
+    {
+      "name": "fold4_grenade_train_only",
+      "passed": true
+    },
+    {
+      "name": "fold_OOF_alignment_4",
+      "passed": true
+    },
+    {
+      "name": "GRU_fold_disjoint_5",
+      "passed": true
+    },
+    {
+      "name": "fold_train_only_76_scaler_5",
+      "passed": true
+    },
+    {
+      "name": "fold5_weapon_train_only",
+      "passed": true
+    },
+    {
+      "name": "fold5_grenade_train_only",
+      "passed": true
+    },
+    {
+      "name": "fold_OOF_alignment_5",
+      "passed": true
+    },
+    {
+      "name": "GRU_5fold_covers_once",
+      "passed": true
+    },
+    {
+      "name": "epoch_median_train_only",
+      "passed": true
+    },
+    {
+      "name": "OOF_Brier_recomputed",
+      "passed": true
+    },
+    {
+      "name": "final_train_only_76_scaler",
+      "passed": true
+    },
+    {
+      "name": "final_weapon_train_only",
+      "passed": true
+    },
+    {
+      "name": "final_grenade_train_only",
+      "passed": true
+    },
+    {
+      "name": "future_events_ignored",
+      "passed": true
+    },
+    {
+      "name": "target_not_input",
+      "passed": true
+    },
+    {
+      "name": "unknown_weapon_is_UNK",
+      "passed": true
+    },
+    {
+      "name": "fit_rejects_test_events",
+      "passed": true
+    },
+    {
+      "name": "new_GRU_padding_invariant",
+      "passed": true
+    },
+    {
+      "name": "same_256_context_without_truncation",
+      "passed": true
+    }
+  ]
+}

@@ -7,16 +7,23 @@ import numpy as np
 from event_tokenizer import EventTokenizer, batches
 
 
-def input_signature(tf):
+def input_signature(tf, state_width=36):
     result = {name: tf.TensorSpec((None, None), tf.int32) for name in
               ["event_type", "weapon", "grenade", "side", "actor", "target"]}
     result["event_numbers"] = tf.TensorSpec((None, None, 10), tf.float32)
-    result["state"] = tf.TensorSpec((None, 36), tf.float32)
+    result["state"] = tf.TensorSpec((None, int(state_width)), tf.float32)
     return result
 
 
+def state_input_width(model):
+    for tensor in model.inputs:
+        if tensor.name.split(":", 1)[0].split("/")[-1] == "state":
+            return int(tensor.shape[-1])
+    raise ValueError("Model has no named state input")
+
+
 def prediction_function(model, tf):
-    @tf.function(input_signature=[input_signature(tf)])
+    @tf.function(input_signature=[input_signature(tf, state_input_width(model))])
     def predict(inputs):
         return tf.reshape(model(inputs, training=False), [-1])
     return predict
@@ -47,7 +54,10 @@ class EventGRUPredictor:
             except ImportError as error:
                 raise RuntimeError("Для GRU установите requirements-neural.txt в выбранное окружение Python") from error
             self._tf = tf
-            self.model = tf.keras.models.load_model(self.model_dir / "model.keras", compile=False)
+            loaded = tf.keras.models.load_model(self.model_dir / "model.keras", compile=False)
+            if state_input_width(loaded) != len(self.tokenizer.state_features) + 2:
+                raise ValueError("GRU state input and saved tokenizer do not agree")
+            self.model = loaded
         return self
 
     def predict(self, states, events):

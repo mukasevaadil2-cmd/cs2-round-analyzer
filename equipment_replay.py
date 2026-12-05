@@ -1,0 +1,203 @@
+"""Exact-tick equipment for enriched models, separate from the old replay path."""
+
+import hashlib
+import json
+from pathlib import Path
+
+import joblib
+import numpy as np
+import pandas as pd
+
+from event_replay import EventReplayUnavailable, _apply_probabilities, source_metadata
+from position_features import frame_features
+
+EQUIPMENT_BASE = "equipment_base"
+EQUIPMENT_POSITION = "equipment_position"
+EQUIPMENT_GRU = "equipment_gru"
+EQUIPMENT_KEYS = {EQUIPMENT_BASE, EQUIPMENT_POSITION, EQUIPMENT_GRU}
+SIDECAR_SCHEMA = 1
+
+
+def equipment_folder(root):
+    return Path(root) / "data" / "position_dataset_50" / "equipment"
+
+
+def equipment_model_path(root, key):
+    base = equipment_folder(root)
+    return base / ("event_gru/model.keras" if key == EQUIPMENT_GRU else
+                   "classic/position_baseline_model.joblib" if key == EQUIPMENT_BASE else
+                   "classic/position_model.joblib")
+
+
+def equipment_model_ready(root, key):
+    directory = equipment_model_path(root, key).parent
+    names = ("model.keras", "tokenizer.json", "state_scaler.npz", "metrics.json") if key == EQUIPMENT_GRU else (
+        equipment_model_path(root, key).name, "position_model_metrics.json")
+    shared = [Path(root) / "data/position_dataset_50/events" / name for name in ("events.parquet", "event_manifest.json")]
+    shared.append(Path(root) / "data/position_dataset_50/position_demos.json")
+    return all((directory / name).is_file() for name in names) and all(path.is_file() for path in shared)
+
+
+def equipment_revision(root, key):
+    directory = equipment_model_path(root, key).parent
+    paths = ([directory / name for name in ("model.keras", "tokenizer.json", "state_scaler.npz", "metrics.json")]
+             if key == EQUIPMENT_GRU else [equipment_model_path(root, key), directory / "position_model_metrics.json"])
+    paths += [Path(root) / "data/position_dataset_50/events" / name for name in ("events.parquet", "event_manifest.json")]
+    return tuple(path.stat().st_mtime_ns for path in paths)
+
+
+def _sha(path):
+    with Path(path).open("rb") as source:
+        return hashlib.file_digest(source, "sha256").hexdigest()
+
+
+def replay_requests(root, index, replays):
+    """Recover exact ticks; no asof/nearest equipment lookup is permitted."""
+    meta = source_metadata(root, index.get("source_demo"), index.get("source_sha256"))
+    rate = float(meta["tick_rate"])
+    if not np.isfinite(rate) or rate <= 0:
+        raise EventReplayUnavailable("Некорректный tick rate записи.")
+    boundaries = {int(item["round"]): item for item in meta["round_boundaries"]}
+    rows = []
+    for number, replay in replays.items():
+        number = int(number)
+        if number not in boundaries:
+            raise EventReplayUnavailable("Для раунда не найдены точные границы.")
+        boundary = boundaries[number]
+        start, end = int(boundary["start_tick"]), int(boundary["end_tick"])
+        outcome = float(replay.get("outcome_time", replay["duration"]))
+        if abs(outcome - (end - start) / rate) > .011:
+            raise EventReplayUnavailable("Повтор и экипировка относятся к разным границам раунда.")
+        for frame in replay["frames"]:
+            if frame["time"] >= outcome:
+                continue
+            if rate >= 100 and "tick" not in frame:
+                raise EventReplayUnavailable("Нужно заново извлечь повтор с точными ticks.")
+            tick = int(frame["tick"]) if "tick" in frame else start + round(float(frame["time"]) * rate)
+            if not start <= tick < end or abs((tick - start) / rate - frame["time"]) > .0051:
+                raise EventReplayUnavailable("Не удалось точно восстановить tick кадра.")
+            rows.append({"round": number, "tick": int(tick), "elapsed": (tick - start) / rate})
+    requests = pd.DataFrame(rows)
+    if requests.empty or requests.duplicated(["round", "tick"]).any():
+        raise EventReplayUnavailable("Пустые или повторяющиеся кадры повтора.")
+    return meta, requests
+
+
+def equipment_sidecar(root, index, replays, replay_dir=None):
+    """Load portable sample or cache; extract native snapshots at exact ticks."""
+    from equipment_features import SCHEMA_VERSION
+
+    root = Path(root)
+    meta, requests = replay_requests(root, index, replays)
+    signature = hashlib.sha256(requests[["round", "tick"]].to_numpy(dtype="int64").tobytes()).hexdigest()
+    portable = replay_dir is not None and Path(replay_dir).resolve() == (root / "data/sample_replay").resolve()
+    directory = root / "data/sample_replay" if portable else root / "data/equipment_replay_cache" / f"v{SCHEMA_VERSION}_{meta['sha256']}_{signature[:16]}"
+    table_path, manifest_path = directory / "equipment.parquet", directory / "equipment_manifest.json"
+    expected = {"schema_version": SIDECAR_SCHEMA, "equipment_schema_version": SCHEMA_VERSION,
+                "source_sha256": meta["sha256"], "requests_sha256": signature}
+    if table_path.exists() and manifest_path.exists():
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        if (all(manifest.get(key) == value for key, value in expected.items())
+                and manifest.get("equipment_sha256") == _sha(table_path)):
+            table = pd.read_parquet(table_path)
+            if len(table) == len(requests) * 10:
+                return meta, requests, table
+        # A schema update is rebuilt from the original demo; the old file is
+        # kept until a complete newly verified sidecar can replace it.
+    source = root / "demos" / meta["file"]
+    if Path(meta["file"]).name != meta["file"] or not source.is_file():
+        raise EventReplayUnavailable("Для этого повтора нет точного журнала экипировки. Положите исходную .dem в demos/ и повторите выбор.")
+    if _sha(source) != meta["sha256"]:
+        raise EventReplayUnavailable("SHA-256 исходной демки не совпал.")
+    from awpy import Demo
+    from build_equipment_dataset import extract_player_equipment
+
+    reference = pd.read_parquet(root / "data/position_dataset_50/player_positions.parquet",
+                                filters=[("demo_sha256", "==", meta["sha256"])])
+    roster_by_round = {int(number): set(group.steamid.astype(str)) for number, group in reference.groupby("round")}
+    rosters = {int(row.tick): roster_by_round[int(row.round)] for row in requests.itertuples()}
+    try:
+        table = extract_player_equipment(Demo(source), requests.tick.tolist(), rosters=rosters)
+    except ValueError as error:
+        raise EventReplayUnavailable(f"Не удалось извлечь точную экипировку: {error}") from error
+    if not isinstance(table, pd.DataFrame):
+        table = table.to_pandas()
+    table["steamid"] = table.steamid.astype(str)
+    counts = table.groupby("tick").steamid.agg(["size", "nunique"])
+    if (len(counts) != len(requests) or not counts.eq(10).all().all()
+            or set(counts.index) != set(requests.tick)):
+        raise EventReplayUnavailable("Для одного из точных кадров нет полного состава десяти игроков.")
+    table = table.drop(columns="round", errors="ignore").merge(requests[["round", "tick"]], on="tick", validate="many_to_one")
+    directory.mkdir(parents=True, exist_ok=True)
+    temporary = table_path.with_suffix(".parquet.tmp")
+    table.to_parquet(temporary, index=False)
+    temporary.replace(table_path)
+    manifest = {**expected, "source_demo": meta["file"], "tick_rate": meta["tick_rate"],
+                "frames": len(requests), "player_rows": len(table), "equipment_sha256": _sha(table_path),
+                "policy": "native snapshots on the exact replay ticks; no forward/nearest filling"}
+    manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
+    return meta, requests, table
+
+
+def predict_equipment_match(root, index, replays, key, replay_dir=None, predictor=None):
+    from equipment_features import PLAYER_EQUIPMENT_FIELDS, equipment_frame_features
+
+    root = Path(root)
+    meta, requests, equipment = equipment_sidecar(root, index, replays, replay_dir)
+    events = pd.read_parquet(root / "data/position_dataset_50/events/events.parquet",
+                             filters=[("demo_sha256", "==", meta["sha256"])])
+    by_tick = {int(tick): frame for tick, frame in equipment.groupby("tick")}
+    request_by_round = {int(number): frame for number, frame in requests.groupby("round", sort=False)}
+    rows, lengths = [], []
+    for number, replay in replays.items():
+        active = [frame for frame in replay["frames"] if frame["time"] < replay.get("outcome_time", replay["duration"])]
+        round_requests = request_by_round[int(number)]
+        plants = events.loc[events["round"].eq(int(number)) & events.event_type.eq("BOMB_PLANT"), "tick"].to_numpy()
+        for frame, request in zip(active, round_requests.itertuples()):
+            native = by_tick[int(request.tick)]
+            native_by_id = {str(p["steamid"]): p for p in native.to_dict("records")}
+            players = []
+            for old in frame["players"]:
+                actual = native_by_id.get(str(old["id"]))
+                if actual is None:
+                    continue
+                if str(actual["side"]) != old["side"] or int(actual["hp"]) != int(old["hp"]):
+                    raise EventReplayUnavailable("Сторона или HP точного среза экипировки не совпали с кадром.")
+                players.append({**old, **{name: actual[name] for name in PLAYER_EQUIPMENT_FIELDS}})
+            if len(players) != 10 or sum(p["side"] == "CT" for p in players) != 5:
+                raise EventReplayUnavailable("Не совпал состав точного кадра экипировки.")
+            values = frame_features(players, request.elapsed, bool(np.any(plants <= request.tick)))
+            values.update(equipment_frame_features(players))
+            rows.append({"demo_filename": meta["file"], "demo_sha256": meta["sha256"],
+                         "round": int(number), "tick": int(request.tick), **values})
+        lengths.append((int(number), len(active)))
+    states = pd.DataFrame(rows)
+    model_dir = equipment_model_path(root, key).parent
+    if key == EQUIPMENT_GRU:
+        if predictor is None:
+            from event_gru_predictor import EventGRUPredictor
+            predictor = EventGRUPredictor(model_dir)
+        probability = predictor.predict(states, events)
+        report = json.loads((model_dir / "metrics.json").read_text(encoding="utf-8"))
+        if report.get("events_sha256") != _sha(root / "data/position_dataset_50/events/events.parquet"):
+            raise EventReplayUnavailable("Журнал событий не совпал с обученной GRU с экипировкой.")
+        scores = report["models"]["События + позиции"]
+        metrics = {"algorithm": scores["algorithm"], "test_accuracy": scores["accuracy"],
+                   "test_brier": scores["brier"], "train_matches": report["train_demos"], "test_matches": report["test_demos"]}
+    else:
+        bundle = joblib.load(equipment_model_path(root, key))
+        probability = bundle["model"].predict_proba(states[bundle["features"]])[:, list(bundle["model"].classes_).index(1)]
+        metrics = bundle["metrics"]
+    probability = np.asarray(probability, dtype=float)
+    if len(probability) != len(states) or not np.isfinite(probability).all() or not ((probability >= 0) & (probability <= 1)).all():
+        raise EventReplayUnavailable("Модель вернула некорректные вероятности.")
+    cursor = 0
+    for number, count in lengths:
+        _apply_probabilities(replays[number], probability[cursor:cursor + count])
+        replays[number]["model_metrics"] = metrics
+        replays[number]["equipment_context"] = {"source_sha256": meta["sha256"], "exact_ticks": True}
+        if key == EQUIPMENT_GRU:
+            replays[number]["event_context"] = {"source_sha256": meta["sha256"],
+                                                "events_in_round": int(events["round"].eq(number).sum())}
+        cursor += count
+    return replays

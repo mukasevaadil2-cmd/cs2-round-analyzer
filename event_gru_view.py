@@ -9,8 +9,8 @@ import streamlit as st
 from event_replay import VARIANT, artifact_folder
 
 
-def read_gru_report(root):
-    path = artifact_folder(root) / "metrics.json"
+def read_gru_report(root, model_dir=None):
+    path = (Path(model_dir) if model_dir is not None else artifact_folder(root)) / "metrics.json"
     if not path.exists():
         return None
     try:
@@ -89,7 +89,7 @@ def render_event_gru_comparison(root):
                            file_name="event_gru_comparison.png", mime="image/png")
 
 
-def render_event_round_log(root, source_sha256, round_number):
+def render_event_round_log(root, source_sha256, round_number, model_dir=None):
     path = Path(root) / "data" / "position_dataset_50" / "events" / "events.parquet"
     events = pd.read_parquet(path, filters=[("demo_sha256", "==", source_sha256),
                                            ("round", "==", int(round_number))])
@@ -98,7 +98,7 @@ def render_event_round_log(root, source_sha256, round_number):
         return "—" if slot == 0 else f"CT{slot}" if slot <= 5 else f"T{slot - 5}"
     with st.expander(f"Журнал событий раунда · {len(events)} токенов"):
         display = events[["elapsed", "event_type", "actor_slot", "target_slot", "weapon", "damage"]].copy()
-        config = json.loads((artifact_folder(root) / "tokenizer.json").read_text(encoding="utf-8"))
+        config = json.loads(((Path(model_dir) if model_dir is not None else artifact_folder(root)) / "tokenizer.json").read_text(encoding="utf-8"))
         display.insert(1, "Код токена", display.event_type.map(config["event_types"]).fillna(
             config["event_types"]["UNK"]).astype(int))
         display["actor_slot"] = display.actor_slot.map(actor)

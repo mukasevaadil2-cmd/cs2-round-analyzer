@@ -17,9 +17,9 @@ import pandas as pd
 from sklearn.metrics import brier_score_loss
 from sklearn.model_selection import StratifiedGroupKFold
 
-from event_gru_predictor import input_signature, predict_encoded, prediction_function
+from event_gru_predictor import input_signature, predict_encoded, prediction_function, state_input_width
 from event_tokenizer import EventTokenizer, STATE_FEATURES, batches
-from train_position_model import cohort_metrics, evaluate, round_weights
+from train_position_model import cohort_metrics, evaluate, round_weights, feature_sets, snapshot_keys_sha256
 
 ROOT = Path(__file__).resolve().parent
 VARIANT = "События + позиции"
@@ -47,7 +47,7 @@ def make_model(tokenizer, tf, units=32, seed=42):
         inputs[name] = layers.Input((None,), dtype="int32", name=name)
         embeddings.append(layers.Embedding(count, dimensions[name], name=f"{name}_embedding")(inputs[name]))
     inputs["event_numbers"] = layers.Input((None, 10), name="event_numbers")
-    inputs["state"] = layers.Input((36,), name="state")
+    inputs["state"] = layers.Input((len(tokenizer.state_features) + 2,), name="state")
     event_vectors = layers.Concatenate(name="event_fields")([*embeddings, inputs["event_numbers"]])
     event_vectors = layers.Dense(32, activation="tanh", name="event_projection")(event_vectors)
     mask = tf.keras.ops.not_equal(inputs["event_type"], 0)
@@ -65,7 +65,7 @@ def train_function(model, tf):
     optimizer = tf.keras.optimizers.Adam(learning_rate=.001)
     optimizer.build(model.trainable_variables)
 
-    @tf.function(input_signature=[input_signature(tf), tf.TensorSpec((None,), tf.float32),
+    @tf.function(input_signature=[input_signature(tf, state_input_width(model)), tf.TensorSpec((None,), tf.float32),
                                  tf.TensorSpec((None,), tf.float32)])
     def step(inputs, y, weights):
         with tf.GradientTape() as tape:
@@ -129,10 +129,11 @@ def summarize_lengths(encoded):
             "truncated_fraction": float((values > encoded.categoricals.shape[1]).mean())}
 
 
-def check_inputs(states, events):
+def check_inputs(states, events, state_features=None):
+    state_features = STATE_FEATURES if state_features is None else state_features
     if states.duplicated(["demo_sha256", "tick"]).any():
         raise ValueError("Duplicate state keys")
-    if not np.isfinite(states[STATE_FEATURES].to_numpy(dtype=float)).all():
+    if not np.isfinite(states[state_features].to_numpy(dtype=float)).all():
         raise ValueError("Invalid state features")
     if set(states.split) != {"train", "test"}:
         raise ValueError("Expected frozen train/test roles")
@@ -160,7 +161,7 @@ def benchmark(train, events, args, tf):
     val = np.arange(len(fitting), len(subset))
     fitting = subset.iloc[fit]
     selected_events = events[events.demo_sha256.isin(set(fitting.demo_sha256))]
-    tokenizer = EventTokenizer(args.max_events).fit(fitting, selected_events)
+    tokenizer = EventTokenizer(args.max_events, state_features=args.state_features).fit(fitting, selected_events)
     encoded = tokenizer.transform(subset, events)
     model = make_model(tokenizer, tf, args.units, args.seed)
     args.max_epochs = min(2, args.max_epochs)
@@ -176,9 +177,12 @@ def benchmark(train, events, args, tf):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--states", type=Path, default=ROOT / "data/position_dataset_50/position_states.parquet")
+    parser.add_argument("--states", type=Path)
     parser.add_argument("--events", type=Path, default=ROOT / "data/position_dataset_50/events/events.parquet")
-    parser.add_argument("--output-dir", type=Path, default=ROOT / "data/position_dataset_50/event_gru")
+    parser.add_argument("--output-dir", type=Path)
+    parser.add_argument("--baseline-dir", type=Path,
+                        help="Directory with matching saved tabular models; never refitted here")
+    parser.add_argument("--feature-set", choices=["original", "equipment"], default="original")
     parser.add_argument("--max-events", type=int, default=256)
     parser.add_argument("--units", type=int, default=32)
     parser.add_argument("--max-epochs", type=int, default=20)
@@ -188,6 +192,16 @@ def main():
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--benchmark", action="store_true")
     args = parser.parse_args()
+    dataset_dir = ROOT / "data" / "position_dataset_50"
+    if args.feature_set == "equipment":
+        dataset_dir /= "equipment"
+    args.states = args.states or dataset_dir / "position_states.parquet"
+    args.output_dir = args.output_dir or dataset_dir / "event_gru"
+    args.baseline_dir = args.baseline_dir or (dataset_dir / "classic" if args.feature_set == "equipment" else ROOT)
+    if (args.feature_set == "equipment"
+            and args.output_dir.resolve() == (ROOT / "data/position_dataset_50/event_gru").resolve()):
+        parser.error("Use a separate output directory for the equipment GRU")
+    args.state_features = feature_sets(args.feature_set)[1]
     if min(args.max_epochs, args.patience, args.batch_size, args.units) < 1 or not 2 <= args.folds <= 41:
         parser.error("Positive training settings and at least two folds are required")
     os.environ.setdefault("TF_CPP_MIN_LOG_LEVEL", "2")
@@ -197,11 +211,17 @@ def main():
     tf.keras.utils.set_random_seed(args.seed)
     tf.config.experimental.enable_op_determinism()
     states, events = pd.read_parquet(args.states), pd.read_parquet(args.events)
-    train, test = check_inputs(states, events)
+    train, test = check_inputs(states, events, args.state_features)
     train_events = events[events.split.eq("train")].copy()
     if args.benchmark:
         benchmark(train, train_events, args, tf)
         return
+    # Fail before any neural fit if the intended comparison artifacts are absent
+    # or belong to another dataset. Reading these models is not test inference.
+    for filename in ["position_baseline_model.joblib", "position_model.joblib"]:
+        bundle = joblib.load(args.baseline_dir / filename)
+        if bundle.get("dataset_sha256") != digest(args.states):
+            raise ValueError("Saved tabular baseline uses a different dataset")
     out = args.output_dir.resolve()
     out.mkdir(parents=True, exist_ok=True)
     protocol = {
@@ -219,6 +239,10 @@ def main():
         "test_demo_sha256": sorted(test.demo_sha256.unique()),
         "runtime": {"tensorflow": tf.__version__, "keras": tf.keras.__version__, "numpy": np.__version__},
     }
+    if args.feature_set != "original":
+        protocol.update(feature_set=args.feature_set, state_features=args.state_features,
+                        baseline_dir=args.baseline_dir.resolve().relative_to(ROOT).as_posix(),
+                        source_state_dataset_sha256=digest(ROOT / "data/position_dataset_50/position_states.parquet"))
     protocol_path = out / "protocol.json"
     if protocol_path.exists() and json.loads(protocol_path.read_text(encoding="utf-8")) != protocol:
         raise ValueError("Existing experiment has different settings/data; use another --output-dir")
@@ -227,7 +251,7 @@ def main():
     write_json(protocol_path, protocol)  # Frozen before validation and test inference.
     started = time.monotonic()
     splitter = StratifiedGroupKFold(n_splits=args.folds, shuffle=True, random_state=args.seed)
-    splits = list(splitter.split(train[STATE_FEATURES], train.ct_win, train.demo_filename))
+    splits = list(splitter.split(train[args.state_features], train.ct_win, train.demo_filename))
     y = train.ct_win.to_numpy(dtype=np.float32)
     oof = np.full(len(train), np.nan)
     folds, epochs = [], []
@@ -250,7 +274,7 @@ def main():
             gc.collect()
             fitting = train.iloc[fit]
             fitting_events = train_events[train_events.demo_filename.isin(fit_names)]
-            tokenizer = EventTokenizer(args.max_events).fit(fitting, fitting_events)
+            tokenizer = EventTokenizer(args.max_events, state_features=args.state_features).fit(fitting, fitting_events)
             tokenizer.save(fold_dir)
             encoded = tokenizer.transform(train, train_events)
             train_w = np.ones(len(train), np.float32)
@@ -276,7 +300,7 @@ def main():
                "oof_metrics": evaluate(train.ct_win, oof, round_weights(train))})
     tf.keras.backend.clear_session()
     gc.collect()
-    tokenizer = EventTokenizer(args.max_events).fit(train, train_events)
+    tokenizer = EventTokenizer(args.max_events, state_features=args.state_features).fit(train, train_events)
     tokenizer.save(out)
     encoded = tokenizer.transform(train, train_events)
     context = summarize_lengths(encoded)
@@ -315,13 +339,13 @@ def main():
     saved_validation.to_parquet(out / "validation_predictions.parquet", index=False)
     baselines = {}
     for name, filename in [("Без позиций", "position_baseline_model.joblib"), ("С позициями", "position_model.joblib")]:
-        bundle = joblib.load(ROOT / filename)
+        bundle = joblib.load(args.baseline_dir / filename)
         if bundle["dataset_sha256"] != protocol["dataset_sha256"]:
             raise ValueError("Saved tabular baseline uses a different dataset")
         baseline_p = bundle["model"].predict_proba(test[bundle["features"]])[:, list(bundle["model"].classes_).index(1)]
         baselines[name] = {"algorithm": bundle["metrics"]["algorithm"],
                            **evaluate(test.ct_win, baseline_p, round_weights(test)),
-                           "test_cohorts": cohort_metrics(test, baseline_p), "artifact_sha256": digest(ROOT / filename)}
+                           "test_cohorts": cohort_metrics(test, baseline_p), "artifact_sha256": digest(args.baseline_dir / filename)}
     report = {"schema_version": 1, "data_file": args.states.resolve().relative_to(ROOT).as_posix(),
               "dataset_sha256": protocol["dataset_sha256"], "events_sha256": protocol["events_sha256"],
               "train_demos": 41, "test_demos": 9, "train_states": len(train), "test_states": len(test),
@@ -335,6 +359,12 @@ def main():
               "evaluation": {"unit": "same 3948 five-second anchors, grouped whole-demo train/test",
                              "selection": "fixed small architecture; early stopping and final epoch selected only from train CV",
                              "limitation": "Reused 9-demo monitoring test; added event information and neural architecture are compared jointly, not an isolated order ablation"}}
+    if args.feature_set != "original":
+        report.update(feature_set=args.feature_set, state_features=args.state_features,
+                      baseline_dir=args.baseline_dir.resolve().relative_to(ROOT).as_posix(),
+                      source_state_dataset_sha256=protocol["source_state_dataset_sha256"],
+                      snapshot_keys_sha256=snapshot_keys_sha256(states),
+                      test_snapshot_keys_sha256=snapshot_keys_sha256(test))
     write_json(out / "training_history.json", {"folds": folds, "final": final_history})
     write_json(out / "metrics.json", report)
     print(json.dumps({"algorithm": ALGORITHM, "accuracy": result["accuracy"], "brier": result["brier"],

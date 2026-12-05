@@ -23,6 +23,23 @@ from position_features import BASE_FEATURES, POSITION_FEATURES
 ROOT = Path(__file__).resolve().parent
 
 
+def feature_sets(feature_set="original"):
+    """Keep the old 9/34 predictors available beside equipment-enriched inputs."""
+    if feature_set == "original":
+        return list(BASE_FEATURES), list(BASE_FEATURES + POSITION_FEATURES)
+    if feature_set == "equipment":
+        from equipment_features import ENRICHED_BASE_FEATURES, ENRICHED_POSITION_FEATURES
+        return list(ENRICHED_BASE_FEATURES), list(ENRICHED_POSITION_FEATURES)
+    raise ValueError(f"Unknown feature set: {feature_set}")
+
+
+def snapshot_keys_sha256(frame):
+    """Comparable identity/target fingerprint even when predictors are added."""
+    keys = frame[["demo_sha256", "round", "tick", "ct_win"]].sort_values(
+        ["demo_sha256", "tick"]).reset_index(drop=True)
+    return hashlib.sha256(pd.util.hash_pandas_object(keys, index=False).to_numpy().tobytes()).hexdigest()
+
+
 def model_candidates():
     """Одинаковые кандидаты для экспериментов с позициями и без них."""
     def imputer():
@@ -128,15 +145,24 @@ def grouped_cv(X, y, metadata, folds=5, demo_column="demo_filename", round_colum
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--data", type=Path, default=ROOT / "data" / "position_dataset_50" / "position_states.parquet")
-    parser.add_argument("--output-dir", type=Path, default=ROOT)
+    parser.add_argument("--data", type=Path)
+    parser.add_argument("--output-dir", type=Path)
     parser.add_argument("--folds", type=int, default=5)
+    parser.add_argument("--feature-set", choices=["original", "equipment"], default="original")
     args = parser.parse_args()
+    dataset_dir = ROOT / "data" / "position_dataset_50"
+    if args.feature_set == "equipment":
+        dataset_dir /= "equipment"
+    args.data = args.data or dataset_dir / "position_states.parquet"
+    args.output_dir = args.output_dir or (dataset_dir / "classic" if args.feature_set == "equipment" else ROOT)
+    if args.feature_set == "equipment" and args.output_dir.resolve() == ROOT:
+        parser.error("Use a separate output directory for the equipment experiment")
     args.output_dir.mkdir(parents=True, exist_ok=True)
     with args.data.open("rb") as source:
         dataset_sha256 = hashlib.file_digest(source, "sha256").hexdigest()
     data_file = args.data.resolve().relative_to(ROOT).as_posix() if args.data.resolve().is_relative_to(ROOT) else str(args.data.resolve())
     df = pd.read_parquet(args.data)
+    base_features, position_features = feature_sets(args.feature_set)
     if "cohort" not in df:
         df["cohort"] = "legacy_pilot"
     if not df.split.isin(["train", "test"]).all():
@@ -156,12 +182,12 @@ def main():
         assert not df.duplicated(["demo_sha256", "tick"]).any(), "Duplicate demo-hash snapshots"
     assert not df.duplicated(["demo_filename", "tick"]).any(), "Duplicate snapshots"
     assert set(df.ct_win.unique()) <= {0, 1}, "Unknown target label"
-    if not np.isfinite(df[BASE_FEATURES + POSITION_FEATURES].to_numpy(dtype=float)).all():
+    if not np.isfinite(df[position_features].to_numpy(dtype=float)).all():
         raise ValueError("Missing or non-finite features")
     metrics, prediction_rows = {}, []
     test_weights = round_weights(test)
     first = test.sort_values("tick").drop_duplicates(["demo_filename", "round"])
-    for name, features in (("Без позиций", BASE_FEATURES), ("С позициями", BASE_FEATURES + POSITION_FEATURES)):
+    for name, features in (("Без позиций", base_features), ("С позициями", position_features)):
         print(f"\n{name}: {len(features)} features", flush=True)
         selected, validation = grouped_cv(train[features], train.ct_win, train, args.folds)
         # Выбор уже зафиксирован. Метрики остальных кандидатов нужны для отчёта.
@@ -186,6 +212,7 @@ def main():
         metrics[name] = result
         filename = "position_model.joblib" if name == "С позициями" else "position_baseline_model.joblib"
         joblib.dump({"model": model, "features": features, "feature_source": "snapshot",
+            "feature_set": args.feature_set,
             "dataset_sha256": dataset_sha256, "data_file": data_file,
             "metrics": {"algorithm": selected, "test_accuracy": result["accuracy"], "test_brier": result["brier"],
                 "train_matches": int(train.demo_filename.nunique()),
@@ -199,7 +226,13 @@ def main():
     for (split, cohort), subset in df.groupby(["split", "cohort"], sort=True):
         cohort_counts[f"{split}/{cohort}"] = {"demos": int(subset.demo_filename.nunique()),
             "states": len(subset), "rounds": len(subset[["demo_filename", "round"]].drop_duplicates())}
+    source_states = ROOT / "data" / "position_dataset_50" / "position_states.parquet"
     report = {"dataset_sha256": dataset_sha256, "data_file": data_file, "cohorts": cohort_counts,
+        "feature_set": args.feature_set,
+        "features": {"Без позиций": base_features, "С позициями": position_features},
+        "source_state_dataset_sha256": hashlib.sha256(source_states.read_bytes()).hexdigest(),
+        "snapshot_keys_sha256": snapshot_keys_sha256(df),
+        "test_snapshot_keys_sha256": snapshot_keys_sha256(test),
         "train_demos": int(train.demo_filename.nunique()), "test_demos": int(test.demo_filename.nunique()),
         "train_states": len(train), "test_states": len(test),
         "train_rounds": len(train[["demo_filename", "round"]].drop_duplicates()),

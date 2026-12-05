@@ -53,10 +53,16 @@ class EventTokenizer:
     categorical values map to UNK. Padding is type=0 and never a real event.
     """
 
-    def __init__(self, max_events=256):
+    def __init__(self, max_events=256, state_features=None):
         if not 1 <= max_events <= 32767:
             raise ValueError("max_events must be between 1 and 32767")
         self.max_events = int(max_events)
+        self.state_features = list(STATE_FEATURES if state_features is None else state_features)
+        forbidden = {"ct_win", "round_end_reason", "winner", "winner_side", "demo_filename",
+                     "demo_sha256", "split", "cohort", "round", "tick", "steamid", "name"}
+        if (not self.state_features or len(self.state_features) != len(set(self.state_features))
+                or forbidden.intersection(self.state_features)):
+            raise ValueError("State features must be a unique, nonempty predictor-only list")
         self.event_types = dict(DEFAULT_TYPES)
         self.weapon = {"PAD": 0, "UNK": 1}
         self.grenade = {"PAD": 0, "UNK": 1}
@@ -71,7 +77,7 @@ class EventTokenizer:
             values = sorted({_text(v) for v in events[field].fillna("") if _text(v)})
             setattr(self, field, {"PAD": 0, "UNK": 1, **{v: i + 2 for i, v in enumerate(values)}})
         _, auxiliary = self._prefixes(states, events)
-        values = np.column_stack([states[STATE_FEATURES].to_numpy(dtype=np.float32), auxiliary])
+        values = np.column_stack([states[self.state_features].to_numpy(dtype=np.float32), auxiliary])
         if not np.isfinite(values).all():
             raise ValueError("Non-finite state features")
         self.state_mean = values.mean(axis=0, dtype=np.float64).astype(np.float32)
@@ -135,7 +141,7 @@ class EventTokenizer:
             lengths[i], full_lengths[i] = len(cat), full
             cats[i, :len(cat)] = cat
             numbers[i, :len(cat)] = num
-        values = np.column_stack([states[STATE_FEATURES].to_numpy(dtype=np.float32), auxiliary])
+        values = np.column_stack([states[self.state_features].to_numpy(dtype=np.float32), auxiliary])
         values = ((values - self.state_mean) / self.state_scale).astype(np.float32)
         if not np.isfinite(values).all():
             raise ValueError("Non-finite scaled states")
@@ -149,7 +155,7 @@ class EventTokenizer:
         payload = {"schema_version": 1, "max_events": self.max_events,
                    "event_types": self.event_types, "weapon": self.weapon, "grenade": self.grenade,
                    "categorical_features": CATEGORICAL_FEATURES, "numeric_features": NUMERIC_FEATURES,
-                   "state_features": STATE_FEATURES,
+                   "state_features": self.state_features,
                    "derived_state_features": ["event_age", "log_prefix_event_count"],
                    "policy": "last max_events events with event.tick <= query.tick; right padding; reset each round",
                    "numeric_scales": {"damage": 100, "elapsed": 180, "delta_time": 30, "event_age": 180},
@@ -161,13 +167,20 @@ class EventTokenizer:
     def load(cls, folder):
         folder = Path(folder)
         payload = json.loads((folder / "tokenizer.json").read_text(encoding="utf-8"))
-        if payload["state_features"] != STATE_FEATURES or payload["numeric_features"] != NUMERIC_FEATURES:
+        if (payload["numeric_features"] != NUMERIC_FEATURES
+                or payload.get("categorical_features") != CATEGORICAL_FEATURES
+                or payload.get("derived_state_features") != ["event_age", "log_prefix_event_count"]):
             raise ValueError("Unsupported tokenizer feature schema")
-        tokenizer = cls(payload["max_events"])
+        tokenizer = cls(payload["max_events"], state_features=payload["state_features"])
         for name in ("event_types", "weapon", "grenade"):
             setattr(tokenizer, name, payload[name])
         with np.load(folder / "state_scaler.npz") as values:
             tokenizer.state_mean, tokenizer.state_scale = values["mean"], values["scale"]
+        width = len(tokenizer.state_features) + 2
+        if (tokenizer.state_mean.shape != (width,) or tokenizer.state_scale.shape != (width,)
+                or not np.isfinite(tokenizer.state_mean).all()
+                or not np.isfinite(tokenizer.state_scale).all() or (tokenizer.state_scale <= 0).any()):
+            raise ValueError("Invalid saved state scaler")
         return tokenizer
 
 

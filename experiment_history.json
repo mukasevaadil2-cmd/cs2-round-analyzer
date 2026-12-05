@@ -73,6 +73,45 @@
       "source_sha256": "c078b8aa5f5cdcefd5a21fdbaf8573b2a61f98a5ed14676f16bb300cda9db575",
       "variant": "События + позиции",
       "id": "33cce9962b69e157"
+    },
+    {
+      "label": "Обычная модель + снаряжение, 50 демо",
+      "dataset_demos": 50,
+      "train_demos": 41,
+      "test_demos": 9,
+      "train_states": 16324,
+      "test_states": 3948,
+      "algorithm": "Логистическая регрессия",
+      "accuracy": 0.7416413373860182,
+      "brier": 0.16859688012006926,
+      "accuracy_digits": 2,
+      "brier_digits": 4,
+      "source_file": "data/position_dataset_50/equipment/classic/position_model_metrics.json",
+      "source_commit": null,
+      "dataset_sha256": "9dad3e6243140c481efc038b83b634230328fe8b314621128c91a4bfaaac53e1",
+      "source_sha256": "59e0ee12993b2ccd49839edc8879271c4fe075b4c456331741233494c5262e6c",
+      "feature_set": "equipment",
+      "id": "357d40ed6c6e0148"
+    },
+    {
+      "label": "GRU + снаряжение, 50 демо",
+      "dataset_demos": 50,
+      "train_demos": 41,
+      "test_demos": 9,
+      "train_states": 16324,
+      "test_states": 3948,
+      "algorithm": "GRU + события и позиции",
+      "accuracy": 0.7282168186423505,
+      "brier": 0.17152616638563173,
+      "accuracy_digits": 2,
+      "brier_digits": 4,
+      "source_file": "data/position_dataset_50/equipment/event_gru/metrics.json",
+      "source_commit": null,
+      "dataset_sha256": "9dad3e6243140c481efc038b83b634230328fe8b314621128c91a4bfaaac53e1",
+      "source_sha256": "d8bcb320e56f6902637f8136e2405739e8dd8186a4b688b057f303cefa871060",
+      "variant": "События + позиции",
+      "feature_set": "equipment",
+      "id": "45995ef2159e9a54"
     }
   ]
 }

@@ -44,6 +44,8 @@ def make_run(path, label, accuracy_digits, brier_digits, commit=None, include_so
         run["source_sha256"] = hashlib.sha256(raw).hexdigest()
     if variant != "С позициями":
         run["variant"] = variant
+    if report.get("feature_set", "original") != "original":
+        run["feature_set"] = report["feature_set"]
     run["id"] = run_identity(run)
     return run
 
@@ -65,8 +67,9 @@ def exact_source_commit(path):
 
 def plot_history(report):
     runs = report["runs"]
-    labels = [f"{'GRU' if 'GRU' in r['algorithm'] else f'Этап {i + 1}'}: {r['dataset_demos']} демо\nТестовых демо: {r['test_demos']}"
-              for i, r in enumerate(runs)]
+    labels = [f"{'GRU' if 'GRU' in r['algorithm'] else 'Этап'} {i + 1}: {r['dataset_demos']} демо\n"
+              + ("Снаряжение\n" if r.get("feature_set") == "equipment" else "")
+              + f"Тестовых демо: {r['test_demos']}" for i, r in enumerate(runs)]
     colors = ["#9AA8B6"] * (len(runs) - 1) + ["#336B87"]
     fig, axes = plt.subplots(1, 2, figsize=(max(11, 3.4 * len(runs)), 5))
     fig.suptitle("История результатов проекта", fontsize=17, fontweight="bold", y=.98)

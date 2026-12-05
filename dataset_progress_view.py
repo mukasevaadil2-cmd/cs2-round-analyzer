@@ -140,7 +140,9 @@ def _render_history(folder, runs):
         accuracy = f"{100 * run['accuracy']:.{run['accuracy_digits']}f}%"
         brier = f"{run['brier']:.{run['brier_digits']}f}"
         rows.append({
-            "Этап": f"{'GRU' if 'GRU' in run['algorithm'] else f'Этап {index}'}: {run['dataset_demos']} демо\nТест: {run['test_demos']}",
+            "Этап": f"{'GRU' if 'GRU' in run['algorithm'] else 'Этап'} {index}: {run['dataset_demos']} демо\n"
+                    + ("Снаряжение\n" if run.get("feature_set") == "equipment" else "")
+                    + f"Тест: {run['test_demos']}",
             "Запуск": run["label"],
             "Демок в датасете": run["dataset_demos"],
             "Обучающих демок": run["train_demos"],
@@ -186,6 +188,7 @@ def _render_history(folder, runs):
     with st.expander("Подробности запусков"):
         st.dataframe(pd.DataFrame([{
             "Запуск": run["label"], "Алгоритм": run["algorithm"],
+            "Признаки": "Со снаряжением" if run.get("feature_set") == "equipment" else "Исходные",
             "Обучающих состояний": run["train_states"],
             "Тестовых состояний": run["test_states"],
             "Источник результата": run["source_file"],
