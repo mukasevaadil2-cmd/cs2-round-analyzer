@@ -26,7 +26,8 @@ TUNED_POSITION_70 = "tuned_position_70"
 TUNED_GRU_70 = "tuned_gru_70"
 TUNED_MLP_70 = "tuned_mlp_70"
 TUNED_KEYS = {TUNED_POSITION_70, TUNED_GRU_70, TUNED_MLP_70}
-TACTICAL_KEYS = {TACTICAL_POSITION_70, TACTICAL_GRU_70, TACTICAL_MLP_70, *TUNED_KEYS}
+HGB_POSITION_70 = "hgb_position_70"
+TACTICAL_KEYS = {TACTICAL_POSITION_70, TACTICAL_GRU_70, TACTICAL_MLP_70, *TUNED_KEYS, HGB_POSITION_70}
 EQUIPMENT_KEYS = {EQUIPMENT_BASE, EQUIPMENT_POSITION, EQUIPMENT_GRU, EQUIPMENT_MLP,
                   EQUIPMENT_BASE_70, EQUIPMENT_POSITION_70, EQUIPMENT_GRU_70, EQUIPMENT_MLP_70,
                   *TACTICAL_KEYS}
@@ -41,7 +42,8 @@ def equipment_kind(key):
     if key in TACTICAL_KEYS:
         return {TACTICAL_POSITION_70: EQUIPMENT_POSITION, TACTICAL_GRU_70: EQUIPMENT_GRU,
                 TACTICAL_MLP_70: EQUIPMENT_MLP, TUNED_POSITION_70: EQUIPMENT_POSITION,
-                TUNED_GRU_70: EQUIPMENT_GRU, TUNED_MLP_70: EQUIPMENT_MLP}[key]
+                TUNED_GRU_70: EQUIPMENT_GRU, TUNED_MLP_70: EQUIPMENT_MLP,
+                HGB_POSITION_70: EQUIPMENT_POSITION}[key]
     return key.removesuffix("_70")
 
 
@@ -58,6 +60,8 @@ def equipment_model_path(root, key):
             equipment_folder(root, equipment_stage(key)))
     if key in TUNED_KEYS:
         base = base / "tuning"
+    if key == HGB_POSITION_70:
+        return base / "hgb/position_model.joblib"
     kind = equipment_kind(key)
     return base / ("event_gru/model.keras" if kind == EQUIPMENT_GRU else
                    "mlp/model.keras" if kind == EQUIPMENT_MLP else
@@ -306,7 +310,7 @@ def predict_equipment_match(root, index, replays, key, replay_dir=None, predicto
     else:
         bundle = joblib.load(equipment_model_path(root, key))
         probability = bundle["model"].predict_proba(states[bundle["features"]])[:, list(bundle["model"].classes_).index(1)]
-        if key in TUNED_KEYS:
+        if key in TUNED_KEYS or key == HGB_POSITION_70:
             scores = tactical_report["models"]["С позициями"]
             metrics = {"algorithm": scores["algorithm"], "test_accuracy": scores["accuracy"],
                        "test_brier": scores["brier"], "train_matches": tactical_report["train_demos"],
@@ -331,7 +335,7 @@ def predict_equipment_match(root, index, replays, key, replay_dir=None, predicto
             replay["tactical_context"] = {"zones_sha256": tactical_report["zones_sha256"],
                                            "coordinate_precision": "0.1 radar pixel; 2D only",
                                            "events_policy": "tick <= current frame tick"}
-            if key in TUNED_KEYS:
+            if key in TUNED_KEYS or key == HGB_POSITION_70:
                 replay["tuning_context"] = {"selected_candidate": tactical_report.get("selected_candidate"),
                                              "selected_parameters": tactical_report.get("selected_parameters", {}),
                                              "selection_criterion": "train-only OOF unweighted accuracy",

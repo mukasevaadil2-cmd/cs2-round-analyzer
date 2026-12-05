@@ -114,7 +114,7 @@ def plot_long_history(report):
     runs = report["runs"]
     labels = []
     for i, run in enumerate(runs, 1):
-        algorithm = "GRU" if "GRU" in run["algorithm"] else "MLP" if "MLP" in run["algorithm"] else "LR"
+        algorithm = "HGB" if "HistGradientBoosting" in run["algorithm"] else "GRU" if "GRU" in run["algorithm"] else "MLP" if "MLP" in run["algorithm"] else "LR"
         variant = "Зоны + C4: тюнинг" if run.get("tuning") else "Зоны + C4" if run.get("feature_set") == "tactical" else "Снаряжение" if run.get("feature_set") == "equipment" else "Исходные признаки"
         labels.append(f"{i}. {algorithm} · {run['dataset_demos']} демо\n{variant}")
     fig, axes = plt.subplots(1, 2, figsize=(14, max(7, .52 * len(runs) + 2)), sharey=True)

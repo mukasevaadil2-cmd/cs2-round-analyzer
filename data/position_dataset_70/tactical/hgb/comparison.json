@@ -1,0 +1,81 @@
+{
+  "source_sha256": "1ede75688074fbf3bf6625f23476fc341d7d1feebbce89b374e3a956cf8fa1a9",
+  "selection": "training grouped OOF accuracy@0.5",
+  "fresh_holdout": false,
+  "models": {
+    "monitoring9_models": {
+      "baseline/classic": {
+        "accuracy": 0.7484802431610942,
+        "brier": 0.16697454691436836,
+        "round_weighted_brier": 0.15710046215259552
+      },
+      "baseline/gru": {
+        "accuracy": 0.7254305977710233,
+        "brier": 0.17252696695353795,
+        "round_weighted_brier": 0.1612145210456699
+      },
+      "baseline/mlp": {
+        "accuracy": 0.7411347517730497,
+        "brier": 0.16265734222012918,
+        "round_weighted_brier": 0.15480890337339126
+      },
+      "tuned/classic": {
+        "accuracy": 0.7416413373860182,
+        "brier": 0.16750914554541338,
+        "round_weighted_brier": 0.15764361569751756
+      },
+      "tuned/gru": {
+        "accuracy": 0.7449341438703141,
+        "brier": 0.16669968688630013,
+        "round_weighted_brier": 0.1557917916449142
+      },
+      "tuned/mlp": {
+        "accuracy": 0.7350557244174265,
+        "brier": 0.1688911710508802,
+        "round_weighted_brier": 0.15839671695734642
+      },
+      "hgb": {
+        "accuracy": 0.7393617021276596,
+        "brier": 0.16363628931282467,
+        "round_weighted_brier": 0.15322150435646734
+      }
+    },
+    "models": {
+      "baseline/classic": {
+        "accuracy": 0.7099400171379606,
+        "brier": 0.17962143019540258,
+        "round_weighted_brier": 0.16801293174380338
+      },
+      "baseline/gru": {
+        "accuracy": 0.7433590402742074,
+        "brier": 0.1761174218410699,
+        "round_weighted_brier": 0.1650360632858803
+      },
+      "baseline/mlp": {
+        "accuracy": 0.7232219365895458,
+        "brier": 0.17081654150087958,
+        "round_weighted_brier": 0.16179741826469787
+      },
+      "tuned/classic": {
+        "accuracy": 0.712082262210797,
+        "brier": 0.1751956953159316,
+        "round_weighted_brier": 0.1642011975609451
+      },
+      "tuned/gru": {
+        "accuracy": 0.7215081405312768,
+        "brier": 0.17635718388779476,
+        "round_weighted_brier": 0.16767726944521544
+      },
+      "tuned/mlp": {
+        "accuracy": 0.7249357326478149,
+        "brier": 0.16986730011324352,
+        "round_weighted_brier": 0.16130726651774724
+      },
+      "hgb": {
+        "accuracy": 0.7305055698371894,
+        "brier": 0.16675808475209777,
+        "round_weighted_brier": 0.15942872379124146
+      }
+    }
+  }
+}

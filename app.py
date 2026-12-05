@@ -1,18 +1,16 @@
-"""Первый интерфейс: реальные тестовые состояния и прогноз нашей модели."""
+"""Повтор матчей и компактное сравнение сохранённых моделей CS2."""
 
 import base64
 import json
 from pathlib import Path
 
-import altair as alt
 import joblib
 import pandas as pd
 import streamlit as st
 import streamlit.components.v1 as components
 
 from predict_replay import predict_replay
-from dataset_progress_view import render_dataset_progress
-from event_gru_view import read_gru_report, render_event_gru_comparison, render_event_round_log
+from event_gru_view import read_gru_report, render_event_round_log
 from event_replay import (GRU_MODEL_KEY, EventReplayUnavailable, artifact_folder,
                           artifact_revision, artifacts_ready, predict_event_match,
                           replay_model_metrics, source_metadata)
@@ -20,14 +18,15 @@ from equipment_replay import (EQUIPMENT_BASE, EQUIPMENT_POSITION, EQUIPMENT_GRU,
                               EQUIPMENT_BASE_70, EQUIPMENT_POSITION_70, EQUIPMENT_GRU_70, EQUIPMENT_MLP_70,
                               TACTICAL_POSITION_70, TACTICAL_GRU_70, TACTICAL_MLP_70, TACTICAL_KEYS,
                               TUNED_POSITION_70, TUNED_GRU_70, TUNED_MLP_70, TUNED_KEYS,
+                              HGB_POSITION_70,
                               EQUIPMENT_KEYS, equipment_model_path, equipment_model_ready,
                               equipment_revision, predict_equipment_match, equipment_stage, equipment_kind,
                               equipment_dataset_folder, equipment_source_metadata, reserved_holdout_source)
-from equipment_view import read_equipment_report, render_equipment_comparison
-from state_mlp_view import read_state_mlp_report, render_state_mlp_comparison
-from stage_comparison_view import render_stage_comparison, render_fresh_holdout
-from tactical_view import read_tactical_report, render_tactical_comparison, add_tactical_overlay
-from tuning_view import render_tuning_comparison, render_tuned_parameters
+from equipment_view import read_equipment_report
+from state_mlp_view import read_state_mlp_report
+from tactical_view import read_tactical_report, add_tactical_overlay
+from tuning_view import render_tuned_parameters
+from compact_analysis_view import read_hgb_report, render_compact_analysis
 
 
 folder = Path(__file__).resolve().parent
@@ -157,6 +156,9 @@ if replay_sources:
             if equipment_model_ready(folder, key):
                 count = len(json.loads((equipment_dataset_folder(folder, 70) / "position_demos.json").read_text(encoding="utf-8")))
                 equipment_choices.append((f"{text} · {count} демо", key))
+        if equipment_model_ready(folder, HGB_POSITION_70):
+            count = len(json.loads((equipment_dataset_folder(folder, 70) / "position_demos.json").read_text(encoding="utf-8")))
+            equipment_choices.append((f"HistGradientBoosting · зоны + C4 · {count} демо", HGB_POSITION_70))
         if index_file.exists() and equipment_choices:
             replay_index = json.loads(index_file.read_text(encoding="utf-8"))
             for label, key in equipment_choices:
@@ -183,7 +185,8 @@ if replay_sources:
                        "Прогноз учитывает только события до выбранного кадра.")
         if model_file in EQUIPMENT_KEYS:
             stage, kind = equipment_stage(model_file), equipment_kind(model_file)
-            report = (read_tactical_report(folder, kind, tuned=model_file in TUNED_KEYS) if model_file in TACTICAL_KEYS else
+            report = (read_hgb_report(folder) if model_file == HGB_POSITION_70 else
+                      read_tactical_report(folder, kind, tuned=model_file in TUNED_KEYS) if model_file in TACTICAL_KEYS else
                       read_state_mlp_report(folder, stage) if kind == EQUIPMENT_MLP else
                       read_equipment_report(folder, neural=kind == EQUIPMENT_GRU, stage=stage))
             variant = "События + позиции" if kind == EQUIPMENT_GRU else (
@@ -204,7 +207,7 @@ if replay_sources:
                 st.caption("Зоны — приближённая ручная 2D-разметка Mirage, без различения этажей. "
                            "Положение C4 берётся из текущего инвентаря или последнего уже наблюдавшегося события; "
                            "события после выбранного кадра не используются.")
-            if model_file in TUNED_KEYS:
+            if model_file in TUNED_KEYS or model_file == HGB_POSITION_70:
                 render_tuned_parameters(report)
         if index_file.exists():
             revision = (equipment_revision(folder, model_file) if model_file in EQUIPMENT_KEYS else
@@ -249,153 +252,4 @@ if replay_sources:
         components.html(html, height=1050, scrolling=False)
         st.stop()
 
-render_dataset_progress(folder)
-
-if (folder / "position_model_metrics.json").exists():
-    pilot = json.loads((folder / "position_model_metrics.json").read_text(encoding="utf-8"))
-    st.subheader("Сравнение моделей с позициями и без них")
-    comparison = pd.DataFrame({
-        "Вариант": ["Без позиций", "С позициями"],
-        "Точность, %": [100 * pilot["models"][name]["accuracy"]
-                          for name in ("Без позиций", "С позициями")],
-    }).set_index("Вариант")
-    st.bar_chart(comparison, y="Точность, %")
-    without_positions = pilot["models"]["Без позиций"]["accuracy"]
-    with_positions = pilot["models"]["С позициями"]["accuracy"]
-    st.caption(f"Проверка на {pilot['test_demos']} демках: без позиций — {without_positions:.1%}, "
-               f"с позициями — {with_positions:.1%}. Обучающих демок: {pilot['train_demos']}.")
-    candidate_rows = []
-    for variant, result in pilot["models"].items():
-        for algorithm, scores in result.get("candidate_test_metrics", {}).items():
-            candidate_rows.append({"Признаки": variant, "Алгоритм": algorithm,
-                "Brier на валидации ↓": result["validation_brier"][algorithm],
-                "Accuracy тест": scores["accuracy"], "Brier тест ↓": scores["brier"],
-                "Выбран": algorithm == result["algorithm"]})
-    if candidate_rows:
-        st.dataframe(pd.DataFrame(candidate_rows), hide_index=True)
-        st.caption("Модель выбирается по Brier на проверках обучающих матчей. "
-                   "Тестовые матчи в выборе не участвуют. Меньше Brier — точнее вероятности.")
-    new_test = pilot["models"]["С позициями"].get("test_cohorts", {}).get("new_holdout")
-    if new_test:
-        st.info(f"Фиксированная проверка: {new_test['demos']} отдельных матчей, "
-                f"accuracy {new_test['accuracy']:.1%}, Brier {new_test['brier']:.3f}. "
-                "Они были отложены до извлечения данных и теперь используются для сравнения этапов.")
-
-render_event_gru_comparison(folder)
-render_equipment_comparison(folder)
-render_state_mlp_comparison(folder)
-render_stage_comparison(folder)
-render_fresh_holdout(folder)
-render_tactical_comparison(folder)
-render_tuning_comparison(folder)
-
-
-@st.cache_data
-def read_states():
-    return pd.read_parquet(folder / "data" / "cs2-round-states.parquet")
-
-
-@st.cache_resource
-def read_model(model_updated):
-    return joblib.load(folder / "model.joblib")
-
-
-df = read_states()
-bundle = read_model((folder / "model.joblib").stat().st_mtime_ns)
-test = df[df["split"] == "test"].copy()
-
-# Кодирование должно быть точно таким же, как в train.py.
-X = pd.get_dummies(test[bundle["features"]], dummy_na=True, dtype=int)
-X = X.reindex(columns=bundle["columns"], fill_value=0)
-X = X.fillna(bundle["fill_values"])
-test["ct_probability"] = bundle["model"].predict_proba(X)[:, 1]
-
-st.markdown("""
-<div class="hero"><h1>CS2 Round Analyzer</h1>
-<p>Как меняется оценка победы в раунде · первый прототип на реальных данных</p></div>
-""", unsafe_allow_html=True)
-
-matches = sorted(test["demo_filename"].unique())
-default_match = "aurora-vs-spirit-m1-mirage.dem"
-match = st.selectbox(
-    "Тестовый матч", matches,
-    index=matches.index(default_match) if default_match in matches else 0,
-)
-states = test[test["demo_filename"] == match].sort_values("tick").reset_index(drop=True)
-
-# В данном выпуске набора каждый раунд содержит ровно 4 сохранённых состояния.
-# Проверяем это по целевой метке, чтобы не смешать соседние раунды.
-assert len(states) % 4 == 0
-assert (states.groupby(states.index // 4)["round_end_reason"].nunique() == 1).all()
-round_count = len(states) // 4
-round_number = st.selectbox("Раунд в наборе данных", range(1, round_count + 1))
-round_states = states.iloc[(round_number - 1) * 4:round_number * 4].copy()
-round_states["step"] = range(1, 5)
-
-if "step" not in st.session_state:
-    st.session_state.step = 1
-left, right = st.columns([1, 1])
-with left:
-    if st.button("← Предыдущее состояние", disabled=st.session_state.step == 1):
-        st.session_state.step -= 1
-with right:
-    if st.button("Следующее состояние →", disabled=st.session_state.step == 4):
-        st.session_state.step += 1
-step = st.slider("Состояние внутри раунда", 1, 4, key="step")
-row = round_states.iloc[step - 1]
-ct_p = float(row["ct_probability"])
-
-col_chart, col_state = st.columns([1.6, 1], gap="large")
-with col_chart:
-    st.subheader(f"Раунд {round_number}: оценка шансов")
-    chart_data = pd.DataFrame({
-        "Состояние": list(range(1, 5)) * 2,
-        "Вероятность": list(round_states["ct_probability"]) +
-                       list(1 - round_states["ct_probability"]),
-        "Команда": ["CT"] * 4 + ["T"] * 4,
-    })
-    chart = alt.Chart(chart_data).mark_line(point=True, strokeWidth=3).encode(
-        x=alt.X("Состояние:O", sort=[1, 2, 3, 4]),
-        y=alt.Y("Вероятность:Q", scale=alt.Scale(domain=[0, 1]),
-                axis=alt.Axis(format="%")),
-        color=alt.Color("Команда:N", scale=alt.Scale(
-            domain=["CT", "T"], range=["#55bfff", "#f5ae51"]
-        )),
-        tooltip=["Состояние", "Команда", alt.Tooltip("Вероятность:Q", format=".1%")],
-    ).properties(height=300)
-    st.altair_chart(chart, width="stretch")
-    if step > 1:
-        previous = float(round_states.iloc[step - 2]["ct_probability"])
-        change = (ct_p - previous) * 100
-        st.info(f"Между состояниями {step-1} и {step} оценка CT изменилась "
-                f"на {change:+.1f} процентного пункта. События между ними "
-                "пока не известны: для этого нужна исходная .dem.")
-
-with col_state:
-    st.subheader(f"Состояние {step} из 4")
-    a, b = st.columns(2)
-    a.metric("Шанс CT", f"{ct_p:.1%}")
-    b.metric("Шанс T", f"{1-ct_p:.1%}")
-    st.progress(ct_p)
-    a, b = st.columns(2)
-    a.metric("CT живы", 5 - int(row["ct_dead"]))
-    b.metric("T живы", 5 - int(row["t_dead"]))
-    a, b = st.columns(2)
-    a.metric("Здоровье CT", int(row["ct_live_hp"]))
-    b.metric("Здоровье T", int(row["t_live_hp"]))
-    phase = "Бомба установлена" if row["phase"] == "bomb_planted" else "До установки бомбы"
-    st.write(f"**Фаза:** {phase}")
-    if pd.notna(row["bombsite"]):
-        st.write(f"**Плент:** {row['bombsite']}")
-    if st.toggle("Показать фактический исход раунда"):
-        reason = row["round_end_reason"]
-        winner = "CT" if reason in {"bomb_defusal", "t_eliminated", "time_ran_out"} else "T"
-        st.success(f"Победила команда {winner} · {reason}")
-
-with st.expander("Откуда взялись эти числа?"):
-    st.write("Это четыре выбранных автором датасета состояния раунда, а не непрерывное "
-             "воспроизведение демки. Вероятности рассчитаны сохранённой моделью "
-             "`model.joblib`. Положение игроков и точные события появятся после "
-             "обработки исходной `.dem`.")
-    st.write(f"**Карта:** {row['map']} · **tick:** {int(row['tick'])} · "
-             f"**время текущей фазы:** {row['time_since_phase_start']:.1f} с")
+render_compact_analysis(folder)

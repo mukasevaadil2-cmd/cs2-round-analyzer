@@ -168,7 +168,7 @@ def _render_history(folder, runs):
             "accuracy_label": accuracy, "brier_label": brier,
         })
         if len(runs) > 13:
-            name = "GRU" if "GRU" in run["algorithm"] else "MLP" if "MLP" in run["algorithm"] else "LR"
+            name = "HGB" if "HistGradientBoosting" in run["algorithm"] else "GRU" if "GRU" in run["algorithm"] else "MLP" if "MLP" in run["algorithm"] else "LR"
             variant = "Тюнинг · зоны + C4" if run.get("tuning") else "Зоны + C4" if run.get("feature_set") == "tactical" else "Снаряжение" if run.get("feature_set") == "equipment" else "Исходные признаки"
             rows[-1]["Этап"] = f"{index}. {name} · {run['dataset_demos']} демо\n{variant}"
     data = pd.DataFrame(rows)
