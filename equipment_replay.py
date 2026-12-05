@@ -15,26 +15,43 @@ EQUIPMENT_BASE = "equipment_base"
 EQUIPMENT_POSITION = "equipment_position"
 EQUIPMENT_GRU = "equipment_gru"
 EQUIPMENT_MLP = "equipment_mlp"
-EQUIPMENT_KEYS = {EQUIPMENT_BASE, EQUIPMENT_POSITION, EQUIPMENT_GRU, EQUIPMENT_MLP}
+EQUIPMENT_BASE_70 = "equipment_base_70"
+EQUIPMENT_POSITION_70 = "equipment_position_70"
+EQUIPMENT_GRU_70 = "equipment_gru_70"
+EQUIPMENT_MLP_70 = "equipment_mlp_70"
+EQUIPMENT_KEYS = {EQUIPMENT_BASE, EQUIPMENT_POSITION, EQUIPMENT_GRU, EQUIPMENT_MLP,
+                  EQUIPMENT_BASE_70, EQUIPMENT_POSITION_70, EQUIPMENT_GRU_70, EQUIPMENT_MLP_70}
 SIDECAR_SCHEMA = 1
 
 
-def equipment_folder(root):
-    return Path(root) / "data" / "position_dataset_50" / "equipment"
+def equipment_stage(key):
+    return 70 if key in {EQUIPMENT_BASE_70, EQUIPMENT_POSITION_70, EQUIPMENT_GRU_70, EQUIPMENT_MLP_70} else 50
+
+
+def equipment_kind(key):
+    return key.removesuffix("_70")
+
+
+def equipment_dataset_folder(root, stage=50):
+    return Path(root) / "data" / f"position_dataset_{int(stage)}"
+
+
+def equipment_folder(root, stage=50):
+    return equipment_dataset_folder(root, stage) / "equipment"
 
 
 def equipment_model_path(root, key):
-    base = equipment_folder(root)
-    return base / ("event_gru/model.keras" if key == EQUIPMENT_GRU else
-                   "mlp/model.keras" if key == EQUIPMENT_MLP else
-                   "classic/position_baseline_model.joblib" if key == EQUIPMENT_BASE else
+    base, kind = equipment_folder(root, equipment_stage(key)), equipment_kind(key)
+    return base / ("event_gru/model.keras" if kind == EQUIPMENT_GRU else
+                   "mlp/model.keras" if kind == EQUIPMENT_MLP else
+                   "classic/position_baseline_model.joblib" if kind == EQUIPMENT_BASE else
                    "classic/position_model.joblib")
 
 
 def _artifact_names(root, key):
-    if key == EQUIPMENT_GRU:
+    if equipment_kind(key) == EQUIPMENT_GRU:
         return ("model.keras", "tokenizer.json", "state_scaler.npz", "metrics.json")
-    if key == EQUIPMENT_MLP:
+    if equipment_kind(key) == EQUIPMENT_MLP:
         return ("model.keras", "feature_schema.json", "state_scaler.npz", "metrics.json")
     return (equipment_model_path(root, key).name, "position_model_metrics.json")
 
@@ -42,15 +59,17 @@ def _artifact_names(root, key):
 def equipment_model_ready(root, key):
     directory = equipment_model_path(root, key).parent
     names = _artifact_names(root, key)
-    shared = [Path(root) / "data/position_dataset_50/events" / name for name in ("events.parquet", "event_manifest.json")]
-    shared.append(Path(root) / "data/position_dataset_50/position_demos.json")
+    dataset = equipment_dataset_folder(root, equipment_stage(key))
+    shared = [dataset / "events" / name for name in ("events.parquet", "event_manifest.json")]
+    shared.append(dataset / "position_demos.json")
     return all((directory / name).is_file() for name in names) and all(path.is_file() for path in shared)
 
 
 def equipment_revision(root, key):
     directory = equipment_model_path(root, key).parent
     paths = [directory / name for name in _artifact_names(root, key)]
-    paths += [Path(root) / "data/position_dataset_50/events" / name for name in ("events.parquet", "event_manifest.json")]
+    paths += [equipment_dataset_folder(root, equipment_stage(key)) / "events" / name
+              for name in ("events.parquet", "event_manifest.json")]
     return tuple(path.stat().st_mtime_ns for path in paths)
 
 
@@ -59,9 +78,47 @@ def _sha(path):
         return hashlib.file_digest(source, "sha256").hexdigest()
 
 
-def replay_requests(root, index, replays):
+def equipment_source_metadata(root, source_demo, source_sha256=None, stage=50):
+    if int(stage) == 50:
+        return source_metadata(root, source_demo, source_sha256)
+    if not source_demo:
+        raise EventReplayUnavailable("У этого повтора не указан исходный файл демки.")
+    dataset = equipment_dataset_folder(root, stage)
+    items = json.loads((dataset / "position_demos.json").read_text(encoding="utf-8"))
+    name = Path(source_demo).name
+    matches = [item for item in items if item["file"] == name]
+    if not matches:
+        matches = [item for item in items if item["file"].split("__", 1)[-1] == name]
+    if source_sha256:
+        matches = [item for item in matches if item["sha256"] == source_sha256]
+    if len(matches) != 1:
+        raise EventReplayUnavailable(f"Для этой демки нет однозначного журнала в этапе {stage}.")
+    selected = matches[0]
+    if selected.get("split") == "holdout":
+        raise EventReplayUnavailable("Свежие holdout-матчи зарезервированы для отдельной итоговой проверки.")
+    manifest = json.loads((dataset / "events/event_manifest.json").read_text(encoding="utf-8"))
+    event_meta = [item for item in manifest.get("files", [])
+                  if item.get("sha256", item.get("demo_sha256")) == selected["sha256"]]
+    if len(event_meta) != 1:
+        raise EventReplayUnavailable("Метаданные полного журнала этой демки не найдены.")
+    return {**selected, **event_meta[0], "sha256": selected["sha256"], "file": selected["file"]}
+
+
+def reserved_holdout_source(root, source_demo, source_sha256=None):
+    path = equipment_dataset_folder(root, 70) / "position_demos.json"
+    if not path.is_file() or not source_demo:
+        return False
+    items = json.loads(path.read_text(encoding="utf-8"))
+    name = Path(source_demo).name
+    return any(item.get("split") == "holdout" and
+               (item.get("sha256") == source_sha256 if source_sha256 else
+                item["file"] == name or item["file"].split("__", 1)[-1] == name)
+               for item in items)
+
+
+def replay_requests(root, index, replays, stage=50):
     """Recover exact ticks; no asof/nearest equipment lookup is permitted."""
-    meta = source_metadata(root, index.get("source_demo"), index.get("source_sha256"))
+    meta = equipment_source_metadata(root, index.get("source_demo"), index.get("source_sha256"), stage)
     rate = float(meta["tick_rate"])
     if not np.isfinite(rate) or rate <= 0:
         raise EventReplayUnavailable("Некорректный tick rate записи.")
@@ -91,12 +148,12 @@ def replay_requests(root, index, replays):
     return meta, requests
 
 
-def equipment_sidecar(root, index, replays, replay_dir=None):
+def equipment_sidecar(root, index, replays, replay_dir=None, stage=50):
     """Load portable sample or cache; extract native snapshots at exact ticks."""
     from equipment_features import SCHEMA_VERSION
 
     root = Path(root)
-    meta, requests = replay_requests(root, index, replays)
+    meta, requests = replay_requests(root, index, replays, stage)
     signature = hashlib.sha256(requests[["round", "tick"]].to_numpy(dtype="int64").tobytes()).hexdigest()
     portable = replay_dir is not None and Path(replay_dir).resolve() == (root / "data/sample_replay").resolve()
     directory = root / "data/sample_replay" if portable else root / "data/equipment_replay_cache" / f"v{SCHEMA_VERSION}_{meta['sha256']}_{signature[:16]}"
@@ -110,6 +167,8 @@ def equipment_sidecar(root, index, replays, replay_dir=None):
             table = pd.read_parquet(table_path)
             if len(table) == len(requests) * 10:
                 return meta, requests, table
+        if portable and int(stage) != 50:
+            raise EventReplayUnavailable("Точные кадры нового этапа не совпали с сохранённым примером; исходный sidecar оставлен без изменений.")
         # A schema update is rebuilt from the original demo; the old file is
         # kept until a complete newly verified sidecar can replace it.
     source = root / "demos" / meta["file"]
@@ -120,7 +179,7 @@ def equipment_sidecar(root, index, replays, replay_dir=None):
     from awpy import Demo
     from build_equipment_dataset import extract_player_equipment
 
-    reference = pd.read_parquet(root / "data/position_dataset_50/player_positions.parquet",
+    reference = pd.read_parquet(equipment_dataset_folder(root, stage) / "player_positions.parquet",
                                 filters=[("demo_sha256", "==", meta["sha256"])])
     roster_by_round = {int(number): set(group.steamid.astype(str)) for number, group in reference.groupby("round")}
     rosters = {int(row.tick): roster_by_round[int(row.round)] for row in requests.itertuples()}
@@ -151,8 +210,10 @@ def predict_equipment_match(root, index, replays, key, replay_dir=None, predicto
     from equipment_features import PLAYER_EQUIPMENT_FIELDS, equipment_frame_features
 
     root = Path(root)
-    meta, requests, equipment = equipment_sidecar(root, index, replays, replay_dir)
-    events = pd.read_parquet(root / "data/position_dataset_50/events/events.parquet",
+    stage, kind = equipment_stage(key), equipment_kind(key)
+    dataset = equipment_dataset_folder(root, stage)
+    meta, requests, equipment = equipment_sidecar(root, index, replays, replay_dir, stage)
+    events = pd.read_parquet(dataset / "events/events.parquet",
                              filters=[("demo_sha256", "==", meta["sha256"])])
     by_tick = {int(tick): frame for tick, frame in equipment.groupby("tick")}
     request_by_round = {int(number): frame for number, frame in requests.groupby("round", sort=False)}
@@ -181,19 +242,19 @@ def predict_equipment_match(root, index, replays, key, replay_dir=None, predicto
         lengths.append((int(number), len(active)))
     states = pd.DataFrame(rows)
     model_dir = equipment_model_path(root, key).parent
-    if key in (EQUIPMENT_GRU, EQUIPMENT_MLP):
+    if kind in (EQUIPMENT_GRU, EQUIPMENT_MLP):
         if predictor is None:
-            if key == EQUIPMENT_GRU:
+            if kind == EQUIPMENT_GRU:
                 from event_gru_predictor import EventGRUPredictor
                 predictor = EventGRUPredictor(model_dir)
             else:
                 from state_mlp import StateMLPPredictor
                 predictor = StateMLPPredictor(model_dir)
-        probability = predictor.predict(states, events) if key == EQUIPMENT_GRU else predictor.predict(states)
+        probability = predictor.predict(states, events) if kind == EQUIPMENT_GRU else predictor.predict(states)
         report = json.loads((model_dir / "metrics.json").read_text(encoding="utf-8"))
-        if key == EQUIPMENT_GRU and report.get("events_sha256") != _sha(root / "data/position_dataset_50/events/events.parquet"):
+        if kind == EQUIPMENT_GRU and report.get("events_sha256") != _sha(dataset / "events/events.parquet"):
             raise EventReplayUnavailable("Журнал событий не совпал с обученной GRU с экипировкой.")
-        scores = report["models"]["События + позиции" if key == EQUIPMENT_GRU else "С позициями"]
+        scores = report["models"]["События + позиции" if kind == EQUIPMENT_GRU else "С позициями"]
         metrics = {"algorithm": scores["algorithm"], "test_accuracy": scores["accuracy"],
                    "test_brier": scores["brier"], "train_matches": report["train_demos"], "test_matches": report["test_demos"]}
     else:
@@ -208,7 +269,7 @@ def predict_equipment_match(root, index, replays, key, replay_dir=None, predicto
         _apply_probabilities(replays[number], probability[cursor:cursor + count])
         replays[number]["model_metrics"] = metrics
         replays[number]["equipment_context"] = {"source_sha256": meta["sha256"], "exact_ticks": True}
-        if key == EQUIPMENT_GRU:
+        if kind == EQUIPMENT_GRU:
             replays[number]["event_context"] = {"source_sha256": meta["sha256"],
                                                 "events_in_round": int(events["round"].eq(number).sum())}
         cursor += count

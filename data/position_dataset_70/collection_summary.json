@@ -1,0 +1,96 @@
+{
+  "status": "collected_trained_evaluated",
+  "validated_at_utc": "2026-12-05T12:18:53.004647+00:00",
+  "previous_dataset_demos": 50,
+  "total": {
+    "demos": 70,
+    "rounds": 1613,
+    "states": 29090
+  },
+  "new": {
+    "demos": 20,
+    "rounds": 494,
+    "states": 8818
+  },
+  "player_rows": 290900,
+  "by_split": {
+    "holdout": {
+      "demos": 5,
+      "rounds": 130,
+      "states": 2334
+    },
+    "test": {
+      "demos": 9,
+      "rounds": 215,
+      "states": 3948
+    },
+    "train": {
+      "demos": 56,
+      "rounds": 1268,
+      "states": 22808
+    }
+  },
+  "by_cohort": {
+    "expansion_50_train": {
+      "demos": 18,
+      "rounds": 376,
+      "states": 6725
+    },
+    "expansion_70_train": {
+      "demos": 15,
+      "rounds": 364,
+      "states": 6484
+    },
+    "expansion_train": {
+      "demos": 18,
+      "rounds": 408,
+      "states": 7411
+    },
+    "fresh_holdout_70": {
+      "demos": 5,
+      "rounds": 130,
+      "states": 2334
+    },
+    "legacy_pilot": {
+      "demos": 8,
+      "rounds": 198,
+      "states": 3602
+    },
+    "new_holdout": {
+      "demos": 6,
+      "rounds": 137,
+      "states": 2534
+    }
+  },
+  "training_performed": true,
+  "previous_test_demos_unchanged": true,
+  "new_download_bytes": 11696510902,
+  "source_revision": "94405b3cb7107293555141bce9b02a3f7b988809",
+  "sampling": {
+    "requested_snapshots": 29098,
+    "complete_snapshots": 29090,
+    "missing_snapshots": 8,
+    "invalid_snapshots": 0
+  },
+  "validation_checks_passed": 295,
+  "policy": "Only manifest new SHA allowlist decoded; base50 exact rows copied; fresh holdout not training data",
+  "equipment_complete": true,
+  "events_complete": true,
+  "events": 124512,
+  "features": {
+    "base_equipment": 49,
+    "position_equipment": 74
+  },
+  "validation_checks_by_stage": {
+    "positions": 161,
+    "equipment": 50,
+    "complete_stage": 84
+  },
+  "trained_families": [
+    "classic",
+    "gru",
+    "mlp"
+  ],
+  "monitoring_comparison": "model_comparison.json",
+  "fresh_evaluation": "equipment/holdout_evaluation.json"
+}

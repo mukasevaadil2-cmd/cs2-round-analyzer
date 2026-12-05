@@ -9,8 +9,8 @@ from equipment_replay import EQUIPMENT_MLP, equipment_folder, equipment_model_re
 from equipment_view import read_equipment_report
 
 
-def read_state_mlp_report(root):
-    path = equipment_folder(root) / "mlp/metrics.json"
+def read_state_mlp_report(root, stage=50):
+    path = equipment_folder(root, stage) / "mlp/metrics.json"
     if not path.is_file():
         return None
     try:

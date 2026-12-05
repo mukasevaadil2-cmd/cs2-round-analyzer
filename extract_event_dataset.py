@@ -1,4 +1,4 @@
-"""Извлечь причинно доступные события для неизменных 50 демок и снимков.
+"""Извлечь причинно доступные события на существующих раундах и снимках.
 
 Запуск: python extract_event_dataset.py
 Не обучает модель и не меняет прежние таблицы/модели. Кеш зависит от SHA-256
@@ -217,6 +217,9 @@ def main():
     parser.add_argument("--states", type=Path, default=DATA / "position_states.parquet")
     parser.add_argument("--demos", type=Path, default=DATA / "position_demos.json")
     parser.add_argument("--output-dir", type=Path, default=DATA / "events")
+    parser.add_argument("--base-events", type=Path,
+                        help="Reuse the verified event rows of an earlier stage")
+    parser.add_argument("--expected-demos", type=int, default=50)
     parser.add_argument("--demo-limit", type=int)
     parser.add_argument("--workers", type=int, choices=[1, 2], default=1)
     args = parser.parse_args()
@@ -225,21 +228,36 @@ def main():
     states = pd.read_parquet(args.states)
     dataset_hash = file_hash(args.states)
     items = json.loads(args.demos.read_text(encoding="utf-8"))
-    if len(items) != 50 or {i["sha256"] for i in items} != set(states.demo_sha256):
-        raise ValueError("Ожидался исходный набор ровно 50 демок")
+    if len(items) != args.expected_demos or {i["sha256"] for i in items} != set(states.demo_sha256):
+        raise ValueError(f"Ожидался набор ровно {args.expected_demos} демок, совпадающий с состояниями")
+    if args.states.resolve() != (DATA / "position_states.parquet").resolve() and args.output_dir.resolve() == (DATA / "events").resolve():
+        parser.error("Custom states require a separate --output-dir")
     if args.demo_limit is not None:
         items = items[:args.demo_limit]
-    tasks = [(item, sorted(int(n) for n in states.loc[states.demo_sha256.eq(item["sha256"]), "round"].unique()), dataset_hash)
-             for item in items]
     args.output_dir.mkdir(parents=True, exist_ok=True)
     tables, infos = [], []
+    base_events = None
+    reused = set()
+    if args.base_events:
+        base_info = json.loads((args.base_events / "event_manifest.json").read_text(encoding="utf-8"))
+        base_path = args.base_events / "events.parquet"
+        if base_info["schema_version"] != EVENT_SCHEMA_VERSION or file_hash(base_path) != base_info["events_sha256"]:
+            raise ValueError("Unverified base event schema/hash")
+        base_events = pd.read_parquet(base_path)
+        reused = set(base_events.demo_sha256)
+        if not reused <= {item["sha256"] for item in items}:
+            raise ValueError("Base event demos absent from new stage")
+        tables.append(base_events)
+        infos.extend(base_info["files"])
+    tasks = [(item, sorted(int(n) for n in states.loc[states.demo_sha256.eq(item["sha256"]), "round"].unique()), dataset_hash)
+             for item in items if item["sha256"] not in reused]
     pool = ProcessPoolExecutor(max_workers=args.workers) if args.workers > 1 else None
     try:
         results = pool.map(extract_one, tasks) if pool else map(extract_one, tasks)
         for index, (path, info) in enumerate(results, start=1):
             tables.append(pd.read_parquet(path))
             infos.append(info)
-            print(f"{index}/{len(items)} {info['file']}: {info['events']} событий / {info['rounds']} раундов", flush=True)
+            print(f"Events extracted {index}/{len(tasks)} {info['file']}: {info['events']} событий / {info['rounds']} раундов; reused {len(reused)} demos", flush=True)
     finally:
         if pool:
             pool.shutdown()
@@ -251,6 +269,11 @@ def main():
     selected_states = states[states.demo_sha256.isin(events.demo_sha256)]
     if len(counts) != len(selected_states[["demo_sha256", "round"]].drop_duplicates()):
         raise ValueError("Набор раундов не сохранился")
+    if base_events is not None:
+        pd.testing.assert_frame_equal(events.loc[events.demo_sha256.isin(reused)].reset_index(drop=True), base_events, check_exact=True)
+    expected_roles = states[["demo_sha256", "split", "cohort"]].drop_duplicates().set_index("demo_sha256")
+    event_roles = events[["demo_sha256", "split", "cohort"]].drop_duplicates().set_index("demo_sha256")
+    pd.testing.assert_frame_equal(event_roles.sort_index(), expected_roles.loc[event_roles.index].sort_index(), check_exact=True)
     temp = args.output_dir / "events.parquet.tmp"
     events.to_parquet(temp, index=False)
     temp.replace(args.output_dir / "events.parquet")

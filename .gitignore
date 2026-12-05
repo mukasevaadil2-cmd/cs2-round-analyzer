@@ -9,6 +9,8 @@ data/position_cache/
 data/event_cache/
 data/equipment_cache/
 data/equipment_replay_cache/
+data/position_dataset_70/position_cache/
+data/position_dataset_70/*.xlsx
 data/position_dataset_50/event_gru/checkpoints/
 *.log
 *.part

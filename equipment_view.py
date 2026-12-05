@@ -9,8 +9,8 @@ import streamlit as st
 from equipment_replay import equipment_folder
 
 
-def read_equipment_report(root, neural=False):
-    path = equipment_folder(root) / ("event_gru/metrics.json" if neural else "classic/position_model_metrics.json")
+def read_equipment_report(root, neural=False, stage=50):
+    path = equipment_folder(root, stage) / ("event_gru/metrics.json" if neural else "classic/position_model_metrics.json")
     if not path.is_file():
         return None
     try:

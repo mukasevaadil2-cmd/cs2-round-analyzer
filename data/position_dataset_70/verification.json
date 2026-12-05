@@ -1,0 +1,1428 @@
+{
+  "status": "passed",
+  "train_demos": 56,
+  "monitoring_demos": 9,
+  "holdout_demos": 5,
+  "states": 29090,
+  "train_states": 22808,
+  "monitoring_states": 3948,
+  "holdout_states": 2334,
+  "checks": [
+    {
+      "name": "preserved_data/cs2-round-states.parquet",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/dataset-manifest.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/demo_sources.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/history/before_equipment/experiment_history.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/history/before_equipment/experiment_history.png",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/history/before_event_gru/experiment_history.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/history/before_event_gru/experiment_history.png",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/history/before_state_mlp/experiment_history.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/history/before_state_mlp/experiment_history.png",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/history/position_32/archive_manifest.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/history/position_32/dataset_progress.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/history/position_32/dataset_progress.png",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/history/position_32/experiment_history.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/history/position_32/experiment_history.png",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/history/position_32/position_baseline_model.joblib",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/history/position_32/position_model.joblib",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/history/position_32/position_model_metrics.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/history/position_metrics_8demos.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/player_positions.parquet",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/collection_summary.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/demo_sources.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/baseline_preservation.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/classic/position_baseline_model.joblib",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/classic/position_model.joblib",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/classic/position_model_metrics.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/comparison.png",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/data_validation.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/dataset_manifest.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/event_gru/fold_1/history.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/event_gru/fold_1/state_scaler.npz",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/event_gru/fold_1/tokenizer.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/event_gru/fold_1/validation_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/event_gru/fold_2/history.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/event_gru/fold_2/state_scaler.npz",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/event_gru/fold_2/tokenizer.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/event_gru/fold_2/validation_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/event_gru/fold_3/history.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/event_gru/fold_3/state_scaler.npz",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/event_gru/fold_3/tokenizer.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/event_gru/fold_3/validation_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/event_gru/fold_4/history.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/event_gru/fold_4/state_scaler.npz",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/event_gru/fold_4/tokenizer.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/event_gru/fold_4/validation_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/event_gru/fold_5/history.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/event_gru/fold_5/state_scaler.npz",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/event_gru/fold_5/tokenizer.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/event_gru/fold_5/validation_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/event_gru/metrics.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/event_gru/model.keras",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/event_gru/protocol.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/event_gru/state_scaler.npz",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/event_gru/test_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/event_gru/tokenizer.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/event_gru/training_history.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/event_gru/validation_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/event_gru/validation_selection.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/mlp/baseline_preservation.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/mlp/candidate_mlp_32/fold_1/history.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/mlp/candidate_mlp_32/fold_1/state_scaler.npz",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/mlp/candidate_mlp_32/fold_1/validation_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/mlp/candidate_mlp_32/fold_2/history.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/mlp/candidate_mlp_32/fold_2/state_scaler.npz",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/mlp/candidate_mlp_32/fold_2/validation_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/mlp/candidate_mlp_32/fold_3/history.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/mlp/candidate_mlp_32/fold_3/state_scaler.npz",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/mlp/candidate_mlp_32/fold_3/validation_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/mlp/candidate_mlp_32/fold_4/history.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/mlp/candidate_mlp_32/fold_4/state_scaler.npz",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/mlp/candidate_mlp_32/fold_4/validation_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/mlp/candidate_mlp_32/fold_5/history.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/mlp/candidate_mlp_32/fold_5/state_scaler.npz",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/mlp/candidate_mlp_32/fold_5/validation_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/mlp/candidate_mlp_32/validation_metrics.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/mlp/candidate_mlp_32/validation_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/mlp/candidate_mlp_64_32/fold_1/history.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/mlp/candidate_mlp_64_32/fold_1/state_scaler.npz",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/mlp/candidate_mlp_64_32/fold_1/validation_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/mlp/candidate_mlp_64_32/fold_2/history.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/mlp/candidate_mlp_64_32/fold_2/state_scaler.npz",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/mlp/candidate_mlp_64_32/fold_2/validation_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/mlp/candidate_mlp_64_32/fold_3/history.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/mlp/candidate_mlp_64_32/fold_3/state_scaler.npz",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/mlp/candidate_mlp_64_32/fold_3/validation_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/mlp/candidate_mlp_64_32/fold_4/history.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/mlp/candidate_mlp_64_32/fold_4/state_scaler.npz",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/mlp/candidate_mlp_64_32/fold_4/validation_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/mlp/candidate_mlp_64_32/fold_5/history.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/mlp/candidate_mlp_64_32/fold_5/state_scaler.npz",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/mlp/candidate_mlp_64_32/fold_5/validation_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/mlp/candidate_mlp_64_32/validation_metrics.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/mlp/candidate_mlp_64_32/validation_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/mlp/comparison.png",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/mlp/feature_schema.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/mlp/metrics.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/mlp/model.keras",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/mlp/protocol.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/mlp/state_scaler.npz",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/mlp/test_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/mlp/training_history.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/mlp/ui_verification.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/mlp/validation_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/mlp/validation_selection.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/mlp/verification.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/player_equipment.parquet",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/position_states.parquet",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/ui_verification.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/verification.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/event_gru/baseline_preservation.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/event_gru/comparison.png",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/event_gru/fold_1/history.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/event_gru/fold_1/state_scaler.npz",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/event_gru/fold_1/tokenizer.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/event_gru/fold_1/validation_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/event_gru/fold_2/history.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/event_gru/fold_2/state_scaler.npz",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/event_gru/fold_2/tokenizer.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/event_gru/fold_2/validation_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/event_gru/fold_3/history.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/event_gru/fold_3/state_scaler.npz",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/event_gru/fold_3/tokenizer.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/event_gru/fold_3/validation_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/event_gru/fold_4/history.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/event_gru/fold_4/state_scaler.npz",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/event_gru/fold_4/tokenizer.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/event_gru/fold_4/validation_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/event_gru/fold_5/history.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/event_gru/fold_5/state_scaler.npz",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/event_gru/fold_5/tokenizer.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/event_gru/fold_5/validation_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/event_gru/metrics.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/event_gru/model.keras",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/event_gru/protocol.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/event_gru/state_scaler.npz",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/event_gru/test_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/event_gru/tokenizer.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/event_gru/training_curves.png",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/event_gru/training_history.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/event_gru/ui_verification.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/event_gru/validation_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/event_gru/validation_selection.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/event_gru/verification.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/events/event_manifest.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/events/event_validation.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/events/events.parquet",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/player_positions.parquet",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/position_demos.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/position_states.parquet",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/previous_32_hashes.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/training/data_validation.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/training/position_baseline_model.joblib",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/training/position_model.joblib",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/training/position_model_metrics.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/training/training_verification.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/training/ui_verification.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/validation.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_demos.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_states.parquet",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/sample_replay/equipment.parquet",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/sample_replay/equipment_manifest.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/sample_replay/index.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/sample_replay/radar.png",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/sample_replay/round_2.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_dataset_progress.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_dataset_progress.png",
+      "passed": true
+    },
+    {
+      "name": "preserved_model.joblib",
+      "passed": true
+    },
+    {
+      "name": "preserved_model_comparison.png",
+      "passed": true
+    },
+    {
+      "name": "preserved_model_training_details.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_position_baseline_model.joblib",
+      "passed": true
+    },
+    {
+      "name": "preserved_position_model.joblib",
+      "passed": true
+    },
+    {
+      "name": "preserved_position_model_metrics.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_predictions.csv",
+      "passed": true
+    },
+    {
+      "name": "preserved_replay_model.joblib",
+      "passed": true
+    },
+    {
+      "name": "preserved_replay_model_metrics.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_results.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/history/before_position_70/experiment_history.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/history/before_position_70/experiment_history.png",
+      "passed": true
+    },
+    {
+      "name": "seven_original_history_results_exact",
+      "passed": true
+    },
+    {
+      "name": "source_catalogue_frozen",
+      "passed": true
+    },
+    {
+      "name": "twenty_new_sources_five_reserved",
+      "passed": true
+    },
+    {
+      "name": "holdout_fixed_by_match_id_hash",
+      "passed": true
+    },
+    {
+      "name": "all_old_equipment_states_exact",
+      "passed": true
+    },
+    {
+      "name": "old_event_sequence_exact",
+      "passed": true
+    },
+    {
+      "name": "same_3948_monitoring_states",
+      "passed": true
+    },
+    {
+      "name": "56_train_9_monitoring_5_reserved",
+      "passed": true
+    },
+    {
+      "name": "fresh_demos_absent_from_old50",
+      "passed": true
+    },
+    {
+      "name": "pinned_role_2383844__spirit-vs-mouz-m1-mirage.dem",
+      "passed": true
+    },
+    {
+      "name": "pinned_role_2383842__vitality-vs-mouz-m2-mirage.dem",
+      "passed": true
+    },
+    {
+      "name": "pinned_role_2382689__mouz-vs-falcons-m2-mirage.dem",
+      "passed": true
+    },
+    {
+      "name": "pinned_role_2382614__spirit-vs-mouz-m1-mirage.dem",
+      "passed": true
+    },
+    {
+      "name": "pinned_role_2380132__vitality-vs-spirit-m3-mirage.dem",
+      "passed": true
+    },
+    {
+      "name": "pinned_role_2380067__g2-vs-natus-vincere-m1-mirage.dem",
+      "passed": true
+    },
+    {
+      "name": "pinned_role_2378917__vitality-vs-spirit-m3-mirage.dem",
+      "passed": true
+    },
+    {
+      "name": "pinned_role_2376884__g2-vs-spirit-m1-mirage.dem",
+      "passed": true
+    },
+    {
+      "name": "pinned_role_2376883__g2-vs-vitality-m3-mirage.dem",
+      "passed": true
+    },
+    {
+      "name": "pinned_role_2376877__vitality-vs-spirit-m2-mirage.dem",
+      "passed": true
+    },
+    {
+      "name": "pinned_role_2374326__vitality-vs-natus-vincere-m3-mirage.dem",
+      "passed": true
+    },
+    {
+      "name": "pinned_role_2374324__natus-vincere-vs-mouz-m2-mirage.dem",
+      "passed": true
+    },
+    {
+      "name": "pinned_role_2374322__mouz-vs-g2-m2-mirage.dem",
+      "passed": true
+    },
+    {
+      "name": "pinned_role_2373283__natus-vincere-vs-faze-m1-mirage.dem",
+      "passed": true
+    },
+    {
+      "name": "pinned_role_2372744__spirit-vs-vitality-m1-mirage.dem",
+      "passed": true
+    },
+    {
+      "name": "pinned_role_2372742__faze-vs-vitality-m3-mirage.dem",
+      "passed": true
+    },
+    {
+      "name": "pinned_role_2371545__natus-vincere-vs-faze-m2-mirage.dem",
+      "passed": true
+    },
+    {
+      "name": "pinned_role_2370722__spirit-vs-faze-m1-mirage.dem",
+      "passed": true
+    },
+    {
+      "name": "pinned_role_2368525__faze-vs-mouz-m1-mirage.dem",
+      "passed": true
+    },
+    {
+      "name": "pinned_role_2367848__mouz-vs-faze-m1-mirage.dem",
+      "passed": true
+    },
+    {
+      "name": "classic_schema_Без позиций",
+      "passed": true
+    },
+    {
+      "name": "classic_test_metrics_Без позиций",
+      "passed": true
+    },
+    {
+      "name": "classic_CV_choice_Без позиций",
+      "passed": true
+    },
+    {
+      "name": "classic_Без позиций_Логистическая регрессия_1_groups",
+      "passed": true
+    },
+    {
+      "name": "classic_Без позиций_Логистическая регрессия_2_groups",
+      "passed": true
+    },
+    {
+      "name": "classic_Без позиций_Логистическая регрессия_3_groups",
+      "passed": true
+    },
+    {
+      "name": "classic_Без позиций_Логистическая регрессия_4_groups",
+      "passed": true
+    },
+    {
+      "name": "classic_Без позиций_Логистическая регрессия_5_groups",
+      "passed": true
+    },
+    {
+      "name": "classic_complete_group_CV_Без позицийЛогистическая регрессия",
+      "passed": true
+    },
+    {
+      "name": "classic_Без позиций_Случайный лес_1_groups",
+      "passed": true
+    },
+    {
+      "name": "classic_Без позиций_Случайный лес_2_groups",
+      "passed": true
+    },
+    {
+      "name": "classic_Без позиций_Случайный лес_3_groups",
+      "passed": true
+    },
+    {
+      "name": "classic_Без позиций_Случайный лес_4_groups",
+      "passed": true
+    },
+    {
+      "name": "classic_Без позиций_Случайный лес_5_groups",
+      "passed": true
+    },
+    {
+      "name": "classic_complete_group_CV_Без позицийСлучайный лес",
+      "passed": true
+    },
+    {
+      "name": "classic_Без позиций_Градиентный бустинг_1_groups",
+      "passed": true
+    },
+    {
+      "name": "classic_Без позиций_Градиентный бустинг_2_groups",
+      "passed": true
+    },
+    {
+      "name": "classic_Без позиций_Градиентный бустинг_3_groups",
+      "passed": true
+    },
+    {
+      "name": "classic_Без позиций_Градиентный бустинг_4_groups",
+      "passed": true
+    },
+    {
+      "name": "classic_Без позиций_Градиентный бустинг_5_groups",
+      "passed": true
+    },
+    {
+      "name": "classic_complete_group_CV_Без позицийГрадиентный бустинг",
+      "passed": true
+    },
+    {
+      "name": "classic_schema_С позициями",
+      "passed": true
+    },
+    {
+      "name": "classic_test_metrics_С позициями",
+      "passed": true
+    },
+    {
+      "name": "classic_CV_choice_С позициями",
+      "passed": true
+    },
+    {
+      "name": "classic_С позициями_Логистическая регрессия_1_groups",
+      "passed": true
+    },
+    {
+      "name": "classic_С позициями_Логистическая регрессия_2_groups",
+      "passed": true
+    },
+    {
+      "name": "classic_С позициями_Логистическая регрессия_3_groups",
+      "passed": true
+    },
+    {
+      "name": "classic_С позициями_Логистическая регрессия_4_groups",
+      "passed": true
+    },
+    {
+      "name": "classic_С позициями_Логистическая регрессия_5_groups",
+      "passed": true
+    },
+    {
+      "name": "classic_complete_group_CV_С позициямиЛогистическая регрессия",
+      "passed": true
+    },
+    {
+      "name": "classic_С позициями_Случайный лес_1_groups",
+      "passed": true
+    },
+    {
+      "name": "classic_С позициями_Случайный лес_2_groups",
+      "passed": true
+    },
+    {
+      "name": "classic_С позициями_Случайный лес_3_groups",
+      "passed": true
+    },
+    {
+      "name": "classic_С позициями_Случайный лес_4_groups",
+      "passed": true
+    },
+    {
+      "name": "classic_С позициями_Случайный лес_5_groups",
+      "passed": true
+    },
+    {
+      "name": "classic_complete_group_CV_С позициямиСлучайный лес",
+      "passed": true
+    },
+    {
+      "name": "classic_С позициями_Градиентный бустинг_1_groups",
+      "passed": true
+    },
+    {
+      "name": "classic_С позициями_Градиентный бустинг_2_groups",
+      "passed": true
+    },
+    {
+      "name": "classic_С позициями_Градиентный бустинг_3_groups",
+      "passed": true
+    },
+    {
+      "name": "classic_С позициями_Градиентный бустинг_4_groups",
+      "passed": true
+    },
+    {
+      "name": "classic_С позициями_Градиентный бустинг_5_groups",
+      "passed": true
+    },
+    {
+      "name": "classic_complete_group_CV_С позициямиГрадиентный бустинг",
+      "passed": true
+    },
+    {
+      "name": "GRU_same_training_budget_as_50",
+      "passed": true
+    },
+    {
+      "name": "GRU_same_architectures_as_50",
+      "passed": true
+    },
+    {
+      "name": "GRU_full_dataset_hash",
+      "passed": true
+    },
+    {
+      "name": "GRU_reserved_groups_excluded",
+      "passed": true
+    },
+    {
+      "name": "GRU_test_keys_labels",
+      "passed": true
+    },
+    {
+      "name": "GRU_saved_probability_parity",
+      "passed": true
+    },
+    {
+      "name": "GRU_test_metrics",
+      "passed": true
+    },
+    {
+      "name": "GRU_train_OOF_coverage",
+      "passed": true
+    },
+    {
+      "name": "GRU_unique_OOF_rows",
+      "passed": true
+    },
+    {
+      "name": "GRU_GRU_1_groups",
+      "passed": true
+    },
+    {
+      "name": "GRU_GRU_1_train_only_scaler",
+      "passed": true
+    },
+    {
+      "name": "GRU_GRU_1_train_only_weapon",
+      "passed": true
+    },
+    {
+      "name": "GRU_GRU_1_train_only_grenade",
+      "passed": true
+    },
+    {
+      "name": "GRU_GRU_2_groups",
+      "passed": true
+    },
+    {
+      "name": "GRU_GRU_2_train_only_scaler",
+      "passed": true
+    },
+    {
+      "name": "GRU_GRU_2_train_only_weapon",
+      "passed": true
+    },
+    {
+      "name": "GRU_GRU_2_train_only_grenade",
+      "passed": true
+    },
+    {
+      "name": "GRU_GRU_3_groups",
+      "passed": true
+    },
+    {
+      "name": "GRU_GRU_3_train_only_scaler",
+      "passed": true
+    },
+    {
+      "name": "GRU_GRU_3_train_only_weapon",
+      "passed": true
+    },
+    {
+      "name": "GRU_GRU_3_train_only_grenade",
+      "passed": true
+    },
+    {
+      "name": "GRU_GRU_4_groups",
+      "passed": true
+    },
+    {
+      "name": "GRU_GRU_4_train_only_scaler",
+      "passed": true
+    },
+    {
+      "name": "GRU_GRU_4_train_only_weapon",
+      "passed": true
+    },
+    {
+      "name": "GRU_GRU_4_train_only_grenade",
+      "passed": true
+    },
+    {
+      "name": "GRU_GRU_5_groups",
+      "passed": true
+    },
+    {
+      "name": "GRU_GRU_5_train_only_scaler",
+      "passed": true
+    },
+    {
+      "name": "GRU_GRU_5_train_only_weapon",
+      "passed": true
+    },
+    {
+      "name": "GRU_GRU_5_train_only_grenade",
+      "passed": true
+    },
+    {
+      "name": "GRUGRU_folds_cover_56_once",
+      "passed": true
+    },
+    {
+      "name": "GRU_epochs_from_train_only",
+      "passed": true
+    },
+    {
+      "name": "MLP_same_training_budget_as_50",
+      "passed": true
+    },
+    {
+      "name": "MLP_same_architectures_as_50",
+      "passed": true
+    },
+    {
+      "name": "MLP_full_dataset_hash",
+      "passed": true
+    },
+    {
+      "name": "MLP_reserved_groups_excluded",
+      "passed": true
+    },
+    {
+      "name": "MLP_test_keys_labels",
+      "passed": true
+    },
+    {
+      "name": "MLP_saved_probability_parity",
+      "passed": true
+    },
+    {
+      "name": "MLP_test_metrics",
+      "passed": true
+    },
+    {
+      "name": "MLP_train_OOF_coverage",
+      "passed": true
+    },
+    {
+      "name": "MLP_unique_OOF_rows",
+      "passed": true
+    },
+    {
+      "name": "MLP_selected_by_train_CV",
+      "passed": true
+    },
+    {
+      "name": "MLP_MLP-32_1_groups",
+      "passed": true
+    },
+    {
+      "name": "MLP_MLP-32_1_train_only_scaler",
+      "passed": true
+    },
+    {
+      "name": "MLP_MLP-32_2_groups",
+      "passed": true
+    },
+    {
+      "name": "MLP_MLP-32_2_train_only_scaler",
+      "passed": true
+    },
+    {
+      "name": "MLP_MLP-32_3_groups",
+      "passed": true
+    },
+    {
+      "name": "MLP_MLP-32_3_train_only_scaler",
+      "passed": true
+    },
+    {
+      "name": "MLP_MLP-32_4_groups",
+      "passed": true
+    },
+    {
+      "name": "MLP_MLP-32_4_train_only_scaler",
+      "passed": true
+    },
+    {
+      "name": "MLP_MLP-32_5_groups",
+      "passed": true
+    },
+    {
+      "name": "MLP_MLP-32_5_train_only_scaler",
+      "passed": true
+    },
+    {
+      "name": "MLPMLP-32_folds_cover_56_once",
+      "passed": true
+    },
+    {
+      "name": "MLP_MLP-64-32_1_groups",
+      "passed": true
+    },
+    {
+      "name": "MLP_MLP-64-32_1_train_only_scaler",
+      "passed": true
+    },
+    {
+      "name": "MLP_MLP-64-32_2_groups",
+      "passed": true
+    },
+    {
+      "name": "MLP_MLP-64-32_2_train_only_scaler",
+      "passed": true
+    },
+    {
+      "name": "MLP_MLP-64-32_3_groups",
+      "passed": true
+    },
+    {
+      "name": "MLP_MLP-64-32_3_train_only_scaler",
+      "passed": true
+    },
+    {
+      "name": "MLP_MLP-64-32_4_groups",
+      "passed": true
+    },
+    {
+      "name": "MLP_MLP-64-32_4_train_only_scaler",
+      "passed": true
+    },
+    {
+      "name": "MLP_MLP-64-32_5_groups",
+      "passed": true
+    },
+    {
+      "name": "MLP_MLP-64-32_5_train_only_scaler",
+      "passed": true
+    },
+    {
+      "name": "MLPMLP-64-32_folds_cover_56_once",
+      "passed": true
+    },
+    {
+      "name": "MLP_epochs_from_train_only",
+      "passed": true
+    },
+    {
+      "name": "frozen_before_fresh_inference_data/position_dataset_50/equipment/classic/position_model.joblib",
+      "passed": true
+    },
+    {
+      "name": "frozen_before_fresh_inference_data/position_dataset_50/equipment/classic/position_model_metrics.json",
+      "passed": true
+    },
+    {
+      "name": "frozen_before_fresh_inference_data/position_dataset_50/equipment/event_gru/model.keras",
+      "passed": true
+    },
+    {
+      "name": "frozen_before_fresh_inference_data/position_dataset_50/equipment/event_gru/tokenizer.json",
+      "passed": true
+    },
+    {
+      "name": "frozen_before_fresh_inference_data/position_dataset_50/equipment/event_gru/state_scaler.npz",
+      "passed": true
+    },
+    {
+      "name": "frozen_before_fresh_inference_data/position_dataset_50/equipment/event_gru/metrics.json",
+      "passed": true
+    },
+    {
+      "name": "frozen_before_fresh_inference_data/position_dataset_50/equipment/event_gru/protocol.json",
+      "passed": true
+    },
+    {
+      "name": "frozen_before_fresh_inference_data/position_dataset_50/equipment/event_gru/validation_selection.json",
+      "passed": true
+    },
+    {
+      "name": "frozen_before_fresh_inference_data/position_dataset_50/equipment/mlp/model.keras",
+      "passed": true
+    },
+    {
+      "name": "frozen_before_fresh_inference_data/position_dataset_50/equipment/mlp/state_scaler.npz",
+      "passed": true
+    },
+    {
+      "name": "frozen_before_fresh_inference_data/position_dataset_50/equipment/mlp/feature_schema.json",
+      "passed": true
+    },
+    {
+      "name": "frozen_before_fresh_inference_data/position_dataset_50/equipment/mlp/metrics.json",
+      "passed": true
+    },
+    {
+      "name": "frozen_before_fresh_inference_data/position_dataset_50/equipment/mlp/protocol.json",
+      "passed": true
+    },
+    {
+      "name": "frozen_before_fresh_inference_data/position_dataset_50/equipment/mlp/validation_selection.json",
+      "passed": true
+    },
+    {
+      "name": "frozen_before_fresh_inference_data/position_dataset_70/equipment/classic/position_model.joblib",
+      "passed": true
+    },
+    {
+      "name": "frozen_before_fresh_inference_data/position_dataset_70/equipment/classic/position_model_metrics.json",
+      "passed": true
+    },
+    {
+      "name": "frozen_before_fresh_inference_data/position_dataset_70/equipment/event_gru/model.keras",
+      "passed": true
+    },
+    {
+      "name": "frozen_before_fresh_inference_data/position_dataset_70/equipment/event_gru/tokenizer.json",
+      "passed": true
+    },
+    {
+      "name": "frozen_before_fresh_inference_data/position_dataset_70/equipment/event_gru/state_scaler.npz",
+      "passed": true
+    },
+    {
+      "name": "frozen_before_fresh_inference_data/position_dataset_70/equipment/event_gru/metrics.json",
+      "passed": true
+    },
+    {
+      "name": "frozen_before_fresh_inference_data/position_dataset_70/equipment/event_gru/protocol.json",
+      "passed": true
+    },
+    {
+      "name": "frozen_before_fresh_inference_data/position_dataset_70/equipment/event_gru/validation_selection.json",
+      "passed": true
+    },
+    {
+      "name": "frozen_before_fresh_inference_data/position_dataset_70/equipment/mlp/model.keras",
+      "passed": true
+    },
+    {
+      "name": "frozen_before_fresh_inference_data/position_dataset_70/equipment/mlp/state_scaler.npz",
+      "passed": true
+    },
+    {
+      "name": "frozen_before_fresh_inference_data/position_dataset_70/equipment/mlp/feature_schema.json",
+      "passed": true
+    },
+    {
+      "name": "frozen_before_fresh_inference_data/position_dataset_70/equipment/mlp/metrics.json",
+      "passed": true
+    },
+    {
+      "name": "frozen_before_fresh_inference_data/position_dataset_70/equipment/mlp/protocol.json",
+      "passed": true
+    },
+    {
+      "name": "frozen_before_fresh_inference_data/position_dataset_70/equipment/mlp/validation_selection.json",
+      "passed": true
+    },
+    {
+      "name": "frozen_before_fresh_inference_data/position_dataset_70/equipment/classic/protocol.json",
+      "passed": true
+    },
+    {
+      "name": "fresh_keys_50/classic",
+      "passed": true
+    },
+    {
+      "name": "fresh_metrics_50/classic",
+      "passed": true
+    },
+    {
+      "name": "fresh_keys_50/gru",
+      "passed": true
+    },
+    {
+      "name": "fresh_metrics_50/gru",
+      "passed": true
+    },
+    {
+      "name": "fresh_keys_50/mlp",
+      "passed": true
+    },
+    {
+      "name": "fresh_metrics_50/mlp",
+      "passed": true
+    },
+    {
+      "name": "fresh_keys_70/classic",
+      "passed": true
+    },
+    {
+      "name": "fresh_metrics_70/classic",
+      "passed": true
+    },
+    {
+      "name": "fresh_keys_70/gru",
+      "passed": true
+    },
+    {
+      "name": "fresh_metrics_70/gru",
+      "passed": true
+    },
+    {
+      "name": "fresh_keys_70/mlp",
+      "passed": true
+    },
+    {
+      "name": "fresh_metrics_70/mlp",
+      "passed": true
+    },
+    {
+      "name": "six_frozen_models_on_same_five_fresh_demos",
+      "passed": true
+    }
+  ]
+}

@@ -21,6 +21,38 @@ from threadpoolctl import threadpool_limits
 from position_features import BASE_FEATURES, POSITION_FEATURES
 
 ROOT = Path(__file__).resolve().parent
+DEFAULT_DATASET = ROOT / "data" / "position_dataset_50"
+
+
+def split_stage_states(states):
+    """Reserve fresh demos without exposing them to fitting or monitoring inference."""
+    if not states.split.isin(["train", "test", "holdout"]).all():
+        raise ValueError("Only train/test/holdout roles are supported")
+    for key in ("demo_filename", "demo_sha256"):
+        if states[key].isna().any() or not states.groupby(key).split.nunique().eq(1).all():
+            raise ValueError(f"A demo has missing identity or multiple split roles: {key}")
+    if states.duplicated(["demo_sha256", "tick"]).any():
+        raise ValueError("Duplicate demo snapshots")
+    if "cohort" in states:
+        if not states.loc[states.cohort.eq("new_holdout"), "split"].eq("test").all():
+            raise ValueError("Legacy monitoring demos cannot enter training")
+        if not states.loc[states.cohort.eq("fresh_holdout_70"), "split"].eq("holdout").all():
+            raise ValueError("Fresh holdout demos cannot enter training/monitoring")
+        if not states.loc[states.cohort.isin(["expansion_train", "expansion_50_train", "expansion_70_train"]), "split"].eq("train").all():
+            raise ValueError("Expansion training demos have the wrong role")
+    train = states[states.split.eq("train")].copy().reset_index(drop=True)
+    test = states[states.split.eq("test")].copy().reset_index(drop=True)
+    if not set(pd.concat([train.ct_win, test.ct_win]).unique()) <= {0, 1}:
+        raise ValueError("Active train/test target must be binary")
+    reserved = states[states.split.eq("holdout")]
+    if train.demo_sha256.nunique() < 2 or test.empty:
+        raise ValueError("Need at least two training demos and monitoring test data")
+    reservation = {"demos": int(reserved.demo_sha256.nunique()), "states": len(reserved),
+        "rounds": len(reserved[["demo_sha256", "round"]].drop_duplicates()),
+        "demo_sha256": sorted(reserved.demo_sha256.unique()),
+        "demo_filenames": sorted(reserved.demo_filename.unique()),
+        "used_for_training": False, "used_for_selection": False, "inference_performed": False}
+    return train, test, reservation
 
 
 def feature_sets(feature_set="original"):
@@ -149,15 +181,21 @@ def main():
     parser.add_argument("--output-dir", type=Path)
     parser.add_argument("--folds", type=int, default=5)
     parser.add_argument("--feature-set", choices=["original", "equipment"], default="original")
+    parser.add_argument("--dataset-dir", type=Path, default=DEFAULT_DATASET)
     args = parser.parse_args()
-    dataset_dir = ROOT / "data" / "position_dataset_50"
+    stage_dir = args.dataset_dir.resolve()
+    dataset_dir = stage_dir
     if args.feature_set == "equipment":
         dataset_dir /= "equipment"
     args.data = args.data or dataset_dir / "position_states.parquet"
-    args.output_dir = args.output_dir or (dataset_dir / "classic" if args.feature_set == "equipment" else ROOT)
+    args.output_dir = args.output_dir or (dataset_dir / "classic" if args.feature_set == "equipment" or stage_dir != DEFAULT_DATASET else ROOT)
     if args.feature_set == "equipment" and args.output_dir.resolve() == ROOT:
         parser.error("Use a separate output directory for the equipment experiment")
+    if stage_dir != DEFAULT_DATASET and not args.output_dir.resolve().is_relative_to(stage_dir):
+        parser.error("New stage outputs must stay inside its own dataset directory")
     args.output_dir.mkdir(parents=True, exist_ok=True)
+    if stage_dir != DEFAULT_DATASET and (args.output_dir / "position_model_metrics.json").exists():
+        raise ValueError("Completed stage exists; preserve its models and metrics")
     with args.data.open("rb") as source:
         dataset_sha256 = hashlib.file_digest(source, "sha256").hexdigest()
     data_file = args.data.resolve().relative_to(ROOT).as_posix() if args.data.resolve().is_relative_to(ROOT) else str(args.data.resolve())
@@ -165,14 +203,11 @@ def main():
     base_features, position_features = feature_sets(args.feature_set)
     if "cohort" not in df:
         df["cohort"] = "legacy_pilot"
-    if not df.split.isin(["train", "test"]).all():
-        raise ValueError("Only train/test split values are allowed")
     if not df.loc[df.cohort == "new_holdout", "split"].eq("test").all():
         raise ValueError("New holdout demos cannot be used for training")
     if not df.loc[df.cohort.isin(["expansion_train", "expansion_50_train"]), "split"].eq("train").all():
         raise ValueError("Expansion training demos have the wrong split")
-    train = df[df.split == "train"].copy().reset_index(drop=True)
-    test = df[df.split == "test"].copy().reset_index(drop=True)
+    train, test, reserved = split_stage_states(df)
     if train.demo_filename.nunique() < 2 or test.demo_filename.nunique() < 1:
         raise SystemExit("Need at least 2 train demos and 1 test demo")
     assert set(train.demo_filename).isdisjoint(test.demo_filename)
@@ -182,8 +217,22 @@ def main():
         assert not df.duplicated(["demo_sha256", "tick"]).any(), "Duplicate demo-hash snapshots"
     assert not df.duplicated(["demo_filename", "tick"]).any(), "Duplicate snapshots"
     assert set(df.ct_win.unique()) <= {0, 1}, "Unknown target label"
-    if not np.isfinite(df[position_features].to_numpy(dtype=float)).all():
+    active = pd.concat([train, test], ignore_index=True)
+    if not np.isfinite(active[position_features].to_numpy(dtype=float)).all():
         raise ValueError("Missing or non-finite features")
+    if stage_dir != DEFAULT_DATASET or reserved["demos"]:
+        protocol = {"schema_version": 1, "dataset_sha256": dataset_sha256, "data_file": data_file,
+            "feature_set": args.feature_set, "features": {"Без позиций": base_features, "С позициями": position_features},
+            "folds": args.folds, "splitter": "StratifiedGroupKFold(shuffle=True, random_state=42)",
+            "candidates": {name: model.named_steps["classifier"].get_params(deep=False) for name, model in model_candidates().items()},
+            "selection": "minimum pooled OOF round-weighted Brier; train demos only",
+            "training_weights": "equal total weight per round", "imputer": "median", "LR_scaler": "StandardScaler",
+            "train_demo_sha256": sorted(train.demo_sha256.unique()), "test_demo_sha256": sorted(test.demo_sha256.unique()),
+            "reserved_holdout": reserved, "test_snapshot_keys_sha256": snapshot_keys_sha256(test)}
+        protocol_path = args.output_dir / "protocol.json"
+        if protocol_path.exists() and json.loads(protocol_path.read_text(encoding="utf-8")) != protocol:
+            raise ValueError("Frozen classic protocol differs; preserve this experiment")
+        protocol_path.write_text(json.dumps(protocol, ensure_ascii=False, indent=2, allow_nan=False), encoding="utf-8")
     metrics, prediction_rows = {}, []
     test_weights = round_weights(test)
     first = test.sort_values("tick").drop_duplicates(["demo_filename", "round"])
@@ -226,7 +275,7 @@ def main():
     for (split, cohort), subset in df.groupby(["split", "cohort"], sort=True):
         cohort_counts[f"{split}/{cohort}"] = {"demos": int(subset.demo_filename.nunique()),
             "states": len(subset), "rounds": len(subset[["demo_filename", "round"]].drop_duplicates())}
-    source_states = ROOT / "data" / "position_dataset_50" / "position_states.parquet"
+    source_states = stage_dir / "position_states.parquet"
     report = {"dataset_sha256": dataset_sha256, "data_file": data_file, "cohorts": cohort_counts,
         "feature_set": args.feature_set,
         "features": {"Без позиций": base_features, "С позициями": position_features},
@@ -241,6 +290,12 @@ def main():
             "selection": "minimum round-weighted out-of-fold Brier on train demos only",
             "test_note": "The same 9 test demos are retained across the 32- and 50-demo runs. The 6-demo new_holdout cohort was fixed before collection and is now a reused monitoring benchmark, not a fresh unseen final test."},
         "models": metrics}
+    if stage_dir != DEFAULT_DATASET or reserved["demos"]:
+        report["schema_version"] = 1
+        report["reserved_holdout"] = reserved
+        report["dataset_dir"] = stage_dir.relative_to(ROOT).as_posix()
+        report.update(dataset_demos=int(df.demo_sha256.nunique()), dataset_states=len(df),
+                      holdout_demos=reserved["demos"], holdout_states=reserved["states"])
     (args.output_dir / "position_model_metrics.json").write_text(
         json.dumps(report, ensure_ascii=False, indent=2, allow_nan=False), encoding="utf-8")
     pd.concat(prediction_rows, ignore_index=True).to_csv(args.output_dir / "position_predictions.csv", index=False, encoding="utf-8-sig")

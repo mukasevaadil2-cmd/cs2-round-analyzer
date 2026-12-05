@@ -1,4 +1,4 @@
-"""Enrich the fixed 50-demo anchors with current held equipment.
+"""Enrich existing prediction anchors with current held equipment.
 
 No original tables, models or results are replaced. Native snapshots are read
 at the exact existing prediction ticks and matched to the original player IDs.
@@ -53,7 +53,8 @@ def extract_player_equipment(demo, ticks, rosters=None):
 
 
 def extract_one(task):
-    item, source_state_sha, source_player_sha = task
+    item, source_state_sha, source_player_sha, *paths = task
+    source = Path(paths[0]) if paths else SOURCE
     name, digest = item["file"], item["sha256"]
     if Path(name).name != name or not name.endswith(".dem"):
         raise ValueError("Invalid demo filename")
@@ -70,8 +71,8 @@ def extract_one(task):
                 and info.get("table_sha256") == file_hash(table_path)):
             return str(table_path), info
     started = time.monotonic()
-    states = pd.read_parquet(SOURCE / "position_states.parquet", filters=[("demo_sha256", "==", digest)])
-    original = pd.read_parquet(SOURCE / "player_positions.parquet", filters=[("demo_sha256", "==", digest)])
+    states = pd.read_parquet(source / "position_states.parquet", filters=[("demo_sha256", "==", digest)])
+    original = pd.read_parquet(source / "player_positions.parquet", filters=[("demo_sha256", "==", digest)])
     ticks = sorted(states.tick.unique())
     rosters = {int(tick): set(group.steamid.astype(str)) for tick, group in original.groupby("tick")}
     # Version 1 already captured the native inventory/armor/utility, but did
@@ -137,26 +138,49 @@ def extract_one(task):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-dir", type=Path, default=SOURCE / "equipment")
+    parser.add_argument("--source-dir", type=Path, default=SOURCE)
+    parser.add_argument("--base-dir", type=Path,
+                        help="Reuse exact equipment rows from an earlier position dataset")
     parser.add_argument("--workers", type=int, default=2)
     parser.add_argument("--demo-limit", type=int)
     args = parser.parse_args()
     if args.workers < 1 or args.demo_limit is not None and args.demo_limit < 1:
         parser.error("Positive workers/demo-limit required")
-    state_sha, player_sha = file_hash(SOURCE / "position_states.parquet"), file_hash(SOURCE / "player_positions.parquet")
-    items = json.loads((SOURCE / "position_demos.json").read_text(encoding="utf-8"))
+    source = args.source_dir.resolve()
+    if source != SOURCE.resolve() and args.output_dir.resolve() == (SOURCE / "equipment").resolve():
+        parser.error("A custom --source-dir requires a separate --output-dir")
+    state_sha, player_sha = file_hash(source / "position_states.parquet"), file_hash(source / "player_positions.parquet")
+    items = json.loads((source / "position_demos.json").read_text(encoding="utf-8"))
     if args.demo_limit:
         items = items[:args.demo_limit]
-    tasks = [(item, state_sha, player_sha) for item in items]
     tables, files = [], []
+    base_states = base_players = None
+    if args.base_dir:
+        base = args.base_dir.resolve()
+        base_states = pd.read_parquet(base / "equipment" / "position_states.parquet")
+        base_players = pd.read_parquet(base / "equipment" / "player_equipment.parquet")
+        base_manifest = json.loads((base / "equipment" / "dataset_manifest.json").read_text(encoding="utf-8"))
+        if (base_manifest["schema_version"] != SCHEMA_VERSION
+                or file_hash(base / "equipment" / "position_states.parquet") != base_manifest["states_sha256"]
+                or file_hash(base / "equipment" / "player_equipment.parquet") != base_manifest["players_sha256"]):
+            raise ValueError("Unverified base equipment schema/hash")
+        selected_hashes = {item["sha256"] for item in items}
+        if not set(base_states.demo_sha256) <= selected_hashes:
+            raise ValueError("Base equipment demos absent from new stage")
+        extras = base_states[["demo_sha256", "tick", *EQUIPMENT_FEATURES]]
+        tables.append(base_players.merge(extras, on=["demo_sha256", "tick"], validate="many_to_one"))
+        files.extend(base_manifest["files"])
+    reused = set() if base_states is None else set(base_states.demo_sha256)
+    tasks = [(item, state_sha, player_sha, str(source)) for item in items if item["sha256"] not in reused]
     with ProcessPoolExecutor(max_workers=args.workers) as pool:
         for index, (path, info) in enumerate(pool.map(extract_one, tasks), start=1):
             tables.append(pd.read_parquet(path))
             files.append(info)
-            print(f"Equipment {index}/{len(items)}: {info['file']}: {info['states']} states", flush=True)
+            print(f"Equipment extracted {index}/{len(tasks)}: {info['file']}: {info['states']} states; reused {len(reused)} demos", flush=True)
     raw = pd.concat(tables, ignore_index=True)
     hashes = set(raw.demo_sha256)
-    original_states = pd.read_parquet(SOURCE / "position_states.parquet")
-    original_players = pd.read_parquet(SOURCE / "player_positions.parquet")
+    original_states = pd.read_parquet(source / "position_states.parquet")
+    original_players = pd.read_parquet(source / "player_positions.parquet")
     original_states = original_states.loc[original_states.demo_sha256.isin(hashes)].copy()
     original_players = original_players.loc[original_players.demo_sha256.isin(hashes)].copy()
     extra_states = raw[["demo_sha256", "tick", *EQUIPMENT_FEATURES]].drop_duplicates(["demo_sha256", "tick"])
@@ -179,8 +203,8 @@ def main():
     check("source_state_values_order_dtypes_exact", True)
     pd.testing.assert_frame_equal(players[original_players.columns], original_players.reset_index(drop=True), check_exact=True)
     check("source_player_values_order_dtypes_exact", True)
-    check("original_state_file_sha_unchanged", file_hash(SOURCE / "position_states.parquet") == state_sha)
-    check("original_player_file_sha_unchanged", file_hash(SOURCE / "player_positions.parquet") == player_sha)
+    check("original_state_file_sha_unchanged", file_hash(source / "position_states.parquet") == state_sha)
+    check("original_player_file_sha_unchanged", file_hash(source / "player_positions.parquet") == player_sha)
     check("forty_new_numeric_features", len(EQUIPMENT_FEATURES) == 40 and np.isfinite(states[EQUIPMENT_FEATURES].to_numpy(float)).all())
     check("no_missing_equipment", not players[PLAYER_EQUIPMENT_FIELDS].isna().any().any())
     check("same_anchor_count", len(states) == len(original_states))
@@ -192,7 +216,11 @@ def main():
     check("all_columns_numeric_except_declared_strings", states[EQUIPMENT_FEATURES].dtypes.apply(lambda d: d.kind in "iufb").all())
     check("whole_demo_roles", states.groupby("demo_sha256").split.nunique().eq(1).all())
     check("test_anchors_exact", states.loc[states.split.eq("test"), list(original_states.columns)].equals(original_states.loc[original_states.split.eq("test")]))
-    if not args.demo_limit:
+    if base_states is not None:
+        pd.testing.assert_frame_equal(states.loc[states.demo_sha256.isin(reused)].reset_index(drop=True), base_states, check_exact=True)
+        pd.testing.assert_frame_equal(players.loc[players.demo_sha256.isin(reused)].reset_index(drop=True), base_players, check_exact=True)
+        check("base_equipment_rows_values_order_dtypes_exact", True)
+    if not args.demo_limit and source == SOURCE.resolve():
         check("fifty_demos", states.demo_sha256.nunique() == 50)
         check("forty_one_train_nine_test", states.loc[states.split.eq("train"), "demo_sha256"].nunique() == 41 and states.loc[states.split.eq("test"), "demo_sha256"].nunique() == 9)
         check("anchors_20272_players_202720", len(states) == 20272 and len(players) == 202720)

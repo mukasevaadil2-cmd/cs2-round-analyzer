@@ -17,10 +17,13 @@ from event_replay import (GRU_MODEL_KEY, EventReplayUnavailable, artifact_folder
                           artifact_revision, artifacts_ready, predict_event_match,
                           replay_model_metrics, source_metadata)
 from equipment_replay import (EQUIPMENT_BASE, EQUIPMENT_POSITION, EQUIPMENT_GRU, EQUIPMENT_MLP,
+                              EQUIPMENT_BASE_70, EQUIPMENT_POSITION_70, EQUIPMENT_GRU_70, EQUIPMENT_MLP_70,
                               EQUIPMENT_KEYS, equipment_model_path, equipment_model_ready,
-                              equipment_revision, predict_equipment_match)
+                              equipment_revision, predict_equipment_match, equipment_stage, equipment_kind,
+                              equipment_dataset_folder, equipment_source_metadata, reserved_holdout_source)
 from equipment_view import read_equipment_report, render_equipment_comparison
 from state_mlp_view import read_state_mlp_report, render_state_mlp_comparison
+from stage_comparison_view import render_stage_comparison, render_fresh_holdout
 
 
 folder = Path(__file__).resolve().parent
@@ -49,8 +52,11 @@ for source in [sample_root, replay_root, *sorted(replay_root.glob("*/"))]:
         else:
             label = source.name
         index_path = source / "index.json"
+        source_index = json.loads(index_path.read_text(encoding="utf-8")) if index_path.exists() else {}
+        if reserved_holdout_source(folder, source_index.get("source_demo"), source_index.get("source_sha256")):
+            continue
         if source not in (sample_root, replay_root) and index_path.exists():
-            label = json.loads(index_path.read_text(encoding="utf-8")).get("source_demo", label)
+            label = source_index.get("source_demo", label)
         replay_sources.append((label, source))
 
 
@@ -74,9 +80,9 @@ def load_match(replay_dir, index_updated, model_updated, model_file, event_revis
             replay["model_metrics"] = metrics
     elif model_file in EQUIPMENT_KEYS:
         predictor = (load_event_predictor(str(equipment_model_path(folder, model_file).parent), event_revision)
-                     if model_file == EQUIPMENT_GRU else
+                     if equipment_kind(model_file) == EQUIPMENT_GRU else
                      load_state_predictor(str(equipment_model_path(folder, model_file).parent), event_revision)
-                     if model_file == EQUIPMENT_MLP else None)
+                     if equipment_kind(model_file) == EQUIPMENT_MLP else None)
         replays = predict_equipment_match(folder, index, replays, model_file,
                                          replay_dir=replay_folder, predictor=predictor)
     return index, replays
@@ -128,14 +134,21 @@ if replay_sources:
             ("GRU · события + позиции + экипировка · 50 демо", EQUIPMENT_GRU),
             ("MLP · позиции + экипировка · 50 демо", EQUIPMENT_MLP),
         ] if equipment_model_ready(folder, key)]
+        for text, key in [("С экипировкой и позициями", EQUIPMENT_POSITION_70),
+                          ("С экипировкой без позиций", EQUIPMENT_BASE_70),
+                          ("GRU · события + позиции + экипировка", EQUIPMENT_GRU_70),
+                          ("MLP · позиции + экипировка", EQUIPMENT_MLP_70)]:
+            if equipment_model_ready(folder, key):
+                count = len(json.loads((equipment_dataset_folder(folder, 70) / "position_demos.json").read_text(encoding="utf-8")))
+                equipment_choices.append((f"{text} · {count} демо", key))
         if index_file.exists() and equipment_choices:
             replay_index = json.loads(index_file.read_text(encoding="utf-8"))
-            try:
-                source_metadata(folder, replay_index.get("source_demo"), replay_index.get("source_sha256"))
-            except EventReplayUnavailable:
-                pass
-            else:
-                for label, key in equipment_choices:
+            for label, key in equipment_choices:
+                try:
+                    equipment_source_metadata(folder, replay_index.get("source_demo"), replay_index.get("source_sha256"), equipment_stage(key))
+                except EventReplayUnavailable:
+                    continue
+                else:
                     choices[label] = key
         choice = st.selectbox("Прогноз раунда", list(choices))
         model_file = choices[choice]
@@ -153,15 +166,19 @@ if replay_sources:
                        f"на тех же {gru_report['test_demos']} контрольных матчах. "
                        "Прогноз учитывает только события до выбранного кадра.")
         if model_file in EQUIPMENT_KEYS:
-            report = (read_state_mlp_report(folder) if model_file == EQUIPMENT_MLP else
-                      read_equipment_report(folder, neural=model_file == EQUIPMENT_GRU))
-            variant = "События + позиции" if model_file == EQUIPMENT_GRU else (
-                "Без позиций" if model_file == EQUIPMENT_BASE else "С позициями")
+            stage, kind = equipment_stage(model_file), equipment_kind(model_file)
+            report = (read_state_mlp_report(folder, stage) if kind == EQUIPMENT_MLP else
+                      read_equipment_report(folder, neural=kind == EQUIPMENT_GRU, stage=stage))
+            variant = "События + позиции" if kind == EQUIPMENT_GRU else (
+                "Без позиций" if kind == EQUIPMENT_BASE else "С позициями")
             scores = report["models"][variant]
             st.caption(f"С оружием, бронёй и гранатами: {scores['algorithm']}; "
                        f"accuracy {scores['accuracy']:.2%}, Brier {scores['brier']:.5f} "
                        f"на тех же {report['test_demos']} контрольных матчах. Экипировка берётся на точном tick кадра.")
-            if model_file == EQUIPMENT_MLP:
+            if stage == 70:
+                st.caption(f"В обучении {report['train_demos']} демок; свежие holdout-матчи "
+                           "отложены для отдельной итоговой проверки.")
+            if kind == EQUIPMENT_MLP:
                 st.caption("MLP получает 74 числовых признака текущего состояния. "
                            "Историю событий она не обрабатывает; этим она отличается от GRU.")
         if index_file.exists():
@@ -188,9 +205,11 @@ if replay_sources:
                     "Событие рядом со сдвигом": (item['summary']['biggest_event'] or {}).get("text", "—"),
                     "Сдвиг CT, п.п.": (item['summary']['biggest_event'] or {}).get("delta_pp"),
                 } for number, item in replays.items()]), hide_index=True)
-            if model_file in (GRU_MODEL_KEY, EQUIPMENT_GRU):
-                neural_dir = equipment_model_path(folder, model_file).parent if model_file == EQUIPMENT_GRU else None
-                render_event_round_log(folder, replay["event_context"]["source_sha256"], chosen, model_dir=neural_dir)
+            if model_file == GRU_MODEL_KEY or equipment_kind(model_file) == EQUIPMENT_GRU:
+                neural_dir = equipment_model_path(folder, model_file).parent if model_file in EQUIPMENT_KEYS else None
+                dataset_dir = equipment_dataset_folder(folder, equipment_stage(model_file)) if model_file in EQUIPMENT_KEYS else None
+                render_event_round_log(folder, replay["event_context"]["source_sha256"], chosen,
+                                       model_dir=neural_dir, dataset_dir=dataset_dir)
         else:
             replay = json.loads((replay_folder / "replay.json").read_text(encoding="utf-8"))
             replay_model = joblib.load(folder / model_file)
@@ -238,6 +257,8 @@ if (folder / "position_model_metrics.json").exists():
 render_event_gru_comparison(folder)
 render_equipment_comparison(folder)
 render_state_mlp_comparison(folder)
+render_stage_comparison(folder)
+render_fresh_holdout(folder)
 
 
 @st.cache_data

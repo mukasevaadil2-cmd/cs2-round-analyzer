@@ -16,9 +16,10 @@ from sklearn.model_selection import StratifiedGroupKFold
 
 from equipment_features import ENRICHED_POSITION_FEATURES
 from state_mlp import predict_scaled, prediction_function
-from train_position_model import cohort_metrics, evaluate, round_weights, snapshot_keys_sha256
+from train_position_model import cohort_metrics, evaluate, round_weights, snapshot_keys_sha256, split_stage_states
 
 ROOT = Path(__file__).resolve().parent
+DEFAULT_DATASET = ROOT / "data/position_dataset_50"
 DATA = ROOT / "data/position_dataset_50/equipment"
 FEATURES = list(ENRICHED_POSITION_FEATURES)
 CANDIDATES = {"MLP-32": [32], "MLP-64-32": [64, 32]}
@@ -121,21 +122,23 @@ def fit_fold(model, x_fit, y_fit, fit_w, x_val, y_val, val_w, tf, seed, label):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output-dir", type=Path, default=DATA / "mlp")
+    parser.add_argument("--output-dir", type=Path)
+    parser.add_argument("--dataset-dir", type=Path, default=DEFAULT_DATASET)
     args = parser.parse_args()
-    out = args.output_dir.resolve()
-    if not out.is_relative_to(DATA / "mlp"):
+    stage_dir = args.dataset_dir.resolve()
+    data_dir = stage_dir / "equipment"
+    out = (args.output_dir or data_dir / "mlp").resolve()
+    if not out.is_relative_to(data_dir / "mlp"):
         parser.error("MLP outputs must stay inside the separate equipment/mlp folder")
     out.mkdir(parents=True, exist_ok=True)
     if (out / "metrics.json").exists():
         raise ValueError("Completed experiment already exists; preserve it instead of retraining")
-    data_path = DATA / "position_states.parquet"
+    data_path = data_dir / "position_states.parquet"
     states = pd.read_parquet(data_path)
-    train = states[states.split.eq("train")].copy().reset_index(drop=True)
-    test = states[states.split.eq("test")].copy().reset_index(drop=True)
-    if len(FEATURES) != 74 or (len(train), len(test), train.demo_sha256.nunique(), test.demo_sha256.nunique()) != (16324, 3948, 41, 9):
-        raise ValueError("Expected the frozen 74-feature, 41/9-demo, 16324/3948-anchor experiment")
-    if (set(states.split) != {"train", "test"} or set(train.demo_sha256) & set(test.demo_sha256)
+    train, test, reserved = split_stage_states(states)
+    if len(FEATURES) != 74:
+        raise ValueError("Expected the frozen 74-feature equipment schema")
+    if (set(train.demo_sha256) & set(test.demo_sha256)
             or set(train.demo_filename) & set(test.demo_filename)
             or states.duplicated(["demo_sha256", "tick"]).any()
             or not set(states.ct_win.unique()) <= {0, 1}):
@@ -145,7 +148,7 @@ def main():
     forbidden = set(METADATA)
     assert not forbidden.intersection(FEATURES) and len(set(FEATURES)) == len(FEATURES)
     data_sha = digest(data_path)
-    baseline = DATA / "classic/position_model.joblib"
+    baseline = data_dir / "classic/position_model.joblib"
     baseline_hash = digest(baseline)
     bundle = joblib.load(baseline)  # Preflight only: never refit or run test here.
     if bundle["dataset_sha256"] != data_sha or bundle["features"] != FEATURES:
@@ -158,7 +161,7 @@ def main():
     tf.keras.utils.set_random_seed(SETTINGS["seed"])
     tf.config.experimental.enable_op_determinism()
     protocol = {"schema_version": 1, "dataset_sha256": data_sha,
-        "source_state_dataset_sha256": digest(ROOT / "data/position_dataset_50/position_states.parquet"),
+        "source_state_dataset_sha256": digest(stage_dir / "position_states.parquet"),
         "snapshot_keys_sha256": snapshot_keys_sha256(states), "test_snapshot_keys_sha256": snapshot_keys_sha256(test),
         "features": FEATURES, "feature_set": "equipment", "candidates": CANDIDATES,
         "candidate_directories": DIRECTORIES, "training": SETTINGS,
@@ -167,6 +170,9 @@ def main():
         "test_policy": "Nine reused monitoring demos; one inference after CV selection/final fit; no test tuning",
         "preprocessing": "float32 inputs; population mean/std computed float64 then cast float32; std below 1e-6 becomes one; train-only fit",
         "runtime": {"tensorflow": tf.__version__, "keras": tf.keras.__version__, "numpy": np.__version__}}
+    if stage_dir != DEFAULT_DATASET or reserved["demos"]:
+        protocol.update(dataset_dir=stage_dir.relative_to(ROOT).as_posix(), reserved_holdout=reserved,
+                        test_policy="Reused monitoring demos; reserved holdout excluded until all models are frozen")
     protocol_path = out / "protocol.json"
     if protocol_path.exists() and json.loads(protocol_path.read_text(encoding="utf-8")) != protocol:
         raise ValueError("Frozen protocol differs; preserve this folder and choose a new child output folder")
@@ -235,7 +241,7 @@ def main():
     model = make_model(selected, tf, SETTINGS["seed"])
     step, x, weights = train_function(model, tf), (raw - mean) / scale, round_weights(train).astype(np.float32)
     final_history = []
-    print(f"Selected {selected}; final fit on 41 demos for {final_epochs} epochs", flush=True)
+    print(f"Selected {selected}; final fit on {train.demo_sha256.nunique()} demos for {final_epochs} epochs", flush=True)
     for epoch in range(1, final_epochs + 1):
         loss = epoch_fit(x, y, weights, step, epoch, SETTINGS["seed"])
         final_history.append({"epoch": epoch, "weighted_training_loss_with_l2": loss})
@@ -270,7 +276,7 @@ def main():
         "snapshot_keys_sha256": protocol["snapshot_keys_sha256"], "test_snapshot_keys_sha256": protocol["test_snapshot_keys_sha256"],
         "feature_set": "equipment", "state_features": FEATURES, "features": {"С позициями": FEATURES},
         "selected_candidate": selected, "algorithm": selected,
-        "train_demos": 41, "test_demos": 9, "train_states": len(train), "test_states": len(test),
+        "train_demos": int(train.demo_sha256.nunique()), "test_demos": int(test.demo_sha256.nunique()), "train_states": len(train), "test_states": len(test),
         "train_rounds": len(train[["demo_sha256", "round"]].drop_duplicates()),
         "test_rounds": len(test[["demo_sha256", "round"]].drop_duplicates()),
         "models": {"С позициями": result}, "validation_candidates": candidates,
@@ -280,6 +286,11 @@ def main():
         "evaluation": {"unit": "same 3948 five-second anchors; whole-demo split",
             "selection": "two predefined MLP candidates, grouped train-only OOF Brier; median best CV epoch for final fit",
             "limitation": "Nine reused monitoring demos, not a fresh final holdout; added model may perform worse"}}
+    if stage_dir != DEFAULT_DATASET or reserved["demos"]:
+        report.update(dataset_dir=stage_dir.relative_to(ROOT).as_posix(), reserved_holdout=reserved)
+        report.update(dataset_demos=int(states.demo_sha256.nunique()), dataset_states=len(states),
+                      holdout_demos=reserved["demos"], holdout_states=reserved["states"])
+        report["evaluation"]["unit"] = f"same {len(test)} monitoring anchors; whole-demo split; holdout reserved"
     write_json(out / "training_history.json", {"candidates": {name: row["folds"] for name, row in candidates.items()}, "final": final_history})
     write_json(out / "metrics.json", report)
     print(json.dumps({"algorithm": selected, "accuracy": result["accuracy"], "brier": result["brier"],

@@ -19,9 +19,10 @@ from sklearn.model_selection import StratifiedGroupKFold
 
 from event_gru_predictor import input_signature, predict_encoded, prediction_function, state_input_width
 from event_tokenizer import EventTokenizer, STATE_FEATURES, batches
-from train_position_model import cohort_metrics, evaluate, round_weights, feature_sets, snapshot_keys_sha256
+from train_position_model import cohort_metrics, evaluate, round_weights, feature_sets, snapshot_keys_sha256, split_stage_states
 
 ROOT = Path(__file__).resolve().parent
+DEFAULT_DATASET = ROOT / "data" / "position_dataset_50"
 VARIANT = "События + позиции"
 ALGORITHM = "GRU + события и позиции"
 
@@ -133,18 +134,15 @@ def check_inputs(states, events, state_features=None):
     state_features = STATE_FEATURES if state_features is None else state_features
     if states.duplicated(["demo_sha256", "tick"]).any():
         raise ValueError("Duplicate state keys")
-    if not np.isfinite(states[state_features].to_numpy(dtype=float)).all():
-        raise ValueError("Invalid state features")
-    if set(states.split) != {"train", "test"}:
-        raise ValueError("Expected frozen train/test roles")
-    train = states[states.split.eq("train")].copy().reset_index(drop=True)
-    test = states[states.split.eq("test")].copy().reset_index(drop=True)
-    if (train.demo_sha256.nunique(), test.demo_sha256.nunique()) != (41, 9):
-        raise ValueError("This experiment requires the frozen 41/9 demo partition")
+    train, test, _ = split_stage_states(states)
+    active = states[states.split.isin(["train", "test"])]
+    active_events = events[events.split.isin(["train", "test"])]
+    if not np.isfinite(active[state_features].to_numpy(dtype=float)).all():
+        raise ValueError("Invalid active state features")
     if set(train.demo_sha256) & set(test.demo_sha256):
         raise ValueError("Training/test demo overlap")
-    left = states[["demo_sha256", "round", "split"]].drop_duplicates()
-    right = events[["demo_sha256", "round", "split"]].drop_duplicates()
+    left = active[["demo_sha256", "round", "split"]].drop_duplicates()
+    right = active_events[["demo_sha256", "round", "split"]].drop_duplicates()
     if set(map(tuple, left.to_numpy())) != set(map(tuple, right.to_numpy())):
         raise ValueError("Events and states have different round/split membership")
     return train, test
@@ -178,7 +176,8 @@ def benchmark(train, events, args, tf):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--states", type=Path)
-    parser.add_argument("--events", type=Path, default=ROOT / "data/position_dataset_50/events/events.parquet")
+    parser.add_argument("--events", type=Path)
+    parser.add_argument("--dataset-dir", type=Path, default=DEFAULT_DATASET)
     parser.add_argument("--output-dir", type=Path)
     parser.add_argument("--baseline-dir", type=Path,
                         help="Directory with matching saved tabular models; never refitted here")
@@ -192,15 +191,19 @@ def main():
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--benchmark", action="store_true")
     args = parser.parse_args()
-    dataset_dir = ROOT / "data" / "position_dataset_50"
+    stage_dir = args.dataset_dir.resolve()
+    dataset_dir = stage_dir
     if args.feature_set == "equipment":
         dataset_dir /= "equipment"
     args.states = args.states or dataset_dir / "position_states.parquet"
+    args.events = args.events or stage_dir / "events/events.parquet"
     args.output_dir = args.output_dir or dataset_dir / "event_gru"
     args.baseline_dir = args.baseline_dir or (dataset_dir / "classic" if args.feature_set == "equipment" else ROOT)
     if (args.feature_set == "equipment"
             and args.output_dir.resolve() == (ROOT / "data/position_dataset_50/event_gru").resolve()):
         parser.error("Use a separate output directory for the equipment GRU")
+    if stage_dir != DEFAULT_DATASET and not args.output_dir.resolve().is_relative_to(stage_dir):
+        parser.error("New stage outputs must stay inside its own dataset directory")
     args.state_features = feature_sets(args.feature_set)[1]
     if min(args.max_epochs, args.patience, args.batch_size, args.units) < 1 or not 2 <= args.folds <= 41:
         parser.error("Positive training settings and at least two folds are required")
@@ -212,6 +215,7 @@ def main():
     tf.config.experimental.enable_op_determinism()
     states, events = pd.read_parquet(args.states), pd.read_parquet(args.events)
     train, test = check_inputs(states, events, args.state_features)
+    _, _, reserved = split_stage_states(states)
     train_events = events[events.split.eq("train")].copy()
     if args.benchmark:
         benchmark(train, train_events, args, tf)
@@ -242,7 +246,10 @@ def main():
     if args.feature_set != "original":
         protocol.update(feature_set=args.feature_set, state_features=args.state_features,
                         baseline_dir=args.baseline_dir.resolve().relative_to(ROOT).as_posix(),
-                        source_state_dataset_sha256=digest(ROOT / "data/position_dataset_50/position_states.parquet"))
+                        source_state_dataset_sha256=digest(stage_dir / "position_states.parquet"))
+    if stage_dir != DEFAULT_DATASET or reserved["demos"]:
+        protocol.update(dataset_dir=stage_dir.relative_to(ROOT).as_posix(), reserved_holdout=reserved,
+                        test_policy="Reused monitoring demos; reserved holdout excluded until all models are frozen")
     protocol_path = out / "protocol.json"
     if protocol_path.exists() and json.loads(protocol_path.read_text(encoding="utf-8")) != protocol:
         raise ValueError("Existing experiment has different settings/data; use another --output-dir")
@@ -348,7 +355,7 @@ def main():
                            "test_cohorts": cohort_metrics(test, baseline_p), "artifact_sha256": digest(args.baseline_dir / filename)}
     report = {"schema_version": 1, "data_file": args.states.resolve().relative_to(ROOT).as_posix(),
               "dataset_sha256": protocol["dataset_sha256"], "events_sha256": protocol["events_sha256"],
-              "train_demos": 41, "test_demos": 9, "train_states": len(train), "test_states": len(test),
+              "train_demos": int(train.demo_sha256.nunique()), "test_demos": int(test.demo_sha256.nunique()), "train_states": len(train), "test_states": len(test),
               "train_rounds": len(train[["demo_sha256", "round"]].drop_duplicates()),
               "test_rounds": len(test[["demo_sha256", "round"]].drop_duplicates()),
               "models": {VARIANT: result}, "baselines": baselines,
@@ -365,6 +372,11 @@ def main():
                       source_state_dataset_sha256=protocol["source_state_dataset_sha256"],
                       snapshot_keys_sha256=snapshot_keys_sha256(states),
                       test_snapshot_keys_sha256=snapshot_keys_sha256(test))
+    if stage_dir != DEFAULT_DATASET or reserved["demos"]:
+        report.update(dataset_dir=stage_dir.relative_to(ROOT).as_posix(), reserved_holdout=reserved)
+        report.update(dataset_demos=int(states.demo_sha256.nunique()), dataset_states=len(states),
+                      holdout_demos=reserved["demos"], holdout_states=reserved["states"])
+        report["evaluation"]["unit"] = f"same {len(test)} monitoring anchors, grouped whole-demo train/test; holdout reserved"
     write_json(out / "training_history.json", {"folds": folds, "final": final_history})
     write_json(out / "metrics.json", report)
     print(json.dumps({"algorithm": ALGORITHM, "accuracy": result["accuracy"], "brier": result["brier"],

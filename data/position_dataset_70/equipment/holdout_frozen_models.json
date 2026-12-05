@@ -1,0 +1,57 @@
+{
+  "created_utc": "2026-12-05T12:29:50.904288+00:00",
+  "artifacts": {
+    "data/position_dataset_50/equipment/classic/position_model.joblib": "3b579621e3fd1c55296a86ca3e31a199ba80d09786c3ce75dd382a28c335ab71",
+    "data/position_dataset_50/equipment/classic/position_model_metrics.json": "59e0ee12993b2ccd49839edc8879271c4fe075b4c456331741233494c5262e6c",
+    "data/position_dataset_50/equipment/event_gru/model.keras": "b7cff8107ef27c9763ab5be2fd0fc1dafd8e2a302f1bb19411c45c63f5753738",
+    "data/position_dataset_50/equipment/event_gru/tokenizer.json": "4792eff1dd94b3b78ef50ef1a5ce2f91c5abca8f2b5f8e3b9a253d8b7fcb1aa0",
+    "data/position_dataset_50/equipment/event_gru/state_scaler.npz": "571ac4c5ea0f63d2d857607a7f79c0e3ce56f7e9489fb5bdc9d9945ae0eec6eb",
+    "data/position_dataset_50/equipment/event_gru/metrics.json": "d8bcb320e56f6902637f8136e2405739e8dd8186a4b688b057f303cefa871060",
+    "data/position_dataset_50/equipment/event_gru/protocol.json": "e2c6022a9838356ac6aeace8c140e263d4bdfa183c86e3dde0aaaada65d2ffba",
+    "data/position_dataset_50/equipment/event_gru/validation_selection.json": "be3acbc2ea390740ae3b01e9376f32e52aacf80922c5b098696fba34902a68ee",
+    "data/position_dataset_50/equipment/mlp/model.keras": "2ffdc16dfd5ccc8d271a73a005b4932dde775da7bd7f74d8740d9be1d011ee19",
+    "data/position_dataset_50/equipment/mlp/state_scaler.npz": "53180c6f080a91c05a0584582b935ef4f30dd490d6487ce59063e2b7856a2a85",
+    "data/position_dataset_50/equipment/mlp/feature_schema.json": "e81cb0290a8a31b092b37652dd3401b6b04f85d44177e8672ef2d80e8af5471b",
+    "data/position_dataset_50/equipment/mlp/metrics.json": "1d4fa416239e0483376c7aafe6b086b8d6995a41cfaf884cbf6a16a8fb7436b6",
+    "data/position_dataset_50/equipment/mlp/protocol.json": "736844df454d978167c5fa4ddc510c1d97a498832d4e7f84ed3899900e110e2d",
+    "data/position_dataset_50/equipment/mlp/validation_selection.json": "dedede4f7956d8cb81f10ca47c8a0933894a9def5e7c800b9991ade54ca87915",
+    "data/position_dataset_70/equipment/classic/position_model.joblib": "938cd519b90fa5dbf5e0c5f830c8ef5087908c9d32084ffafee1521f59a06055",
+    "data/position_dataset_70/equipment/classic/position_model_metrics.json": "67265daa08d7345425ac7d8b45bdc7dad1e69f451f4c49b1172a6dd3d35f316d",
+    "data/position_dataset_70/equipment/event_gru/model.keras": "48ee68fee55b88ba8c03fd5e0e9b2ff340bbbc30cfe5d2db03eb67a15f90cb31",
+    "data/position_dataset_70/equipment/event_gru/tokenizer.json": "1d0cd7f8e6b1693157f947163b8741e5c64905cd51f0d44e5ed587c8f6f4f709",
+    "data/position_dataset_70/equipment/event_gru/state_scaler.npz": "2aed5da5e9698ed65d146fc15c16b19e7d91d57fe8ed30df93780d570ee574ce",
+    "data/position_dataset_70/equipment/event_gru/metrics.json": "812c747241b84dd7eac28f88bacd29042903c43c74de95ac571204d795fae216",
+    "data/position_dataset_70/equipment/event_gru/protocol.json": "2fcfb015d5173359c0258955e9372623b0c2ae26a4a8d078db3a824610c07e81",
+    "data/position_dataset_70/equipment/event_gru/validation_selection.json": "71f466cfc11832fb6af06de5681cd1d9ac7cb64fe44c15f9fa470f7ddbf828ed",
+    "data/position_dataset_70/equipment/mlp/model.keras": "2e7e51180ad5a5ce1bc23ee1bb280b949ca43539d1fbb02bf67c1d5b4a3ed991",
+    "data/position_dataset_70/equipment/mlp/state_scaler.npz": "d0c53c206f46ab43a0b9a68cbca01977f8c34558e286352d2fea57d81239dbc9",
+    "data/position_dataset_70/equipment/mlp/feature_schema.json": "e81cb0290a8a31b092b37652dd3401b6b04f85d44177e8672ef2d80e8af5471b",
+    "data/position_dataset_70/equipment/mlp/metrics.json": "86956746258a2f91f4fb27b3a2a8b684a5033b4b7c404724f44fc0a4e0ff9ca0",
+    "data/position_dataset_70/equipment/mlp/protocol.json": "7f091cb2cbb83f29f843e56e8e4300e8119110424e6b2415750c1e9dd106b090",
+    "data/position_dataset_70/equipment/mlp/validation_selection.json": "63be8715f6dfb680fa5f10ba8f8dea9881412516c3af01a4fd3ee2b9b47c9905",
+    "data/position_dataset_70/equipment/classic/protocol.json": "fe652b33476954fc6dc3afb3f73f3ba6b79807fa24b61931113cd04021471271"
+  },
+  "reservation": {
+    "demos": 5,
+    "states": 2334,
+    "rounds": 130,
+    "demo_sha256": [
+      "108de74ee134a6d6cf2cee400173dd72d14c43aceecf159d4b97488448ee31d3",
+      "7923dc6d7ea2b774ec1f1bdce7f4ba8be25d5b14aa0427eed7a591d8475c365b",
+      "aa70cc314860d2bc7bf3c6f3a99e77588e3caa3460a2a0a3ee6fb93070555b2f",
+      "cf8a96f821b87aee6851c04f1f15232c73e8ba66a4648facd882e63cd3cb3bdc",
+      "f0e037ea883a734392eb12c8667b7568d8e1435de460581561d1c67b09d57428"
+    ],
+    "demo_filenames": [
+      "2372744__spirit-vs-vitality-m1-mirage.dem",
+      "2374322__mouz-vs-g2-m2-mirage.dem",
+      "2374326__vitality-vs-natus-vincere-m3-mirage.dem",
+      "2376884__g2-vs-spirit-m1-mirage.dem",
+      "2380132__vitality-vs-spirit-m3-mirage.dem"
+    ],
+    "used_for_training": false,
+    "used_for_selection": false,
+    "inference_performed": false
+  },
+  "policy": "all six models frozen; no fitting/selection on this holdout"
+}

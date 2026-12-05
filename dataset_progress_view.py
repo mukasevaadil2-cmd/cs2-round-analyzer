@@ -142,11 +142,13 @@ def _render_history(folder, runs):
         rows.append({
             "Этап": f"{'GRU' if 'GRU' in run['algorithm'] else 'MLP' if 'MLP' in run['algorithm'] else 'Этап'} {index}: {run['dataset_demos']} демо\n"
                     + ("Снаряжение\n" if run.get("feature_set") == "equipment" else "")
-                    + f"Тест: {run['test_demos']}",
+                    + f"Контроль: {run['test_demos']}"
+                    + (f"\nНовый тест: {run['holdout_demos']}" if run.get("holdout_demos") else ""),
             "Запуск": run["label"],
             "Демок в датасете": run["dataset_demos"],
             "Обучающих демок": run["train_demos"],
             "Тестовых демок": run["test_demos"],
+            "Новых проверочных демок": run.get("holdout_demos", 0),
             "Accuracy, %": 100 * run["accuracy"], "Brier": run["brier"],
             "accuracy_label": accuracy, "brier_label": brier,
         })
@@ -182,7 +184,7 @@ def _render_history(folder, runs):
         ), width="stretch")
 
     table = data[["Запуск", "Демок в датасете", "Обучающих демок", "Тестовых демок",
-                  "accuracy_label", "brier_label"]].rename(
+                  "Новых проверочных демок", "accuracy_label", "brier_label"]].rename(
                       columns={"accuracy_label": "Accuracy", "brier_label": "Brier"})
     st.dataframe(table, hide_index=True, width="stretch")
     with st.expander("Подробности запусков"):

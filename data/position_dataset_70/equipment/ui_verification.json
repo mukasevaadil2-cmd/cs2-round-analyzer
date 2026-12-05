@@ -1,0 +1,436 @@
+{
+  "status": "passed",
+  "checks": [
+    {
+      "name": "first_matrix_reached_analysis_chart_selector",
+      "passed": true
+    },
+    {
+      "name": "default_old_position_preserved",
+      "passed": true
+    },
+    {
+      "name": "all_twelve_options_still_present",
+      "passed": true
+    },
+    {
+      "name": "analysis_no_exception",
+      "passed": true
+    },
+    {
+      "name": "old_six_comparison_rows_preserved",
+      "passed": true
+    },
+    {
+      "name": "stage_comparison_six_rows",
+      "passed": true
+    },
+    {
+      "name": "stage_comparison_two_stages",
+      "passed": true
+    },
+    {
+      "name": "actual_monitoring_metrics_50_Обычная модель",
+      "passed": true
+    },
+    {
+      "name": "actual_monitoring_metrics_50_GRU",
+      "passed": true
+    },
+    {
+      "name": "actual_monitoring_metrics_50_MLP",
+      "passed": true
+    },
+    {
+      "name": "actual_monitoring_metrics_70_Обычная модель",
+      "passed": true
+    },
+    {
+      "name": "actual_monitoring_metrics_70_GRU",
+      "passed": true
+    },
+    {
+      "name": "actual_monitoring_metrics_70_MLP",
+      "passed": true
+    },
+    {
+      "name": "both_accuracy_brier_charts",
+      "passed": true
+    },
+    {
+      "name": "common_test_caption",
+      "passed": true
+    },
+    {
+      "name": "fresh_six_rows_separate_from_monitoring",
+      "passed": true
+    },
+    {
+      "name": "fresh_saved_metrics_50/classic",
+      "passed": true
+    },
+    {
+      "name": "fresh_saved_metrics_50/gru",
+      "passed": true
+    },
+    {
+      "name": "fresh_saved_metrics_50/mlp",
+      "passed": true
+    },
+    {
+      "name": "fresh_saved_metrics_70/classic",
+      "passed": true
+    },
+    {
+      "name": "fresh_saved_metrics_70/gru",
+      "passed": true
+    },
+    {
+      "name": "fresh_saved_metrics_70/mlp",
+      "passed": true
+    },
+    {
+      "name": "fresh_frozen_confirmation",
+      "passed": true
+    },
+    {
+      "name": "fresh_not_old_test_caption",
+      "passed": true
+    },
+    {
+      "name": "fresh_metrics_three_counts",
+      "passed": true
+    },
+    {
+      "name": "fresh_frozen_artifact_table",
+      "passed": true
+    },
+    {
+      "name": "round_weight_meaning_visible",
+      "passed": true
+    },
+    {
+      "name": "mlp_mixed_effect_explicit",
+      "passed": true
+    },
+    {
+      "name": "actual_round_brier_delta_classic",
+      "passed": true
+    },
+    {
+      "name": "actual_round_brier_delta_gru",
+      "passed": true
+    },
+    {
+      "name": "actual_round_brier_delta_mlp",
+      "passed": true
+    },
+    {
+      "name": "history_ten_records",
+      "passed": true
+    },
+    {
+      "name": "history_previous_seven_immutable",
+      "passed": true
+    },
+    {
+      "name": "history_ten_visible",
+      "passed": true
+    },
+    {
+      "name": "five_holdout_demos",
+      "passed": true
+    },
+    {
+      "name": "holdout_source_hidden_2372744__spirit-vs-vitality-m1-mirage.dem",
+      "passed": true
+    },
+    {
+      "name": "holdout_no_prediction_2372744__spirit-vs-vitality-m1-mirage.dem",
+      "passed": true
+    },
+    {
+      "name": "holdout_source_hidden_2374322__mouz-vs-g2-m2-mirage.dem",
+      "passed": true
+    },
+    {
+      "name": "holdout_no_prediction_2374322__mouz-vs-g2-m2-mirage.dem",
+      "passed": true
+    },
+    {
+      "name": "holdout_source_hidden_2374326__vitality-vs-natus-vincere-m3-mirage.dem",
+      "passed": true
+    },
+    {
+      "name": "holdout_no_prediction_2374326__vitality-vs-natus-vincere-m3-mirage.dem",
+      "passed": true
+    },
+    {
+      "name": "holdout_source_hidden_2376884__g2-vs-spirit-m1-mirage.dem",
+      "passed": true
+    },
+    {
+      "name": "holdout_no_prediction_2376884__g2-vs-spirit-m1-mirage.dem",
+      "passed": true
+    },
+    {
+      "name": "holdout_source_hidden_2380132__vitality-vs-spirit-m3-mirage.dem",
+      "passed": true
+    },
+    {
+      "name": "holdout_no_prediction_2380132__vitality-vs-spirit-m3-mirage.dem",
+      "passed": true
+    },
+    {
+      "name": "cold_clone_has_no_raw_demos",
+      "passed": true
+    },
+    {
+      "name": "artifact_ready_equipment_position_70",
+      "passed": true
+    },
+    {
+      "name": "portable_valid_probability_equipment_position_70",
+      "passed": true
+    },
+    {
+      "name": "portable_exact_tick_equipment_position_70",
+      "passed": true
+    },
+    {
+      "name": "portable_stage70_metrics_equipment_position_70",
+      "passed": true
+    },
+    {
+      "name": "artifact_ready_equipment_base_70",
+      "passed": true
+    },
+    {
+      "name": "portable_valid_probability_equipment_base_70",
+      "passed": true
+    },
+    {
+      "name": "portable_exact_tick_equipment_base_70",
+      "passed": true
+    },
+    {
+      "name": "portable_stage70_metrics_equipment_base_70",
+      "passed": true
+    },
+    {
+      "name": "artifact_ready_equipment_gru_70",
+      "passed": true
+    },
+    {
+      "name": "portable_valid_probability_equipment_gru_70",
+      "passed": true
+    },
+    {
+      "name": "portable_exact_tick_equipment_gru_70",
+      "passed": true
+    },
+    {
+      "name": "portable_stage70_metrics_equipment_gru_70",
+      "passed": true
+    },
+    {
+      "name": "artifact_ready_equipment_mlp_70",
+      "passed": true
+    },
+    {
+      "name": "portable_valid_probability_equipment_mlp_70",
+      "passed": true
+    },
+    {
+      "name": "portable_exact_tick_equipment_mlp_70",
+      "passed": true
+    },
+    {
+      "name": "portable_stage70_metrics_equipment_mlp_70",
+      "passed": true
+    }
+  ],
+  "model_choices": [
+    "С позициями · 50 демо",
+    "Без позиций · 50 демо",
+    "Исходная модель · 271 демка",
+    "GRU · события + позиции · 50 демо",
+    "С экипировкой и позициями · 50 демо",
+    "С экипировкой без позиций · 50 демо",
+    "GRU · события + позиции + экипировка · 50 демо",
+    "MLP · позиции + экипировка · 50 демо",
+    "С экипировкой и позициями · 70 демо",
+    "С экипировкой без позиций · 70 демо",
+    "GRU · события + позиции + экипировка · 70 демо",
+    "MLP · позиции + экипировка · 70 демо"
+  ],
+  "initial_matrix": {
+    "status": "passed",
+    "models": 12,
+    "old_parity_models": 8,
+    "note": "All twelve choices and old parity passed in the first run. That test later stopped at a chart selector using the obsolete element name arrow_vega_lite_chart. Only analysis and remaining portable checks were continued."
+  },
+  "portable_sample_replays": {
+    "equipment_position_70": {
+      "frames": 130,
+      "min_probability": 0.3427,
+      "max_probability": 0.9678
+    },
+    "equipment_base_70": {
+      "frames": 130,
+      "min_probability": 0.4674,
+      "max_probability": 0.958
+    },
+    "equipment_gru_70": {
+      "frames": 130,
+      "min_probability": 0.3092,
+      "max_probability": 0.9869
+    },
+    "equipment_mlp_70": {
+      "frames": 130,
+      "min_probability": 0.3396,
+      "max_probability": 0.9835
+    }
+  },
+  "stage_comparison": [
+    {
+      "Этап данных": "50 демо",
+      "Семейство": "Обычная модель",
+      "Алгоритм": "Логистическая регрессия",
+      "Обучающих демок": 41,
+      "Accuracy, %": 74.16413373860182,
+      "Brier ↓": 0.16859688012006926,
+      "Log loss ↓": 0.5027840541865032
+    },
+    {
+      "Этап данных": "50 демо",
+      "Семейство": "GRU",
+      "Алгоритм": "GRU + события и позиции",
+      "Обучающих демок": 41,
+      "Accuracy, %": 72.82168186423506,
+      "Brier ↓": 0.17152616638563173,
+      "Log loss ↓": 0.5075521317261065
+    },
+    {
+      "Этап данных": "50 демо",
+      "Семейство": "MLP",
+      "Алгоритм": "MLP-32",
+      "Обучающих демок": 41,
+      "Accuracy, %": 72.7710233029382,
+      "Brier ↓": 0.1713445484638214,
+      "Log loss ↓": 0.5055292248725891
+    },
+    {
+      "Этап данных": "70 демо",
+      "Семейство": "Обычная модель",
+      "Алгоритм": "Логистическая регрессия",
+      "Обучающих демок": 56,
+      "Accuracy, %": 74.5694022289767,
+      "Brier ↓": 0.1663506769665052,
+      "Log loss ↓": 0.4959610778281034
+    },
+    {
+      "Этап данных": "70 демо",
+      "Семейство": "GRU",
+      "Алгоритм": "GRU + события и позиции",
+      "Обучающих демок": 56,
+      "Accuracy, %": 74.11347517730496,
+      "Brier ↓": 0.16888312663508978,
+      "Log loss ↓": 0.5000590884458044
+    },
+    {
+      "Этап данных": "70 демо",
+      "Семейство": "MLP",
+      "Алгоритм": "MLP-32",
+      "Обучающих демок": 56,
+      "Accuracy, %": 74.69604863221885,
+      "Brier ↓": 0.16674712300300598,
+      "Log loss ↓": 0.49477601051330566
+    }
+  ],
+  "fresh_holdout_comparison": [
+    {
+      "Этап модели": "50 демо",
+      "Семейство": "Обычная модель",
+      "Алгоритм": "Логистическая регрессия",
+      "Accuracy, %": 71.33676092544987,
+      "Brier ↓": 0.1807514364704724,
+      "Accuracy по раундам, %": 73.5337632627747,
+      "Brier по раундам ↓": 0.16834716564031002,
+      "Log loss ↓": 0.5545603278431962
+    },
+    {
+      "Этап модели": "70 демо",
+      "Семейство": "Обычная модель",
+      "Алгоритм": "Логистическая регрессия",
+      "Accuracy, %": 70.99400171379607,
+      "Brier ↓": 0.17949631986505318,
+      "Accuracy по раундам, %": 73.03379861053517,
+      "Brier по раундам ↓": 0.16795377845032497,
+      "Log loss ↓": 0.5398309890066413
+    },
+    {
+      "Этап модели": "50 демо",
+      "Семейство": "GRU",
+      "Алгоритм": "GRU + события и позиции",
+      "Accuracy, %": 73.60754070265638,
+      "Brier ↓": 0.17581977741204,
+      "Accuracy по раундам, %": 75.30588617370682,
+      "Brier по раундам ↓": 0.16395759686725156,
+      "Log loss ↓": 0.5121801865663889
+    },
+    {
+      "Этап модели": "70 демо",
+      "Семейство": "GRU",
+      "Алгоритм": "GRU + события и позиции",
+      "Accuracy, %": 73.60754070265638,
+      "Brier ↓": 0.17147118643069864,
+      "Accuracy по раундам, %": 75.29697434745441,
+      "Brier по раундам ↓": 0.1611019559632049,
+      "Log loss ↓": 0.5018823764367519
+    },
+    {
+      "Этап модели": "50 демо",
+      "Семейство": "MLP",
+      "Алгоритм": "MLP-32",
+      "Accuracy, %": 73.17909168808912,
+      "Brier ↓": 0.17191532802299478,
+      "Accuracy по раундам, %": 75.38657702266416,
+      "Brier по раундам ↓": 0.1608473521927808,
+      "Log loss ↓": 0.4992425704930226
+    },
+    {
+      "Этап модели": "70 демо",
+      "Семейство": "MLP",
+      "Алгоритм": "MLP-32",
+      "Accuracy, %": 71.29391602399315,
+      "Brier ↓": 0.17070079000057667,
+      "Accuracy по раундам, %": 72.34488040244909,
+      "Brier по раундам ↓": 0.16191845185378886,
+      "Log loss ↓": 0.4976681253471621
+    }
+  ],
+  "fresh_deltas": [
+    {
+      "Свежая проверка · семейство": "Обычная модель",
+      "Δ Accuracy, п.п.": -0.3427592116538092,
+      "Δ Brier": -0.0012551166054192153,
+      "Δ Brier по раундам": -0.0003933871899850505
+    },
+    {
+      "Свежая проверка · семейство": "GRU",
+      "Δ Accuracy, п.п.": 0.0,
+      "Δ Brier": -0.004348590981341355,
+      "Δ Brier по раундам": -0.0028556409040466635
+    },
+    {
+      "Свежая проверка · семейство": "MLP",
+      "Δ Accuracy, п.п.": -1.8851756640959727,
+      "Δ Brier": -0.0012145380224181102,
+      "Δ Brier по раундам": 0.0010710996610080736
+    }
+  ],
+  "portable_no_raw": true,
+  "holdout_not_predicted": 5,
+  "history_records": 10
+}

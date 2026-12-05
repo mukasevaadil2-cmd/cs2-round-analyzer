@@ -32,7 +32,7 @@ def make_run(path, label, accuracy_digits, brier_digits, commit=None, include_so
     result = report["models"][variant]
     run = {
         "label": label,
-        "dataset_demos": report["train_demos"] + report["test_demos"],
+        "dataset_demos": report.get("dataset_demos", report["train_demos"] + report["test_demos"] + report.get("holdout_demos", 0)),
         "train_demos": report["train_demos"], "test_demos": report["test_demos"],
         "train_states": report["train_states"], "test_states": report["test_states"],
         "algorithm": result["algorithm"], "accuracy": result["accuracy"], "brier": result["brier"],
@@ -46,6 +46,8 @@ def make_run(path, label, accuracy_digits, brier_digits, commit=None, include_so
         run["variant"] = variant
     if report.get("feature_set", "original") != "original":
         run["feature_set"] = report["feature_set"]
+    if report.get("holdout_demos", 0):
+        run["holdout_demos"] = report["holdout_demos"]
     run["id"] = run_identity(run)
     return run
 
@@ -69,9 +71,12 @@ def plot_history(report):
     runs = report["runs"]
     labels = [f"{'GRU' if 'GRU' in r['algorithm'] else 'MLP' if 'MLP' in r['algorithm'] else 'Этап'} {i + 1}: {r['dataset_demos']} демо\n"
               + ("Снаряжение\n" if r.get("feature_set") == "equipment" else "")
-              + f"Тестовых демо: {r['test_demos']}" for i, r in enumerate(runs)]
+              + f"Контроль: {r['test_demos']}"
+              + (f"\nНовый тест: {r['holdout_demos']}" if r.get("holdout_demos") else "")
+              for i, r in enumerate(runs)]
     colors = ["#9AA8B6"] * (len(runs) - 1) + ["#336B87"]
-    fig, axes = plt.subplots(1, 2, figsize=(max(11, 3.4 * len(runs)), 5))
+    reserved = any(run.get("holdout_demos") for run in runs)
+    fig, axes = plt.subplots(1, 2, figsize=(max(11, 3.4 * len(runs)), 6 if reserved else 5))
     fig.suptitle("История результатов проекта", fontsize=17, fontweight="bold", y=.98)
     fig.text(.5, .88, "Сохранены исходные результаты каждого этапа · сравнение подходов", ha="center", fontsize=10)
     for ax, field, title in zip(axes, ("accuracy", "brier"), ("Accuracy ↑", "Brier ↓")):
@@ -88,7 +93,7 @@ def plot_history(report):
     fig.text(.5, .035, "Проверочные выборки и подготовка данных различаются. Это история запусков;\n"
              "влияние расширения отдельно проверяется на одинаковых контрольных матчах.",
              ha="center", fontsize=9, color="#52606D")
-    fig.tight_layout(rect=(0, .12, 1, .84))
+    fig.tight_layout(rect=(0, .18 if reserved else .12, 1, .84))
     fig.savefig(ROOT / "experiment_history.png", dpi=170, facecolor="white")
     plt.close(fig)
 

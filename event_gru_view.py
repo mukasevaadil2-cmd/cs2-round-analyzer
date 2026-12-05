@@ -89,8 +89,9 @@ def render_event_gru_comparison(root):
                            file_name="event_gru_comparison.png", mime="image/png")
 
 
-def render_event_round_log(root, source_sha256, round_number, model_dir=None):
-    path = Path(root) / "data" / "position_dataset_50" / "events" / "events.parquet"
+def render_event_round_log(root, source_sha256, round_number, model_dir=None, dataset_dir=None):
+    dataset = Path(dataset_dir) if dataset_dir is not None else Path(root) / "data/position_dataset_50"
+    path = dataset / "events/events.parquet"
     events = pd.read_parquet(path, filters=[("demo_sha256", "==", source_sha256),
                                            ("round", "==", int(round_number))])
     def actor(slot):
