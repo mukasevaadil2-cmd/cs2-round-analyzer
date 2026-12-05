@@ -3,6 +3,7 @@
 Запуск: python compare_dataset_growth.py. Обученные модели приложения не меняет.
 """
 
+import argparse
 import hashlib
 import json
 from pathlib import Path
@@ -83,7 +84,10 @@ def save_plot(report):
 
 
 def main():
-    data_path = ROOT / "data" / "position_states.parquet"
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--data", type=Path, default=ROOT / "data" / "position_dataset_50" / "position_states.parquet")
+    args = parser.parse_args()
+    data_path = args.data.resolve()
     df = pd.read_parquet(data_path)
     train = df[df.split == "train"].copy()
     legacy = train[train.cohort == "legacy_pilot"].copy()

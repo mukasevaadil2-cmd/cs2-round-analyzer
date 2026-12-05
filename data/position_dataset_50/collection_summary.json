@@ -1,5 +1,5 @@
 {
-  "status": "collected_and_validated_not_trained",
+  "status": "collected_validated_and_trained",
   "validated_at_utc": "2026-12-05T08:11:50.665661+00:00",
   "previous_dataset_demos": 32,
   "total": {
@@ -47,8 +47,8 @@
       "states": 2534
     }
   },
-  "training_performed": false,
-  "deployed_model_dataset_demos": 32,
+  "training_performed": true,
+  "deployed_model_dataset_demos": 50,
   "previous_test_demos_unchanged": true,
   "sampling": {
     "requested_snapshots": 20276,
@@ -60,8 +60,9 @@
   "new_download_bytes": 7384386151,
   "source_revision": "94405b3cb7107293555141bce9b02a3f7b988809",
   "notes": [
-    "All 18 new demos assigned to train before parsing; no model selection or evaluation performed.",
+    "All 18 new demos assigned to train before parsing; selection uses training CV only; test demos remain separate.",
     "Four unavailable requested snapshots in two new training demos are explicitly documented; no coordinates imputed.",
     "Older patches and repeated teams remain limitations; this collection does not establish an accuracy improvement."
-  ]
+  ],
+  "training_report": "data/position_dataset_50/training/position_model_metrics.json"
 }

@@ -1,0 +1,332 @@
+{
+  "checked_at_utc": "2026-12-05T08:41:16.609825+00:00",
+  "method": "Streamlit AppTest; iframe payload inspected; no browser JavaScript execution",
+  "status": "passed",
+  "checks": [
+    {
+      "name": "initial_replay_no_exception",
+      "passed": true
+    },
+    {
+      "name": "three_expected_model_choices",
+      "passed": true
+    },
+    {
+      "name": "default_full_aurora_22_rounds",
+      "passed": true
+    },
+    {
+      "name": "replay_aurora-vs-spirit-m1-mirage.dem_С позициями · 50 демо_no_exception",
+      "passed": true
+    },
+    {
+      "name": "replay_aurora-vs-spirit-m1-mirage.dem_С позициями · 50 демо_round_count",
+      "passed": true
+    },
+    {
+      "name": "replay_aurora-vs-spirit-m1-mirage.dem_С позициями · 50 демо_finite_probabilities",
+      "passed": true
+    },
+    {
+      "name": "replay_aurora-vs-spirit-m1-mirage.dem_С позициями · 50 демо_round_summary",
+      "passed": true
+    },
+    {
+      "name": "replay_aurora-vs-spirit-m1-mirage.dem_С позициями · 50 демо_new_41_9_model",
+      "passed": true
+    },
+    {
+      "name": "replay_aurora-vs-spirit-m1-mirage.dem_Без позиций · 50 демо_no_exception",
+      "passed": true
+    },
+    {
+      "name": "replay_aurora-vs-spirit-m1-mirage.dem_Без позиций · 50 демо_round_count",
+      "passed": true
+    },
+    {
+      "name": "replay_aurora-vs-spirit-m1-mirage.dem_Без позиций · 50 демо_finite_probabilities",
+      "passed": true
+    },
+    {
+      "name": "replay_aurora-vs-spirit-m1-mirage.dem_Без позиций · 50 демо_round_summary",
+      "passed": true
+    },
+    {
+      "name": "replay_aurora-vs-spirit-m1-mirage.dem_Без позиций · 50 демо_new_41_9_model",
+      "passed": true
+    },
+    {
+      "name": "replay_aurora-vs-spirit-m1-mirage.dem_Исходная модель · 271 демка_no_exception",
+      "passed": true
+    },
+    {
+      "name": "replay_aurora-vs-spirit-m1-mirage.dem_Исходная модель · 271 демка_round_count",
+      "passed": true
+    },
+    {
+      "name": "replay_aurora-vs-spirit-m1-mirage.dem_Исходная модель · 271 демка_finite_probabilities",
+      "passed": true
+    },
+    {
+      "name": "replay_aurora-vs-spirit-m1-mirage.dem_Исходная модель · 271 демка_round_summary",
+      "passed": true
+    },
+    {
+      "name": "replay_Демонстрационный раунд · Aurora — Spirit_С позициями · 50 демо_no_exception",
+      "passed": true
+    },
+    {
+      "name": "replay_Демонстрационный раунд · Aurora — Spirit_С позициями · 50 демо_round_count",
+      "passed": true
+    },
+    {
+      "name": "sample_С позициями · 50 демо_130_frames",
+      "passed": true
+    },
+    {
+      "name": "replay_Демонстрационный раунд · Aurora — Spirit_С позициями · 50 демо_finite_probabilities",
+      "passed": true
+    },
+    {
+      "name": "replay_Демонстрационный раунд · Aurora — Spirit_С позициями · 50 демо_round_summary",
+      "passed": true
+    },
+    {
+      "name": "replay_Демонстрационный раунд · Aurora — Spirit_С позициями · 50 демо_new_41_9_model",
+      "passed": true
+    },
+    {
+      "name": "replay_Демонстрационный раунд · Aurora — Spirit_Без позиций · 50 демо_no_exception",
+      "passed": true
+    },
+    {
+      "name": "replay_Демонстрационный раунд · Aurora — Spirit_Без позиций · 50 демо_round_count",
+      "passed": true
+    },
+    {
+      "name": "sample_Без позиций · 50 демо_130_frames",
+      "passed": true
+    },
+    {
+      "name": "replay_Демонстрационный раунд · Aurora — Spirit_Без позиций · 50 демо_finite_probabilities",
+      "passed": true
+    },
+    {
+      "name": "replay_Демонстрационный раунд · Aurora — Spirit_Без позиций · 50 демо_round_summary",
+      "passed": true
+    },
+    {
+      "name": "replay_Демонстрационный раунд · Aurora — Spirit_Без позиций · 50 демо_new_41_9_model",
+      "passed": true
+    },
+    {
+      "name": "replay_Демонстрационный раунд · Aurora — Spirit_Исходная модель · 271 демка_no_exception",
+      "passed": true
+    },
+    {
+      "name": "replay_Демонстрационный раунд · Aurora — Spirit_Исходная модель · 271 демка_round_count",
+      "passed": true
+    },
+    {
+      "name": "sample_Исходная модель · 271 демка_130_frames",
+      "passed": true
+    },
+    {
+      "name": "replay_Демонстрационный раунд · Aurora — Spirit_Исходная модель · 271 демка_finite_probabilities",
+      "passed": true
+    },
+    {
+      "name": "replay_Демонстрационный раунд · Aurora — Spirit_Исходная модель · 271 демка_round_summary",
+      "passed": true
+    },
+    {
+      "name": "model_analysis_no_exception",
+      "passed": true
+    },
+    {
+      "name": "history_table_present",
+      "passed": true
+    },
+    {
+      "name": "history_three_stages_8_32_50",
+      "passed": true
+    },
+    {
+      "name": "history_test_counts_3_9_9",
+      "passed": true
+    },
+    {
+      "name": "history_train_counts_5_23_41",
+      "passed": true
+    },
+    {
+      "name": "history_accuracy_values_retained",
+      "passed": true
+    },
+    {
+      "name": "controlled_table_three_stages",
+      "passed": true
+    },
+    {
+      "name": "six_candidate_rows",
+      "passed": true
+    },
+    {
+      "name": "41_train_9_test_caption",
+      "passed": true
+    },
+    {
+      "name": "latest_underlying_accuracy_exact",
+      "passed": true
+    },
+    {
+      "name": "latest_report_train41_test9",
+      "passed": true
+    }
+  ],
+  "replays": [
+    {
+      "source": "aurora-vs-spirit-m1-mirage.dem",
+      "model": "С позициями · 50 демо",
+      "rounds": 22,
+      "selected_round_frames": 130,
+      "metrics": {
+        "algorithm": "Логистическая регрессия",
+        "test_accuracy": 0.7231509625126646,
+        "test_brier": 0.1720798907441601,
+        "train_matches": 41,
+        "test_matches": 9
+      }
+    },
+    {
+      "source": "aurora-vs-spirit-m1-mirage.dem",
+      "model": "Без позиций · 50 демо",
+      "rounds": 22,
+      "selected_round_frames": 130,
+      "metrics": {
+        "algorithm": "Логистическая регрессия",
+        "test_accuracy": 0.7256838905775076,
+        "test_brier": 0.17070305467979635,
+        "train_matches": 41,
+        "test_matches": 9
+      }
+    },
+    {
+      "source": "aurora-vs-spirit-m1-mirage.dem",
+      "model": "Исходная модель · 271 демка",
+      "rounds": 22,
+      "selected_round_frames": 130,
+      "metrics": {
+        "selected": "Логистическая регрессия",
+        "validation_brier": {
+          "Логистическая регрессия": 0.148,
+          "Случайный лес": 0.15
+        },
+        "test_accuracy": 0.76,
+        "test_brier": 0.153,
+        "test_states": 1096,
+        "test_matches": 12
+      }
+    },
+    {
+      "source": "Демонстрационный раунд · Aurora — Spirit",
+      "model": "С позициями · 50 демо",
+      "rounds": 1,
+      "selected_round_frames": 130,
+      "metrics": {
+        "algorithm": "Логистическая регрессия",
+        "test_accuracy": 0.7231509625126646,
+        "test_brier": 0.1720798907441601,
+        "train_matches": 41,
+        "test_matches": 9
+      }
+    },
+    {
+      "source": "Демонстрационный раунд · Aurora — Spirit",
+      "model": "Без позиций · 50 демо",
+      "rounds": 1,
+      "selected_round_frames": 130,
+      "metrics": {
+        "algorithm": "Логистическая регрессия",
+        "test_accuracy": 0.7256838905775076,
+        "test_brier": 0.17070305467979635,
+        "train_matches": 41,
+        "test_matches": 9
+      }
+    },
+    {
+      "source": "Демонстрационный раунд · Aurora — Spirit",
+      "model": "Исходная модель · 271 демка",
+      "rounds": 1,
+      "selected_round_frames": 130,
+      "metrics": {
+        "selected": "Логистическая регрессия",
+        "validation_brier": {
+          "Логистическая регрессия": 0.148,
+          "Случайный лес": 0.15
+        },
+        "test_accuracy": 0.76,
+        "test_brier": 0.153,
+        "test_states": 1096,
+        "test_matches": 12
+      }
+    }
+  ],
+  "history": [
+    {
+      "Запуск": "Первый пилот",
+      "Демок в датасете": 8,
+      "Обучающих демок": 5,
+      "Тестовых демок": 3,
+      "Accuracy": "69.1%",
+      "Brier": "0.184"
+    },
+    {
+      "Запуск": "После расширения",
+      "Демок в датасете": 32,
+      "Обучающих демок": 23,
+      "Тестовых демок": 9,
+      "Accuracy": "72.39%",
+      "Brier": "0.1735"
+    },
+    {
+      "Запуск": "После расширения до 50 демо",
+      "Демок в датасете": 50,
+      "Обучающих демок": 41,
+      "Тестовых демок": 9,
+      "Accuracy": "72.32%",
+      "Brier": "0.1721"
+    }
+  ],
+  "controlled_stages": [
+    {
+      "Этап": "До расширения",
+      "Демок в датасете": 8,
+      "Обучающих демок": 5,
+      "Обучающих раундов": 120,
+      "Обучающих состояний": 2188,
+      "Accuracy, %": 72.57300710339383,
+      "Brier": 0.17158540143506235
+    },
+    {
+      "Этап": "После расширения",
+      "Демок в датасете": 32,
+      "Обучающих демок": 23,
+      "Обучающих раундов": 528,
+      "Обучающих состояний": 9599,
+      "Accuracy, %": 71.50749802683505,
+      "Brier": 0.17493969635335516
+    },
+    {
+      "Этап": "После расширения: 50 демо",
+      "Демок в датасете": 50,
+      "Обучающих демок": 41,
+      "Обучающих раундов": 904,
+      "Обучающих состояний": 16324,
+      "Accuracy, %": 71.74427782162589,
+      "Brier": 0.1724171030746757
+    }
+  ],
+  "candidate_rows": 6,
+  "model_report_sha256": "46a0365ea1f83f281a16c9523160913587bcb4aaba6b5c81c56988ef146656b9"
+}

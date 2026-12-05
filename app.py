@@ -138,9 +138,9 @@ if (folder / "position_model_metrics.json").exists():
                    "Тестовые матчи в выборе не участвуют. Меньше Brier — точнее вероятности.")
     new_test = pilot["models"]["С позициями"].get("test_cohorts", {}).get("new_holdout")
     if new_test:
-        st.info(f"Новая проверка: {new_test['demos']} отдельных матчей, "
+        st.info(f"Фиксированная проверка: {new_test['demos']} отдельных матчей, "
                 f"accuracy {new_test['accuracy']:.1%}, Brier {new_test['brier']:.3f}. "
-                "Они были отложены до извлечения данных и выбора модели.")
+                "Они были отложены до извлечения данных и теперь используются для сравнения этапов.")
 
 
 @st.cache_data

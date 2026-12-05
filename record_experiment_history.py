@@ -4,6 +4,7 @@
 Запуск: python record_experiment_history.py.
 """
 
+import argparse
 import hashlib
 import json
 import subprocess
@@ -24,7 +25,7 @@ def run_identity(run):
     return hashlib.sha256(json.dumps(values, sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:16]
 
 
-def make_run(path, label, accuracy_digits, brier_digits, commit=None):
+def make_run(path, label, accuracy_digits, brier_digits, commit=None, include_source_hash=False):
     raw = path.read_bytes()
     report = json.loads(raw)
     result = report["models"]["С позициями"]
@@ -38,13 +39,30 @@ def make_run(path, label, accuracy_digits, brier_digits, commit=None):
         "source_file": path.relative_to(ROOT).as_posix(), "source_commit": commit,
         "dataset_sha256": report.get("dataset_sha256"),
     }
+    if include_source_hash:
+        run["source_sha256"] = hashlib.sha256(raw).hexdigest()
     run["id"] = run_identity(run)
     return run
 
 
+def exact_source_commit(path):
+    """Указывать коммит только если он действительно содержит эти байты отчёта."""
+    relative = path.relative_to(ROOT).as_posix()
+    try:
+        commit = subprocess.check_output(
+            ["git", "log", "-1", "--format=%H", "--", relative], cwd=ROOT, text=True,
+        ).strip()
+        if not commit:
+            return None
+        committed = subprocess.check_output(["git", "show", f"{commit}:{relative}"], cwd=ROOT)
+        return commit if committed == path.read_bytes() else None
+    except (OSError, subprocess.CalledProcessError):
+        return None
+
+
 def plot_history(report):
     runs = report["runs"]
-    labels = [f"Этап {i + 1}: {r['dataset_demos']} демо\nМатчей в проверке: {r['test_demos']}"
+    labels = [f"Этап {i + 1}: {r['dataset_demos']} демо\nТестовых демо: {r['test_demos']}"
               for i, r in enumerate(runs)]
     colors = ["#9AA8B6"] * (len(runs) - 1) + ["#336B87"]
     fig, axes = plt.subplots(1, 2, figsize=(11, 5))
@@ -70,23 +88,27 @@ def plot_history(report):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--metrics", type=Path, default=CURRENT)
+    parser.add_argument("--label", default="После расширения")
+    args = parser.parse_args()
+    metrics_path = args.metrics.resolve()
+    if not metrics_path.is_relative_to(ROOT):
+        parser.error("Отчёт должен находиться в папке проекта")
     original = make_run(ORIGINAL, "Первый пилот", 1, 3, "2176db8")
     if REPORT.exists():
         report = json.loads(REPORT.read_text(encoding="utf-8"))
         for run in report["runs"]:
-            run["id"] = run_identity(run)
+            if run.get("id") != run_identity(run):
+                raise ValueError("Идентификатор сохранённого запуска не совпадает с его результатом")
         if report["runs"][0] != original:
             raise ValueError("Архив первого результата изменился")
     else:
         report = {"schema_version": 1, "comparison_type": "historical runs with different evaluations",
                   "note": "Original published metrics; changes in test sets, preprocessing and weights prevent causal attribution to dataset size.",
                   "runs": [original]}
-    try:
-        commit = subprocess.check_output(["git", "log", "-1", "--format=%H", "--", CURRENT.name],
-                                         cwd=ROOT, text=True).strip() or None
-    except (OSError, subprocess.CalledProcessError):
-        commit = None
-    current = make_run(CURRENT, "После расширения", 2, 4, commit)
+    current = make_run(metrics_path, args.label, 2, 4,
+                       exact_source_commit(metrics_path), include_source_hash=True)
     if current["id"] not in {run["id"] for run in report["runs"]}:
         report["runs"].append(current)
     REPORT.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")

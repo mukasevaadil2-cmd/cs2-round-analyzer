@@ -14,6 +14,10 @@ from position_features import BASE_FEATURES, POSITION_FEATURES
 ROOT = Path(__file__).resolve().parent
 KEY = ["demo_sha256", "tick"]
 ROUND_KEY = ["demo_sha256", "round"]
+ARCHIVABLE_32_FILES = frozenset({
+    "position_model.joblib", "position_baseline_model.joblib", "position_model_metrics.json",
+    "experiment_history.json", "dataset_progress.json",
+})
 
 
 def sha256(path):
@@ -29,7 +33,23 @@ def counts(table):
     }
 
 
-def validate(folder, expected_demos=50, expected_train=41, expected_test=9):
+def preserved_previous_files(expected_hashes, root=ROOT):
+    """После переобучения только пять результатов могут проверяться по архиву."""
+    actual_hashes, sources = {}, {}
+    for name, expected in expected_hashes.items():
+        source = root / name
+        digest = sha256(source) if source.is_file() else None
+        if digest != expected and name in ARCHIVABLE_32_FILES:
+            source = root / "data" / "history" / "position_32" / name
+            digest = sha256(source) if source.is_file() else None
+        actual_hashes[name] = digest
+        sources[name] = source.relative_to(root).as_posix()
+    return actual_hashes, sources
+
+
+def validate(folder, expected_demos=50, expected_train=41, expected_test=9, report_path=None):
+    report_path = Path(report_path).resolve() if report_path is not None else folder / "validation.json"
+    report_path.parent.mkdir(parents=True, exist_ok=True)
     checks = []
 
     def check(name, condition):
@@ -53,13 +73,15 @@ def validate(folder, expected_demos=50, expected_train=41, expected_test=9):
         "status": "failed",
         "checked_at_utc": datetime.now(timezone.utc).isoformat(),
         "collection": folder.name,
-        "training_performed": False,
+        "validation_scope": "dataset integrity and archived pilot preservation",
+        "trainer_invoked": False,
         "checks": checks,
     }
     try:
         previous_hashes = json.loads((folder / "previous_32_hashes.json").read_text(encoding="utf-8"))
-        current_hashes = {name: sha256(ROOT / name) for name in previous_hashes}
-        check("previous_32_data_models_and_history_byte_unchanged", current_hashes == previous_hashes)
+        current_hashes, previous_sources = preserved_previous_files(previous_hashes)
+        report["previous_32_sources"] = previous_sources
+        check("previous_32_data_models_and_history_preserved", current_hashes == previous_hashes)
 
         states = pd.read_parquet(folder / "position_states.parquet")
         players = pd.read_parquet(folder / "player_positions.parquet")
@@ -232,19 +254,22 @@ def validate(folder, expected_demos=50, expected_train=41, expected_test=9):
         report["error"] = f"{type(error).__name__}: {error}"
         raise
     finally:
-        (folder / "validation.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+        report_path.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
     return report
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--folder", type=Path, default=ROOT / "data" / "position_dataset_50")
+    parser.add_argument("--report", type=Path,
+                        help="Отдельный отчёт; без параметра используется <folder>/validation.json")
     args = parser.parse_args()
     folder = args.folder.resolve()
     folder.mkdir(parents=True, exist_ok=True)
-    report = validate(folder)
+    report_path = args.report.resolve() if args.report else folder / "validation.json"
+    report = validate(folder, report_path=report_path)
     print(json.dumps({key: report[key] for key in ["status", "total", "new", "by_split", "player_rows"]}, ensure_ascii=False, indent=2))
-    print(f"Проверок пройдено: {len(report['checks'])}. Отчёт: {folder / 'validation.json'}")
+    print(f"Проверок пройдено: {len(report['checks'])}. Отчёт: {report_path}")
 
 
 if __name__ == "__main__":

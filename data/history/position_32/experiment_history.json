@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "comparison_type": "historical runs with different evaluations",
+  "note": "Original published metrics; changes in test sets, preprocessing and weights prevent causal attribution to dataset size.",
+  "runs": [
+    {
+      "id": "8942537ec8a7df06",
+      "label": "Первый пилот",
+      "dataset_demos": 8,
+      "train_demos": 5,
+      "test_demos": 3,
+      "train_states": 2138,
+      "test_states": 1370,
+      "algorithm": "Логистическая регрессия",
+      "accuracy": 0.691,
+      "brier": 0.184,
+      "accuracy_digits": 1,
+      "brier_digits": 3,
+      "source_file": "data/history/position_metrics_8demos.json",
+      "source_commit": "2176db8",
+      "dataset_sha256": null
+    },
+    {
+      "id": "6f74c458cf2a30af",
+      "label": "После расширения",
+      "dataset_demos": 32,
+      "train_demos": 23,
+      "test_demos": 9,
+      "train_states": 9599,
+      "test_states": 3948,
+      "algorithm": "Логистическая регрессия",
+      "accuracy": 0.7239108409321175,
+      "brier": 0.17347830488752156,
+      "accuracy_digits": 2,
+      "brier_digits": 4,
+      "source_file": "position_model_metrics.json",
+      "source_commit": "11b583084906e37068fe1493428579230a7ba09f",
+      "dataset_sha256": "b7291b620fe2b47802c1f57d3ddf390a475081b30355fe9ebaa3e225170e1825"
+    }
+  ]
+}

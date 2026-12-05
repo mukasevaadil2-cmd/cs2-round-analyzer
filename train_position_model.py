@@ -128,13 +128,14 @@ def grouped_cv(X, y, metadata, folds=5, demo_column="demo_filename", round_colum
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--data", type=Path, default=ROOT / "data" / "position_states.parquet")
+    parser.add_argument("--data", type=Path, default=ROOT / "data" / "position_dataset_50" / "position_states.parquet")
     parser.add_argument("--output-dir", type=Path, default=ROOT)
     parser.add_argument("--folds", type=int, default=5)
     args = parser.parse_args()
     args.output_dir.mkdir(parents=True, exist_ok=True)
     with args.data.open("rb") as source:
         dataset_sha256 = hashlib.file_digest(source, "sha256").hexdigest()
+    data_file = args.data.resolve().relative_to(ROOT).as_posix() if args.data.resolve().is_relative_to(ROOT) else str(args.data.resolve())
     df = pd.read_parquet(args.data)
     if "cohort" not in df:
         df["cohort"] = "legacy_pilot"
@@ -142,7 +143,7 @@ def main():
         raise ValueError("Only train/test split values are allowed")
     if not df.loc[df.cohort == "new_holdout", "split"].eq("test").all():
         raise ValueError("New holdout demos cannot be used for training")
-    if not df.loc[df.cohort == "expansion_train", "split"].eq("train").all():
+    if not df.loc[df.cohort.isin(["expansion_train", "expansion_50_train"]), "split"].eq("train").all():
         raise ValueError("Expansion training demos have the wrong split")
     train = df[df.split == "train"].copy().reset_index(drop=True)
     test = df[df.split == "test"].copy().reset_index(drop=True)
@@ -185,7 +186,7 @@ def main():
         metrics[name] = result
         filename = "position_model.joblib" if name == "С позициями" else "position_baseline_model.joblib"
         joblib.dump({"model": model, "features": features, "feature_source": "snapshot",
-            "dataset_sha256": dataset_sha256,
+            "dataset_sha256": dataset_sha256, "data_file": data_file,
             "metrics": {"algorithm": selected, "test_accuracy": result["accuracy"], "test_brier": result["brier"],
                 "train_matches": int(train.demo_filename.nunique()),
                 "test_matches": int(test.demo_filename.nunique())}, "name": name}, args.output_dir / filename)
@@ -198,14 +199,14 @@ def main():
     for (split, cohort), subset in df.groupby(["split", "cohort"], sort=True):
         cohort_counts[f"{split}/{cohort}"] = {"demos": int(subset.demo_filename.nunique()),
             "states": len(subset), "rounds": len(subset[["demo_filename", "round"]].drop_duplicates())}
-    report = {"dataset_sha256": dataset_sha256, "cohorts": cohort_counts,
+    report = {"dataset_sha256": dataset_sha256, "data_file": data_file, "cohorts": cohort_counts,
         "train_demos": int(train.demo_filename.nunique()), "test_demos": int(test.demo_filename.nunique()),
         "train_states": len(train), "test_states": len(test),
         "train_rounds": len(train[["demo_filename", "round"]].drop_duplicates()),
         "test_rounds": len(test[["demo_filename", "round"]].drop_duplicates()),
         "evaluation": {"split_unit": "whole demo", "training_weights": "equal total weight per round",
             "selection": "minimum round-weighted out-of-fold Brier on train demos only",
-            "test_note": "Legacy pilot test matches were inspected before. New holdout is fixed before extraction and reported separately."},
+            "test_note": "The same 9 test demos are retained across the 32- and 50-demo runs. The 6-demo new_holdout cohort was fixed before collection and is now a reused monitoring benchmark, not a fresh unseen final test."},
         "models": metrics}
     (args.output_dir / "position_model_metrics.json").write_text(
         json.dumps(report, ensure_ascii=False, indent=2, allow_nan=False), encoding="utf-8")
