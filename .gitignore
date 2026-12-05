@@ -9,4 +9,5 @@ data/position_cache/
 *.log
 *.part
 data/*.xlsx
+data/position_dataset_50/*.xlsx
 position_predictions.csv

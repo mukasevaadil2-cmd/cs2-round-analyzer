@@ -1,5 +1,6 @@
 """Скачать выбранные реальные .dem по закреплённому манифесту источников."""
 
+import argparse
 import hashlib
 import json
 import time
@@ -68,7 +69,15 @@ def download(item):
 
 
 if __name__ == "__main__":
-    manifest = json.loads((ROOT / "data" / "demo_sources.json").read_text(encoding="utf-8"))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--manifest", type=Path, default=ROOT / "data" / "demo_sources.json")
+    parser.add_argument("--workers", type=int, default=4)
+    args = parser.parse_args()
+    if args.workers < 1:
+        parser.error("--workers должен быть положительным")
+    manifest = json.loads(args.manifest.read_text(encoding="utf-8"))
     items = manifest["demos"] if isinstance(manifest, dict) else manifest
-    with ThreadPoolExecutor(max_workers=4) as pool:
+    if len({item["filename"] for item in items}) != len(items):
+        raise ValueError("Манифест содержит повторяющиеся имена файлов")
+    with ThreadPoolExecutor(max_workers=args.workers) as pool:
         list(pool.map(download, items))

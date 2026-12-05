@@ -13,7 +13,7 @@ from awpy import Demo, data
 from position_features import frame_features
 
 ROOT = Path(__file__).resolve().parent
-SCHEMA = 3
+SCHEMA = 4
 
 
 def extract(path, digest, split, seconds, meta):
@@ -46,7 +46,8 @@ def extract(path, digest, split, seconds, meta):
                 and len(active.filter(pl.col("side") == "counter-terrorist")) == 5):
             rosters[tick] = set(active["steamid"].to_list())
     rows, positions = [], []
-    skipped = 0
+    missing_ticks = sorted(set(tick_round) - set(snapshots["tick"].to_list()))
+    invalid_ticks = []
     for (tick,), group in snapshots.group_by("tick", maintain_order=True):
         rnd, start, plant = tick_round[tick]
         roster = rosters.get(start, set())
@@ -74,7 +75,7 @@ def extract(path, digest, split, seconds, meta):
         # Отсутствующего игрока нельзя считать погибшим.
         if (len(players) != 10 or len({p["steamid"] for p in raw}) != 10
                 or sum(p["side"] == "CT" for p in players) != 5):
-            skipped += 1
+            invalid_ticks.append(int(tick))
             continue
         rows.append({**key, "ct_win": int(rnd["winner_side"] == "counter-terrorist"),
                      **frame_features(players, (tick - start) / demo.tick_rate,
@@ -82,23 +83,35 @@ def extract(path, digest, split, seconds, meta):
         positions.extend(raw)
     if not rows:
         raise ValueError(f"Нет полных кадров: {path.name}")
-    return pd.DataFrame(rows), pd.DataFrame(positions), skipped
+    diagnostics = {
+        "skipped": len(missing_ticks) + len(invalid_ticks),
+        "tick_rate": float(demo.tick_rate),
+        "requested_snapshot_ticks": sorted(tick_round),
+        "missing_snapshot_ticks": missing_ticks,
+        "invalid_snapshot_ticks": sorted(invalid_ticks),
+    }
+    return pd.DataFrame(rows), pd.DataFrame(positions), diagnostics
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--seconds", type=float, default=5.0)
     parser.add_argument("--output-dir", type=Path, default=ROOT / "data")
+    parser.add_argument("--sources", type=Path, default=ROOT / "data" / "demo_sources.json")
+    parser.add_argument("--cache-dir", type=Path,
+                        help="Общий кеш позволяет повторно использовать уже обработанные демки")
+    parser.add_argument("--expected-demos", type=int,
+                        help="Не сохранять итоговые таблицы, если число демок отличается")
     args = parser.parse_args()
     if args.seconds <= 0:
         parser.error("--seconds должен быть положительным")
     out = args.output_dir.resolve()
     out.mkdir(parents=True, exist_ok=True)
-    cache = out / "position_cache"
-    cache.mkdir(exist_ok=True)
+    cache = args.cache_dir.resolve() if args.cache_dir else out / "position_cache"
+    cache.mkdir(parents=True, exist_ok=True)
     reference = pd.read_parquet(ROOT / "data" / "cs2-round-states.parquet")
     reference = reference[["demo_filename", "demo_sha256", "split"]].drop_duplicates()
-    sources_path = ROOT / "data" / "demo_sources.json"
+    sources_path = args.sources
     sources = json.loads(sources_path.read_text(encoding="utf-8")) if sources_path.exists() else {}
     source_items = sources.get("demos", []) if isinstance(sources, dict) else sources
     sources_by_name = {item["filename"]: item for item in source_items}
@@ -128,28 +141,14 @@ def main():
         prefix = cache / f"{digest}_v{SCHEMA}_{args.seconds:g}"
         state_path, player_path = Path(f"{prefix}_states.parquet"), Path(f"{prefix}_players.parquet")
         meta_path = Path(f"{prefix}.json")
-        # Безопасно переносим старый кеш только для полных кадров без пропусков
-        # с одним и тем же составом 10 игроков в каждом раунде.
-        old = cache / f"{digest}_v2_{args.seconds:g}"
-        old_state, old_raw, old_meta = Path(f"{old}_states.parquet"), Path(f"{old}_players.parquet"), Path(f"{old}.json")
-        if not state_path.exists() and old_state.exists() and old_raw.exists() and old_meta.exists():
-            old_info = json.loads(old_meta.read_text())
-            old_df, old_players = pd.read_parquet(old_state), pd.read_parquet(old_raw)
-            first_rows = old_players.tick.eq(old_players.groupby("round").tick.transform("min"))
-            if (old_info["skipped"] == 0 and old_df.groupby("round").elapsed.min().eq(0).all()
-                    and old_players.groupby("round").steamid.nunique().eq(10).all()
-                    and old_players.loc[first_rows, "hp"].gt(0).all()):
-                old_df.to_parquet(state_path, index=False)
-                old_players.to_parquet(player_path, index=False)
-                meta_path.write_text(json.dumps(old_info), encoding="utf-8")
         if state_path.exists() and player_path.exists() and meta_path.exists():
             df, raw = pd.read_parquet(state_path), pd.read_parquet(player_path)
-            skipped = json.loads(meta_path.read_text())["skipped"]
+            diagnostics = json.loads(meta_path.read_text())
         else:
-            df, raw, skipped = extract(path, digest, split, args.seconds, meta)
+            df, raw, diagnostics = extract(path, digest, split, args.seconds, meta)
             df.to_parquet(state_path, index=False)
             raw.to_parquet(player_path, index=False)
-            meta_path.write_text(json.dumps({"skipped": skipped}), encoding="utf-8")
+            meta_path.write_text(json.dumps(diagnostics), encoding="utf-8")
         for table in (df, raw):
             table["split"] = split
             table["demo_filename"] = path.name
@@ -158,13 +157,19 @@ def main():
         players.append(raw)
         files.append({"file": path.name, "split": split, "sha256": digest,
                       "matches_reference": bool(len(matching)), "states": len(df),
-                      "rounds": int(df["round"].nunique()), "skipped_frames": skipped,
+                      "rounds": int(df["round"].nunique()), "skipped_frames": diagnostics["skipped"],
+                      "tick_rate": diagnostics["tick_rate"],
+                      "requested_snapshot_ticks": diagnostics["requested_snapshot_ticks"],
+                      "missing_snapshot_ticks": diagnostics["missing_snapshot_ticks"],
+                      "invalid_snapshot_ticks": diagnostics["invalid_snapshot_ticks"],
                       "interval_seconds": args.seconds,
                       "cohort": source.get("cohort", "expansion") if source else "legacy_pilot",
                       "source_url": source["url"] if source else None})
         print(f"{path.name}: {len(df)} состояний, {df['round'].nunique()} раундов ({split})", flush=True)
     if not states:
         raise SystemExit("Положите выбранные .dem в demos/")
+    if args.expected_demos is not None and len(files) != args.expected_demos:
+        raise ValueError(f"Ожидалось {args.expected_demos} демок, обработано {len(files)}")
     df, raw = pd.concat(states, ignore_index=True), pd.concat(players, ignore_index=True)
     if df.duplicated(["demo_sha256", "tick"]).any():
         raise ValueError("Повторяющиеся состояния")

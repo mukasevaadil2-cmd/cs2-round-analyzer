@@ -1,0 +1,67 @@
+{
+  "status": "collected_and_validated_not_trained",
+  "validated_at_utc": "2026-12-05T08:11:50.665661+00:00",
+  "previous_dataset_demos": 32,
+  "total": {
+    "demos": 50,
+    "rounds": 1119,
+    "states": 20272
+  },
+  "new": {
+    "demos": 18,
+    "rounds": 376,
+    "states": 6725
+  },
+  "player_rows": 202720,
+  "by_split": {
+    "test": {
+      "demos": 9,
+      "rounds": 215,
+      "states": 3948
+    },
+    "train": {
+      "demos": 41,
+      "rounds": 904,
+      "states": 16324
+    }
+  },
+  "by_cohort": {
+    "expansion_50_train": {
+      "demos": 18,
+      "rounds": 376,
+      "states": 6725
+    },
+    "expansion_train": {
+      "demos": 18,
+      "rounds": 408,
+      "states": 7411
+    },
+    "legacy_pilot": {
+      "demos": 8,
+      "rounds": 198,
+      "states": 3602
+    },
+    "new_holdout": {
+      "demos": 6,
+      "rounds": 137,
+      "states": 2534
+    }
+  },
+  "training_performed": false,
+  "deployed_model_dataset_demos": 32,
+  "previous_test_demos_unchanged": true,
+  "sampling": {
+    "requested_snapshots": 20276,
+    "complete_snapshots": 20272,
+    "missing_snapshots": 4,
+    "invalid_snapshots": 0
+  },
+  "validation_checks_passed": 434,
+  "new_download_bytes": 7384386151,
+  "source_revision": "94405b3cb7107293555141bce9b02a3f7b988809",
+  "notes": [
+    "All 18 new demos assigned to train before parsing; no model selection or evaluation performed.",
+    "Four unavailable requested snapshots in two new training demos are explicitly documented; no coordinates imputed.",
+    "Older patches and repeated teams remain limitations; this collection does not establish an accuracy improvement."
+  ]
+}
