@@ -67,7 +67,7 @@ def exact_source_commit(path):
 
 def plot_history(report):
     runs = report["runs"]
-    labels = [f"{'GRU' if 'GRU' in r['algorithm'] else 'Этап'} {i + 1}: {r['dataset_demos']} демо\n"
+    labels = [f"{'GRU' if 'GRU' in r['algorithm'] else 'MLP' if 'MLP' in r['algorithm'] else 'Этап'} {i + 1}: {r['dataset_demos']} демо\n"
               + ("Снаряжение\n" if r.get("feature_set") == "equipment" else "")
               + f"Тестовых демо: {r['test_demos']}" for i, r in enumerate(runs)]
     colors = ["#9AA8B6"] * (len(runs) - 1) + ["#336B87"]

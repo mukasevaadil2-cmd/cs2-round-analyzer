@@ -16,10 +16,11 @@ from event_gru_view import read_gru_report, render_event_gru_comparison, render_
 from event_replay import (GRU_MODEL_KEY, EventReplayUnavailable, artifact_folder,
                           artifact_revision, artifacts_ready, predict_event_match,
                           replay_model_metrics, source_metadata)
-from equipment_replay import (EQUIPMENT_BASE, EQUIPMENT_POSITION, EQUIPMENT_GRU,
+from equipment_replay import (EQUIPMENT_BASE, EQUIPMENT_POSITION, EQUIPMENT_GRU, EQUIPMENT_MLP,
                               EQUIPMENT_KEYS, equipment_model_path, equipment_model_ready,
                               equipment_revision, predict_equipment_match)
 from equipment_view import read_equipment_report, render_equipment_comparison
+from state_mlp_view import read_state_mlp_report, render_state_mlp_comparison
 
 
 folder = Path(__file__).resolve().parent
@@ -73,7 +74,9 @@ def load_match(replay_dir, index_updated, model_updated, model_file, event_revis
             replay["model_metrics"] = metrics
     elif model_file in EQUIPMENT_KEYS:
         predictor = (load_event_predictor(str(equipment_model_path(folder, model_file).parent), event_revision)
-                     if model_file == EQUIPMENT_GRU else None)
+                     if model_file == EQUIPMENT_GRU else
+                     load_state_predictor(str(equipment_model_path(folder, model_file).parent), event_revision)
+                     if model_file == EQUIPMENT_MLP else None)
         replays = predict_equipment_match(folder, index, replays, model_file,
                                          replay_dir=replay_folder, predictor=predictor)
     return index, replays
@@ -84,6 +87,12 @@ def load_event_predictor(model_dir, revision):
     # Обычные модели работают и без TensorFlow.
     from event_gru_predictor import EventGRUPredictor
     return EventGRUPredictor(model_dir).load()
+
+
+@st.cache_resource(show_spinner="Загружаем MLP...")
+def load_state_predictor(model_dir, revision):
+    from state_mlp import StateMLPPredictor
+    return StateMLPPredictor(model_dir).load()
 
 
 if replay_sources:
@@ -117,6 +126,7 @@ if replay_sources:
             ("С экипировкой и позициями · 50 демо", EQUIPMENT_POSITION),
             ("С экипировкой без позиций · 50 демо", EQUIPMENT_BASE),
             ("GRU · события + позиции + экипировка · 50 демо", EQUIPMENT_GRU),
+            ("MLP · позиции + экипировка · 50 демо", EQUIPMENT_MLP),
         ] if equipment_model_ready(folder, key)]
         if index_file.exists() and equipment_choices:
             replay_index = json.loads(index_file.read_text(encoding="utf-8"))
@@ -143,13 +153,17 @@ if replay_sources:
                        f"на тех же {gru_report['test_demos']} контрольных матчах. "
                        "Прогноз учитывает только события до выбранного кадра.")
         if model_file in EQUIPMENT_KEYS:
-            report = read_equipment_report(folder, neural=model_file == EQUIPMENT_GRU)
+            report = (read_state_mlp_report(folder) if model_file == EQUIPMENT_MLP else
+                      read_equipment_report(folder, neural=model_file == EQUIPMENT_GRU))
             variant = "События + позиции" if model_file == EQUIPMENT_GRU else (
                 "Без позиций" if model_file == EQUIPMENT_BASE else "С позициями")
             scores = report["models"][variant]
             st.caption(f"С оружием, бронёй и гранатами: {scores['algorithm']}; "
                        f"accuracy {scores['accuracy']:.2%}, Brier {scores['brier']:.5f} "
                        f"на тех же {report['test_demos']} контрольных матчах. Экипировка берётся на точном tick кадра.")
+            if model_file == EQUIPMENT_MLP:
+                st.caption("MLP получает 74 числовых признака текущего состояния. "
+                           "Историю событий она не обрабатывает; этим она отличается от GRU.")
         if index_file.exists():
             revision = (equipment_revision(folder, model_file) if model_file in EQUIPMENT_KEYS else
                         artifact_revision(folder) if model_file == GRU_MODEL_KEY else ())
@@ -223,6 +237,7 @@ if (folder / "position_model_metrics.json").exists():
 
 render_event_gru_comparison(folder)
 render_equipment_comparison(folder)
+render_state_mlp_comparison(folder)
 
 
 @st.cache_data

@@ -112,6 +112,25 @@
       "variant": "События + позиции",
       "feature_set": "equipment",
       "id": "45995ef2159e9a54"
+    },
+    {
+      "label": "MLP: позиции и снаряжение, 50 демо",
+      "dataset_demos": 50,
+      "train_demos": 41,
+      "test_demos": 9,
+      "train_states": 16324,
+      "test_states": 3948,
+      "algorithm": "MLP-32",
+      "accuracy": 0.727710233029382,
+      "brier": 0.1713445484638214,
+      "accuracy_digits": 2,
+      "brier_digits": 4,
+      "source_file": "data/position_dataset_50/equipment/mlp/metrics.json",
+      "source_commit": null,
+      "dataset_sha256": "9dad3e6243140c481efc038b83b634230328fe8b314621128c91a4bfaaac53e1",
+      "source_sha256": "1d4fa416239e0483376c7aafe6b086b8d6995a41cfaf884cbf6a16a8fb7436b6",
+      "feature_set": "equipment",
+      "id": "467bb0bdce9e5062"
     }
   ]
 }

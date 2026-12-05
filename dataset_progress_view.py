@@ -140,7 +140,7 @@ def _render_history(folder, runs):
         accuracy = f"{100 * run['accuracy']:.{run['accuracy_digits']}f}%"
         brier = f"{run['brier']:.{run['brier_digits']}f}"
         rows.append({
-            "Этап": f"{'GRU' if 'GRU' in run['algorithm'] else 'Этап'} {index}: {run['dataset_demos']} демо\n"
+            "Этап": f"{'GRU' if 'GRU' in run['algorithm'] else 'MLP' if 'MLP' in run['algorithm'] else 'Этап'} {index}: {run['dataset_demos']} демо\n"
                     + ("Снаряжение\n" if run.get("feature_set") == "equipment" else "")
                     + f"Тест: {run['test_demos']}",
             "Запуск": run["label"],

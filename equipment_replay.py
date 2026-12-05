@@ -14,7 +14,8 @@ from position_features import frame_features
 EQUIPMENT_BASE = "equipment_base"
 EQUIPMENT_POSITION = "equipment_position"
 EQUIPMENT_GRU = "equipment_gru"
-EQUIPMENT_KEYS = {EQUIPMENT_BASE, EQUIPMENT_POSITION, EQUIPMENT_GRU}
+EQUIPMENT_MLP = "equipment_mlp"
+EQUIPMENT_KEYS = {EQUIPMENT_BASE, EQUIPMENT_POSITION, EQUIPMENT_GRU, EQUIPMENT_MLP}
 SIDECAR_SCHEMA = 1
 
 
@@ -25,14 +26,22 @@ def equipment_folder(root):
 def equipment_model_path(root, key):
     base = equipment_folder(root)
     return base / ("event_gru/model.keras" if key == EQUIPMENT_GRU else
+                   "mlp/model.keras" if key == EQUIPMENT_MLP else
                    "classic/position_baseline_model.joblib" if key == EQUIPMENT_BASE else
                    "classic/position_model.joblib")
 
 
+def _artifact_names(root, key):
+    if key == EQUIPMENT_GRU:
+        return ("model.keras", "tokenizer.json", "state_scaler.npz", "metrics.json")
+    if key == EQUIPMENT_MLP:
+        return ("model.keras", "feature_schema.json", "state_scaler.npz", "metrics.json")
+    return (equipment_model_path(root, key).name, "position_model_metrics.json")
+
+
 def equipment_model_ready(root, key):
     directory = equipment_model_path(root, key).parent
-    names = ("model.keras", "tokenizer.json", "state_scaler.npz", "metrics.json") if key == EQUIPMENT_GRU else (
-        equipment_model_path(root, key).name, "position_model_metrics.json")
+    names = _artifact_names(root, key)
     shared = [Path(root) / "data/position_dataset_50/events" / name for name in ("events.parquet", "event_manifest.json")]
     shared.append(Path(root) / "data/position_dataset_50/position_demos.json")
     return all((directory / name).is_file() for name in names) and all(path.is_file() for path in shared)
@@ -40,8 +49,7 @@ def equipment_model_ready(root, key):
 
 def equipment_revision(root, key):
     directory = equipment_model_path(root, key).parent
-    paths = ([directory / name for name in ("model.keras", "tokenizer.json", "state_scaler.npz", "metrics.json")]
-             if key == EQUIPMENT_GRU else [equipment_model_path(root, key), directory / "position_model_metrics.json"])
+    paths = [directory / name for name in _artifact_names(root, key)]
     paths += [Path(root) / "data/position_dataset_50/events" / name for name in ("events.parquet", "event_manifest.json")]
     return tuple(path.stat().st_mtime_ns for path in paths)
 
@@ -173,15 +181,19 @@ def predict_equipment_match(root, index, replays, key, replay_dir=None, predicto
         lengths.append((int(number), len(active)))
     states = pd.DataFrame(rows)
     model_dir = equipment_model_path(root, key).parent
-    if key == EQUIPMENT_GRU:
+    if key in (EQUIPMENT_GRU, EQUIPMENT_MLP):
         if predictor is None:
-            from event_gru_predictor import EventGRUPredictor
-            predictor = EventGRUPredictor(model_dir)
-        probability = predictor.predict(states, events)
+            if key == EQUIPMENT_GRU:
+                from event_gru_predictor import EventGRUPredictor
+                predictor = EventGRUPredictor(model_dir)
+            else:
+                from state_mlp import StateMLPPredictor
+                predictor = StateMLPPredictor(model_dir)
+        probability = predictor.predict(states, events) if key == EQUIPMENT_GRU else predictor.predict(states)
         report = json.loads((model_dir / "metrics.json").read_text(encoding="utf-8"))
-        if report.get("events_sha256") != _sha(root / "data/position_dataset_50/events/events.parquet"):
+        if key == EQUIPMENT_GRU and report.get("events_sha256") != _sha(root / "data/position_dataset_50/events/events.parquet"):
             raise EventReplayUnavailable("Журнал событий не совпал с обученной GRU с экипировкой.")
-        scores = report["models"]["События + позиции"]
+        scores = report["models"]["События + позиции" if key == EQUIPMENT_GRU else "С позициями"]
         metrics = {"algorithm": scores["algorithm"], "test_accuracy": scores["accuracy"],
                    "test_brier": scores["brier"], "train_matches": report["train_demos"], "test_matches": report["test_demos"]}
     else:
