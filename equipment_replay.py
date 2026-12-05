@@ -22,7 +22,11 @@ EQUIPMENT_MLP_70 = "equipment_mlp_70"
 TACTICAL_POSITION_70 = "tactical_position_70"
 TACTICAL_GRU_70 = "tactical_gru_70"
 TACTICAL_MLP_70 = "tactical_mlp_70"
-TACTICAL_KEYS = {TACTICAL_POSITION_70, TACTICAL_GRU_70, TACTICAL_MLP_70}
+TUNED_POSITION_70 = "tuned_position_70"
+TUNED_GRU_70 = "tuned_gru_70"
+TUNED_MLP_70 = "tuned_mlp_70"
+TUNED_KEYS = {TUNED_POSITION_70, TUNED_GRU_70, TUNED_MLP_70}
+TACTICAL_KEYS = {TACTICAL_POSITION_70, TACTICAL_GRU_70, TACTICAL_MLP_70, *TUNED_KEYS}
 EQUIPMENT_KEYS = {EQUIPMENT_BASE, EQUIPMENT_POSITION, EQUIPMENT_GRU, EQUIPMENT_MLP,
                   EQUIPMENT_BASE_70, EQUIPMENT_POSITION_70, EQUIPMENT_GRU_70, EQUIPMENT_MLP_70,
                   *TACTICAL_KEYS}
@@ -36,7 +40,8 @@ def equipment_stage(key):
 def equipment_kind(key):
     if key in TACTICAL_KEYS:
         return {TACTICAL_POSITION_70: EQUIPMENT_POSITION, TACTICAL_GRU_70: EQUIPMENT_GRU,
-                TACTICAL_MLP_70: EQUIPMENT_MLP}[key]
+                TACTICAL_MLP_70: EQUIPMENT_MLP, TUNED_POSITION_70: EQUIPMENT_POSITION,
+                TUNED_GRU_70: EQUIPMENT_GRU, TUNED_MLP_70: EQUIPMENT_MLP}[key]
     return key.removesuffix("_70")
 
 
@@ -51,6 +56,8 @@ def equipment_folder(root, stage=50):
 def equipment_model_path(root, key):
     base = (equipment_dataset_folder(root, 70) / "tactical" if key in TACTICAL_KEYS else
             equipment_folder(root, equipment_stage(key)))
+    if key in TUNED_KEYS:
+        base = base / "tuning"
     kind = equipment_kind(key)
     return base / ("event_gru/model.keras" if kind == EQUIPMENT_GRU else
                    "mlp/model.keras" if kind == EQUIPMENT_MLP else
@@ -299,7 +306,13 @@ def predict_equipment_match(root, index, replays, key, replay_dir=None, predicto
     else:
         bundle = joblib.load(equipment_model_path(root, key))
         probability = bundle["model"].predict_proba(states[bundle["features"]])[:, list(bundle["model"].classes_).index(1)]
-        metrics = bundle["metrics"]
+        if key in TUNED_KEYS:
+            scores = tactical_report["models"]["С позициями"]
+            metrics = {"algorithm": scores["algorithm"], "test_accuracy": scores["accuracy"],
+                       "test_brier": scores["brier"], "train_matches": tactical_report["train_demos"],
+                       "test_matches": tactical_report["test_demos"]}
+        else:
+            metrics = bundle["metrics"]
     probability = np.asarray(probability, dtype=float)
     if len(probability) != len(states) or not np.isfinite(probability).all() or not ((probability >= 0) & (probability <= 1)).all():
         raise EventReplayUnavailable("Модель вернула некорректные вероятности.")
@@ -318,6 +331,11 @@ def predict_equipment_match(root, index, replays, key, replay_dir=None, predicto
             replay["tactical_context"] = {"zones_sha256": tactical_report["zones_sha256"],
                                            "coordinate_precision": "0.1 radar pixel; 2D only",
                                            "events_policy": "tick <= current frame tick"}
+            if key in TUNED_KEYS:
+                replay["tuning_context"] = {"selected_candidate": tactical_report.get("selected_candidate"),
+                                             "selected_parameters": tactical_report.get("selected_parameters", {}),
+                                             "selection_criterion": "train-only OOF unweighted accuracy",
+                                             "decision_threshold": .5}
         if kind == EQUIPMENT_GRU:
             replays[number]["event_context"] = {"source_sha256": meta["sha256"],
                                                 "events_in_round": int(events["round"].eq(number).sum())}

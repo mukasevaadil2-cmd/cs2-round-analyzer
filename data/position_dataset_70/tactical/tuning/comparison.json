@@ -1,0 +1,150 @@
+{
+  "schema_version": 1,
+  "source_file": "data/position_dataset_70/tactical/tuning/monitoring_evaluation.json",
+  "source_sha256": "395fe6839c2088054668faf359b5ec78751c67b7f7b398ea23105ad9abf52a83",
+  "plan_sha256": "b87a5b8e1e8f47a84a23efcc5cea277dddb2fbd3b0c6b1e99e2cb2b85cde3527",
+  "feature_count": 136,
+  "threshold": 0.5,
+  "selection": "pooled train OOF accuracy@0.5; tied candidates use round-weighted Brier then plan order",
+  "old_selection": "round-weighted training OOF Brier",
+  "chosen": {
+    "classic": {
+      "selected_candidate": "lr_c_0_01_none",
+      "selected_parameters": {
+        "C": 0.01,
+        "class_weight": null,
+        "solver": "lbfgs",
+        "max_iter": 2000
+      },
+      "final_epochs": null,
+      "train_oof_accuracy": 0.754954401964223,
+      "train_oof_round_weighted_brier": 0.1507409372883601
+    },
+    "gru": {
+      "selected_candidate": "gru_baseline32",
+      "selected_parameters": {
+        "units": 32,
+        "learning_rate": 0.001,
+        "dropout": 0.1,
+        "l2": 0.0
+      },
+      "final_epochs": 4,
+      "train_oof_accuracy": 0.7510084180989126,
+      "train_oof_round_weighted_brier": 0.15395642851360278
+    },
+    "mlp": {
+      "selected_candidate": "mlp_32_standard",
+      "selected_parameters": {
+        "widths": [
+          32
+        ],
+        "learning_rate": 0.001,
+        "dropout": 0.1,
+        "l2": 0.0001
+      },
+      "final_epochs": 4,
+      "train_oof_accuracy": 0.7546913363732024,
+      "train_oof_round_weighted_brier": 0.1535538470800745
+    }
+  },
+  "comparisons": {
+    "9": {
+      "demos": 9,
+      "states": 3948,
+      "families": {
+        "classic": {
+          "before": {
+            "accuracy": 0.7484802431610942,
+            "brier": 0.16697454691436836,
+            "round_weighted_brier": 0.15710046215259552
+          },
+          "after": {
+            "accuracy": 0.7416413373860182,
+            "brier": 0.16750914554541338,
+            "round_weighted_brier": 0.15764361569751756
+          },
+          "accuracy_change_pp": -0.6838905775075954,
+          "brier_change": 0.000534598631045019
+        },
+        "gru": {
+          "before": {
+            "accuracy": 0.7254305977710233,
+            "brier": 0.17252696695353795,
+            "round_weighted_brier": 0.1612145210456699
+          },
+          "after": {
+            "accuracy": 0.7449341438703141,
+            "brier": 0.16669968688630013,
+            "round_weighted_brier": 0.1557917916449142
+          },
+          "accuracy_change_pp": 1.9503546099290836,
+          "brier_change": -0.005827280067237817
+        },
+        "mlp": {
+          "before": {
+            "accuracy": 0.7411347517730497,
+            "brier": 0.16265734222012918,
+            "round_weighted_brier": 0.15480890337339126
+          },
+          "after": {
+            "accuracy": 0.7350557244174265,
+            "brier": 0.1688911710508802,
+            "round_weighted_brier": 0.15839671695734642
+          },
+          "accuracy_change_pp": -0.6079027355623157,
+          "brier_change": 0.00623382883075102
+        }
+      }
+    },
+    "5": {
+      "demos": 5,
+      "states": 2334,
+      "families": {
+        "classic": {
+          "before": {
+            "accuracy": 0.7099400171379606,
+            "brier": 0.17962143019540258,
+            "round_weighted_brier": 0.16801293174380338
+          },
+          "after": {
+            "accuracy": 0.712082262210797,
+            "brier": 0.1751956953159316,
+            "round_weighted_brier": 0.1642011975609451
+          },
+          "accuracy_change_pp": 0.21422450728363351,
+          "brier_change": -0.004425734879470983
+        },
+        "gru": {
+          "before": {
+            "accuracy": 0.7433590402742074,
+            "brier": 0.1761174218410699,
+            "round_weighted_brier": 0.1650360632858803
+          },
+          "after": {
+            "accuracy": 0.7215081405312768,
+            "brier": 0.17635718388779476,
+            "round_weighted_brier": 0.16767726944521544
+          },
+          "accuracy_change_pp": -2.185089974293064,
+          "brier_change": 0.00023976204672485069
+        },
+        "mlp": {
+          "before": {
+            "accuracy": 0.7232219365895458,
+            "brier": 0.17081654150087958,
+            "round_weighted_brier": 0.16179741826469787
+          },
+          "after": {
+            "accuracy": 0.7249357326478149,
+            "brier": 0.16986730011324352,
+            "round_weighted_brier": 0.16130726651774724
+          },
+          "accuracy_change_pp": 0.1713796058269046,
+          "brier_change": -0.0009492413876360517
+        }
+      }
+    }
+  },
+  "fresh_holdout": false,
+  "limitation": "Both monitoring sets were viewed in previous experiments; accuracy and Brier can move in opposite directions"
+}

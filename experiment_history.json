@@ -256,6 +256,96 @@
       "holdout_demos": 5,
       "holdout_reused": true,
       "id": "c038a7d9e3ff3d8b"
+    },
+    {
+      "label": "Логистическая регрессия: подбор параметров",
+      "dataset_demos": 70,
+      "train_demos": 56,
+      "test_demos": 9,
+      "train_states": 22808,
+      "test_states": 3948,
+      "algorithm": "Логистическая регрессия",
+      "accuracy": 0.7416413373860182,
+      "brier": 0.16750914554541338,
+      "accuracy_digits": 2,
+      "brier_digits": 4,
+      "source_file": "data/position_dataset_70/tactical/tuning/classic/position_model_metrics.json",
+      "source_commit": null,
+      "dataset_sha256": "f59e7890bfa8a3d1f78446c441a63502d02b2870cf04731f6895f764a1b9b7e7",
+      "source_sha256": "4a725663646a9e11d7c5c0d51881cb61ba9f6a42313467da8db48aabe70d369c",
+      "feature_set": "tactical",
+      "holdout_demos": 5,
+      "holdout_reused": true,
+      "tuning": true,
+      "selected_candidate": "lr_c_0_01_none",
+      "selected_parameters": {
+        "C": 0.01,
+        "class_weight": null,
+        "solver": "lbfgs",
+        "max_iter": 2000
+      },
+      "id": "081affc02a575e40"
+    },
+    {
+      "label": "GRU: подбор параметров",
+      "dataset_demos": 70,
+      "train_demos": 56,
+      "test_demos": 9,
+      "train_states": 22808,
+      "test_states": 3948,
+      "algorithm": "GRU + события и позиции",
+      "accuracy": 0.7449341438703141,
+      "brier": 0.16669968688630013,
+      "accuracy_digits": 2,
+      "brier_digits": 4,
+      "source_file": "data/position_dataset_70/tactical/tuning/event_gru/metrics.json",
+      "source_commit": null,
+      "dataset_sha256": "f59e7890bfa8a3d1f78446c441a63502d02b2870cf04731f6895f764a1b9b7e7",
+      "source_sha256": "8b375d8c45f6b1c12f789faec00be25699b7c43129ec636fb48c8062369e4dd8",
+      "variant": "События + позиции",
+      "feature_set": "tactical",
+      "holdout_demos": 5,
+      "holdout_reused": true,
+      "tuning": true,
+      "selected_candidate": "gru_baseline32",
+      "selected_parameters": {
+        "units": 32,
+        "learning_rate": 0.001,
+        "dropout": 0.1,
+        "l2": 0.0
+      },
+      "id": "c83dc1bd69c118f2"
+    },
+    {
+      "label": "MLP: подбор параметров",
+      "dataset_demos": 70,
+      "train_demos": 56,
+      "test_demos": 9,
+      "train_states": 22808,
+      "test_states": 3948,
+      "algorithm": "MLP-32",
+      "accuracy": 0.7350557244174265,
+      "brier": 0.1688911710508802,
+      "accuracy_digits": 2,
+      "brier_digits": 4,
+      "source_file": "data/position_dataset_70/tactical/tuning/mlp/metrics.json",
+      "source_commit": null,
+      "dataset_sha256": "f59e7890bfa8a3d1f78446c441a63502d02b2870cf04731f6895f764a1b9b7e7",
+      "source_sha256": "47409fa43629d895aed6b6c767e31eae9881ed6b3197195193f4f8982dcfcc7e",
+      "feature_set": "tactical",
+      "holdout_demos": 5,
+      "holdout_reused": true,
+      "tuning": true,
+      "selected_candidate": "mlp_32_standard",
+      "selected_parameters": {
+        "widths": [
+          32
+        ],
+        "learning_rate": 0.001,
+        "dropout": 0.1,
+        "l2": 0.0001
+      },
+      "id": "aa50bba0f38839a5"
     }
   ]
 }

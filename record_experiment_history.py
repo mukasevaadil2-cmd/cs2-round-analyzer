@@ -22,6 +22,8 @@ def run_identity(run):
     keys = ("dataset_demos", "train_demos", "test_demos", "train_states", "test_states",
             "algorithm", "accuracy", "brier", "dataset_sha256")
     values = {key: run[key] for key in keys}
+    if run.get("tuning"):
+        values.update(tuning=True, selected_candidate=run.get("selected_candidate"))
     return hashlib.sha256(json.dumps(values, sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:16]
 
 
@@ -50,6 +52,9 @@ def make_run(path, label, accuracy_digits, brier_digits, commit=None, include_so
         run["holdout_demos"] = report["holdout_demos"]
     if report.get("holdout_reused"):
         run["holdout_reused"] = True
+    if report.get("tuning") or report.get("experiment") == "tuned":
+        run.update(tuning=True, selected_candidate=report.get("selected_candidate"),
+                   selected_parameters=report.get("selected_parameters", {}))
     run["id"] = run_identity(run)
     return run
 
@@ -71,6 +76,8 @@ def exact_source_commit(path):
 
 def plot_history(report):
     runs = report["runs"]
+    if len(runs) > 13:
+        return plot_long_history(report)
     labels = [f"{'GRU' if 'GRU' in r['algorithm'] else 'MLP' if 'MLP' in r['algorithm'] else 'Этап'} {i + 1}: {r['dataset_demos']} демо\n"
               + ("Зоны + C4\n" if r.get("feature_set") == "tactical" else
                  "Снаряжение\n" if r.get("feature_set") == "equipment" else "")
@@ -98,6 +105,35 @@ def plot_history(report):
              "влияние расширения отдельно проверяется на одинаковых контрольных матчах.",
              ha="center", fontsize=9, color="#52606D")
     fig.tight_layout(rect=(0, .18 if reserved else .12, 1, .84))
+    fig.savefig(ROOT / "experiment_history.png", dpi=170, facecolor="white")
+    plt.close(fig)
+
+
+def plot_long_history(report):
+    """Keep the expanded history legible without a very wide chart."""
+    runs = report["runs"]
+    labels = []
+    for i, run in enumerate(runs, 1):
+        algorithm = "GRU" if "GRU" in run["algorithm"] else "MLP" if "MLP" in run["algorithm"] else "LR"
+        variant = "Зоны + C4: тюнинг" if run.get("tuning") else "Зоны + C4" if run.get("feature_set") == "tactical" else "Снаряжение" if run.get("feature_set") == "equipment" else "Исходные признаки"
+        labels.append(f"{i}. {algorithm} · {run['dataset_demos']} демо\n{variant}")
+    fig, axes = plt.subplots(1, 2, figsize=(14, max(7, .52 * len(runs) + 2)), sharey=True)
+    colors = ["#9AA8B6"] * (len(runs) - 1) + ["#336B87"]
+    y = list(range(len(runs)))
+    for ax, field, title in zip(axes, ["accuracy", "brier"], ["Accuracy ↑", "Brier ↓"]):
+        values = [run[field] * (100 if field == "accuracy" else 1) for run in runs]
+        bars = ax.barh(y, values, color=colors, height=.6)
+        ax.bar_label(bars, labels=[f"{v:.{run['accuracy_digits']}f}%" if field == "accuracy" else f"{v:.{run['brier_digits']}f}"
+                                  for run, v in zip(runs, values)], padding=4, fontsize=9)
+        ax.set(title=title, xlim=(0, 100 if field == "accuracy" else max(values) * 1.2), yticks=y, yticklabels=labels)
+        ax.tick_params(axis="y", labelsize=9)
+        ax.grid(axis="x", alpha=.15); ax.set_axisbelow(True)
+        ax.spines[["top", "right"]].set_visible(False)
+    axes[0].invert_yaxis()
+    fig.suptitle("История результатов проекта", fontsize=17, fontweight="bold")
+    fig.text(.5, .025, "Все прежние результаты сохранены; размеры проверок и критерии выбора между этапами различаются.\n"
+             "Настройка параметров выполняется только на обучающих матчах. Точные условия — в таблице запусков.", ha="center", fontsize=9)
+    fig.tight_layout(rect=(0, .06, 1, .96))
     fig.savefig(ROOT / "experiment_history.png", dpi=170, facecolor="white")
     plt.close(fig)
 

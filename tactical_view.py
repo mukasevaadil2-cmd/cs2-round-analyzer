@@ -12,14 +12,15 @@ from equipment_view import _same_test, read_equipment_report
 from state_mlp_view import read_state_mlp_report
 
 
-def tactical_folder(root):
-    return Path(root) / "data/position_dataset_70/tactical"
+def tactical_folder(root, tuned=False):
+    path = Path(root) / "data/position_dataset_70/tactical"
+    return path / "tuning" if tuned else path
 
 
-def read_tactical_report(root, kind):
+def read_tactical_report(root, kind, tuned=False):
     name = ("event_gru/metrics.json" if kind == EQUIPMENT_GRU else
             "mlp/metrics.json" if kind == EQUIPMENT_MLP else "classic/position_model_metrics.json")
-    path = tactical_folder(root) / name
+    path = tactical_folder(root, tuned) / name
     if not path.is_file():
         return None
     try:

@@ -19,13 +19,26 @@ def _stage_colors(count):
 
 
 def _comparison_chart(data, labels, field, title, maximum, number_format,
-                      text_field=None, multiline_labels=False):
+                      text_field=None, multiline_labels=False, horizontal=False):
     axis = alt.Axis(title=None, labelAngle=0, labelLimit=220)
     if multiline_labels:
         axis = alt.Axis(title=None, labelAngle=0, labelLimit=240,
                         labelExpr="split(datum.label, '\\n')", labelLineHeight=16)
     score_tooltip = (alt.Tooltip(field=text_field, type="nominal", title=field)
                      if text_field else alt.Tooltip(f"{field}:Q", format=number_format))
+    if horizontal:
+        base = alt.Chart(data).encode(
+            y=alt.Y("Этап:N", sort=labels, axis=alt.Axis(title=None, labelLimit=190,
+                         labelExpr="split(datum.label, '\\n')", labelLineHeight=14)),
+            x=alt.X(f"{field}:Q", title=title, scale=alt.Scale(domain=[0, maximum], zero=True)),
+            color=alt.Color("Этап:N", legend=None, scale=alt.Scale(domain=labels, range=_stage_colors(len(labels)))),
+            tooltip=[alt.Tooltip("Запуск:N"), alt.Tooltip("Обучающих демок:Q", format="d"), score_tooltip])
+        bars = base.mark_bar(cornerRadiusTopRight=4, cornerRadiusBottomRight=4, size=19)
+        values = base.mark_text(dx=5, align="left", color="#eaf0f7", fontSize=12).encode(
+            text=alt.Text(field=text_field, type="nominal") if text_field else alt.Text(f"{field}:Q", format=number_format))
+        return (bars + values).properties(height=max(300, 42 * len(labels)), background="#172335").configure_view(
+            strokeOpacity=0).configure_axis(labelColor="#c3cedd", titleColor="#eaf0f7",
+                                            domainColor="#42536b", gridColor="#2b3c53", gridOpacity=.5)
     base = alt.Chart(data).encode(
         x=alt.X("Этап:N", sort=labels,
                 axis=axis),
@@ -149,17 +162,21 @@ def _render_history(folder, runs):
             "Запуск": run["label"],
             "Демок в датасете": run["dataset_demos"],
             "Обучающих демок": run["train_demos"],
-            "Тестовых демок": run["test_demos"],
-            "Новых проверочных демок": run.get("holdout_demos", 0),
+            "Контрольных демок": run["test_demos"],
+            "Доп. контрольных демок": run.get("holdout_demos", 0),
             "Accuracy, %": 100 * run["accuracy"], "Brier": run["brier"],
             "accuracy_label": accuracy, "brier_label": brier,
         })
+        if len(runs) > 13:
+            name = "GRU" if "GRU" in run["algorithm"] else "MLP" if "MLP" in run["algorithm"] else "LR"
+            variant = "Тюнинг · зоны + C4" if run.get("tuning") else "Зоны + C4" if run.get("feature_set") == "tactical" else "Снаряжение" if run.get("feature_set") == "equipment" else "Исходные признаки"
+            rows[-1]["Этап"] = f"{index}. {name} · {run['dataset_demos']} демо\n{variant}"
     data = pd.DataFrame(rows)
     labels = data["Этап"].tolist()
 
     st.subheader("История результатов проекта")
     for column, title, field in zip(st.columns(3),
-                                     ("Демок в датасете", "Демок для обучения", "Тестовых демок"),
+                                     ("Демок в датасете", "Демок для обучения", "Контрольных демок"),
                                      ("dataset_demos", "train_demos", "test_demos")):
         with column, st.container(border=True):
             st.metric(title, f"{first[field]} → {last[field]}")
@@ -175,24 +192,24 @@ def _render_history(folder, runs):
         st.markdown("**Accuracy по запускам**")
         st.altair_chart(_comparison_chart(
             data, labels, "Accuracy, %", "Верных прогнозов, %", 100, ".2f",
-            text_field="accuracy_label", multiline_labels=True,
+            text_field="accuracy_label", multiline_labels=True, horizontal=len(runs) > 13,
         ), width="stretch")
     with brier_col:
         st.markdown("**Brier по запускам: меньше — лучше**")
         maximum = max(0.05, math.ceil(float(data["Brier"].max()) * 1.25 * 100) / 100)
         st.altair_chart(_comparison_chart(
             data, labels, "Brier", "Ошибка вероятностей Brier", maximum, ".4f",
-            text_field="brier_label", multiline_labels=True,
+            text_field="brier_label", multiline_labels=True, horizontal=len(runs) > 13,
         ), width="stretch")
 
-    table = data[["Запуск", "Демок в датасете", "Обучающих демок", "Тестовых демок",
-                  "Новых проверочных демок", "accuracy_label", "brier_label"]].rename(
+    table = data[["Запуск", "Демок в датасете", "Обучающих демок", "Контрольных демок",
+                  "Доп. контрольных демок", "accuracy_label", "brier_label"]].rename(
                       columns={"accuracy_label": "Accuracy", "brier_label": "Brier"})
     st.dataframe(table, hide_index=True, width="stretch")
     with st.expander("Подробности запусков"):
         st.dataframe(pd.DataFrame([{
             "Запуск": run["label"], "Алгоритм": run["algorithm"],
-            "Признаки": "Зоны и C4" if run.get("feature_set") == "tactical" else
+            "Признаки": "Зоны и C4 · тюнинг" if run.get("tuning") else "Зоны и C4" if run.get("feature_set") == "tactical" else
                        "Со снаряжением" if run.get("feature_set") == "equipment" else "Исходные",
             "Обучающих состояний": run["train_states"],
             "Тестовых состояний": run["test_states"],

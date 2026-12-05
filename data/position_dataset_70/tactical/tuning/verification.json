@@ -1,0 +1,7249 @@
+{
+  "status": "passed",
+  "prior_files_preserved": 403,
+  "configs": 21,
+  "cv_fits": 105,
+  "monitoring_used_for_selection": false,
+  "checks": [
+    {
+      "name": "preserved_data/cs2-round-states.parquet",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/dataset-manifest.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/demo_sources.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/history/before_equipment/experiment_history.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/history/before_equipment/experiment_history.png",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/history/before_event_gru/experiment_history.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/history/before_event_gru/experiment_history.png",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/history/before_position_70/dataset_progress.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/history/before_position_70/dataset_progress.png",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/history/before_position_70/experiment_history.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/history/before_position_70/experiment_history.png",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/history/before_state_mlp/experiment_history.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/history/before_state_mlp/experiment_history.png",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/history/before_tactical/experiment_history.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/history/before_tactical/experiment_history.png",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/history/position_32/archive_manifest.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/history/position_32/dataset_progress.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/history/position_32/dataset_progress.png",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/history/position_32/experiment_history.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/history/position_32/experiment_history.png",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/history/position_32/position_baseline_model.joblib",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/history/position_32/position_model.joblib",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/history/position_32/position_model_metrics.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/history/position_metrics_8demos.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/player_positions.parquet",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/collection_summary.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/demo_sources.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/baseline_preservation.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/classic/position_baseline_model.joblib",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/classic/position_model.joblib",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/classic/position_model_metrics.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/comparison.png",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/data_validation.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/dataset_manifest.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/event_gru/fold_1/history.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/event_gru/fold_1/state_scaler.npz",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/event_gru/fold_1/tokenizer.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/event_gru/fold_1/validation_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/event_gru/fold_2/history.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/event_gru/fold_2/state_scaler.npz",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/event_gru/fold_2/tokenizer.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/event_gru/fold_2/validation_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/event_gru/fold_3/history.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/event_gru/fold_3/state_scaler.npz",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/event_gru/fold_3/tokenizer.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/event_gru/fold_3/validation_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/event_gru/fold_4/history.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/event_gru/fold_4/state_scaler.npz",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/event_gru/fold_4/tokenizer.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/event_gru/fold_4/validation_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/event_gru/fold_5/history.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/event_gru/fold_5/state_scaler.npz",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/event_gru/fold_5/tokenizer.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/event_gru/fold_5/validation_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/event_gru/metrics.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/event_gru/model.keras",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/event_gru/protocol.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/event_gru/state_scaler.npz",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/event_gru/test_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/event_gru/tokenizer.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/event_gru/training_history.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/event_gru/validation_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/event_gru/validation_selection.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/mlp/baseline_preservation.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/mlp/candidate_mlp_32/fold_1/history.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/mlp/candidate_mlp_32/fold_1/state_scaler.npz",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/mlp/candidate_mlp_32/fold_1/validation_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/mlp/candidate_mlp_32/fold_2/history.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/mlp/candidate_mlp_32/fold_2/state_scaler.npz",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/mlp/candidate_mlp_32/fold_2/validation_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/mlp/candidate_mlp_32/fold_3/history.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/mlp/candidate_mlp_32/fold_3/state_scaler.npz",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/mlp/candidate_mlp_32/fold_3/validation_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/mlp/candidate_mlp_32/fold_4/history.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/mlp/candidate_mlp_32/fold_4/state_scaler.npz",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/mlp/candidate_mlp_32/fold_4/validation_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/mlp/candidate_mlp_32/fold_5/history.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/mlp/candidate_mlp_32/fold_5/state_scaler.npz",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/mlp/candidate_mlp_32/fold_5/validation_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/mlp/candidate_mlp_32/validation_metrics.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/mlp/candidate_mlp_32/validation_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/mlp/candidate_mlp_64_32/fold_1/history.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/mlp/candidate_mlp_64_32/fold_1/state_scaler.npz",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/mlp/candidate_mlp_64_32/fold_1/validation_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/mlp/candidate_mlp_64_32/fold_2/history.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/mlp/candidate_mlp_64_32/fold_2/state_scaler.npz",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/mlp/candidate_mlp_64_32/fold_2/validation_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/mlp/candidate_mlp_64_32/fold_3/history.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/mlp/candidate_mlp_64_32/fold_3/state_scaler.npz",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/mlp/candidate_mlp_64_32/fold_3/validation_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/mlp/candidate_mlp_64_32/fold_4/history.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/mlp/candidate_mlp_64_32/fold_4/state_scaler.npz",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/mlp/candidate_mlp_64_32/fold_4/validation_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/mlp/candidate_mlp_64_32/fold_5/history.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/mlp/candidate_mlp_64_32/fold_5/state_scaler.npz",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/mlp/candidate_mlp_64_32/fold_5/validation_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/mlp/candidate_mlp_64_32/validation_metrics.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/mlp/candidate_mlp_64_32/validation_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/mlp/comparison.png",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/mlp/feature_schema.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/mlp/metrics.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/mlp/model.keras",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/mlp/protocol.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/mlp/state_scaler.npz",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/mlp/test_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/mlp/training_history.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/mlp/ui_verification.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/mlp/validation_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/mlp/validation_selection.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/mlp/verification.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/player_equipment.parquet",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/position_states.parquet",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/ui_verification.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/equipment/verification.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/event_gru/baseline_preservation.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/event_gru/comparison.png",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/event_gru/fold_1/history.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/event_gru/fold_1/state_scaler.npz",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/event_gru/fold_1/tokenizer.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/event_gru/fold_1/validation_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/event_gru/fold_2/history.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/event_gru/fold_2/state_scaler.npz",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/event_gru/fold_2/tokenizer.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/event_gru/fold_2/validation_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/event_gru/fold_3/history.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/event_gru/fold_3/state_scaler.npz",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/event_gru/fold_3/tokenizer.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/event_gru/fold_3/validation_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/event_gru/fold_4/history.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/event_gru/fold_4/state_scaler.npz",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/event_gru/fold_4/tokenizer.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/event_gru/fold_4/validation_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/event_gru/fold_5/history.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/event_gru/fold_5/state_scaler.npz",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/event_gru/fold_5/tokenizer.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/event_gru/fold_5/validation_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/event_gru/metrics.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/event_gru/model.keras",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/event_gru/protocol.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/event_gru/state_scaler.npz",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/event_gru/test_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/event_gru/tokenizer.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/event_gru/training_curves.png",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/event_gru/training_history.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/event_gru/ui_verification.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/event_gru/validation_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/event_gru/validation_selection.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/event_gru/verification.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/events/event_manifest.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/events/event_validation.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/events/events.parquet",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/player_positions.parquet",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/position_demos.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/position_states.parquet",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/previous_32_hashes.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/training/data_validation.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/training/position_baseline_model.joblib",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/training/position_model.joblib",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/training/position_model_metrics.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/training/training_verification.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/training/ui_verification.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/validation.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/baseline_preservation.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/collection_summary.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/data_validation.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/demo_sources.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/equipment/classic/position_baseline_model.joblib",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/equipment/classic/position_model.joblib",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/equipment/classic/position_model_metrics.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/equipment/classic/protocol.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/equipment/data_validation.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/equipment/dataset_manifest.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/equipment/event_gru/fold_1/history.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/equipment/event_gru/fold_1/state_scaler.npz",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/equipment/event_gru/fold_1/tokenizer.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/equipment/event_gru/fold_1/validation_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/equipment/event_gru/fold_2/history.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/equipment/event_gru/fold_2/state_scaler.npz",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/equipment/event_gru/fold_2/tokenizer.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/equipment/event_gru/fold_2/validation_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/equipment/event_gru/fold_3/history.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/equipment/event_gru/fold_3/state_scaler.npz",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/equipment/event_gru/fold_3/tokenizer.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/equipment/event_gru/fold_3/validation_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/equipment/event_gru/fold_4/history.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/equipment/event_gru/fold_4/state_scaler.npz",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/equipment/event_gru/fold_4/tokenizer.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/equipment/event_gru/fold_4/validation_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/equipment/event_gru/fold_5/history.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/equipment/event_gru/fold_5/state_scaler.npz",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/equipment/event_gru/fold_5/tokenizer.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/equipment/event_gru/fold_5/validation_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/equipment/event_gru/metrics.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/equipment/event_gru/model.keras",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/equipment/event_gru/protocol.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/equipment/event_gru/state_scaler.npz",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/equipment/event_gru/test_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/equipment/event_gru/tokenizer.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/equipment/event_gru/training_history.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/equipment/event_gru/validation_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/equipment/event_gru/validation_selection.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/equipment/holdout_evaluation.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/equipment/holdout_frozen_models.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/equipment/holdout_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/equipment/mlp/candidate_mlp_32/fold_1/history.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/equipment/mlp/candidate_mlp_32/fold_1/state_scaler.npz",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/equipment/mlp/candidate_mlp_32/fold_1/validation_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/equipment/mlp/candidate_mlp_32/fold_2/history.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/equipment/mlp/candidate_mlp_32/fold_2/state_scaler.npz",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/equipment/mlp/candidate_mlp_32/fold_2/validation_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/equipment/mlp/candidate_mlp_32/fold_3/history.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/equipment/mlp/candidate_mlp_32/fold_3/state_scaler.npz",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/equipment/mlp/candidate_mlp_32/fold_3/validation_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/equipment/mlp/candidate_mlp_32/fold_4/history.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/equipment/mlp/candidate_mlp_32/fold_4/state_scaler.npz",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/equipment/mlp/candidate_mlp_32/fold_4/validation_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/equipment/mlp/candidate_mlp_32/fold_5/history.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/equipment/mlp/candidate_mlp_32/fold_5/state_scaler.npz",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/equipment/mlp/candidate_mlp_32/fold_5/validation_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/equipment/mlp/candidate_mlp_32/validation_metrics.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/equipment/mlp/candidate_mlp_32/validation_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/equipment/mlp/candidate_mlp_64_32/fold_1/history.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/equipment/mlp/candidate_mlp_64_32/fold_1/state_scaler.npz",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/equipment/mlp/candidate_mlp_64_32/fold_1/validation_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/equipment/mlp/candidate_mlp_64_32/fold_2/history.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/equipment/mlp/candidate_mlp_64_32/fold_2/state_scaler.npz",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/equipment/mlp/candidate_mlp_64_32/fold_2/validation_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/equipment/mlp/candidate_mlp_64_32/fold_3/history.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/equipment/mlp/candidate_mlp_64_32/fold_3/state_scaler.npz",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/equipment/mlp/candidate_mlp_64_32/fold_3/validation_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/equipment/mlp/candidate_mlp_64_32/fold_4/history.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/equipment/mlp/candidate_mlp_64_32/fold_4/state_scaler.npz",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/equipment/mlp/candidate_mlp_64_32/fold_4/validation_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/equipment/mlp/candidate_mlp_64_32/fold_5/history.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/equipment/mlp/candidate_mlp_64_32/fold_5/state_scaler.npz",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/equipment/mlp/candidate_mlp_64_32/fold_5/validation_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/equipment/mlp/candidate_mlp_64_32/validation_metrics.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/equipment/mlp/candidate_mlp_64_32/validation_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/equipment/mlp/feature_schema.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/equipment/mlp/metrics.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/equipment/mlp/model.keras",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/equipment/mlp/protocol.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/equipment/mlp/state_scaler.npz",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/equipment/mlp/test_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/equipment/mlp/training_history.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/equipment/mlp/validation_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/equipment/mlp/validation_selection.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/equipment/player_equipment.parquet",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/equipment/position_states.parquet",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/equipment/ui_verification.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/events/event_manifest.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/events/events.parquet",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/model_comparison.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/model_comparison.png",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/player_positions.parquet",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/position_demos.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/position_states.parquet",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/source_candidates.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/tactical/baseline_preservation.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/tactical/c4_observations.parquet",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/tactical/classic/cv/c4_only/fold_1_scaler.npz",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/tactical/classic/cv/c4_only/fold_2_scaler.npz",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/tactical/classic/cv/c4_only/fold_3_scaler.npz",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/tactical/classic/cv/c4_only/fold_4_scaler.npz",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/tactical/classic/cv/c4_only/fold_5_scaler.npz",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/tactical/classic/cv/c4_only/metrics.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/tactical/classic/cv/c4_only/validation_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/tactical/classic/cv/equipment_74/fold_1_scaler.npz",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/tactical/classic/cv/equipment_74/fold_2_scaler.npz",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/tactical/classic/cv/equipment_74/fold_3_scaler.npz",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/tactical/classic/cv/equipment_74/fold_4_scaler.npz",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/tactical/classic/cv/equipment_74/fold_5_scaler.npz",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/tactical/classic/cv/equipment_74/metrics.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/tactical/classic/cv/equipment_74/validation_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/tactical/classic/cv/zones_and_c4/fold_1_scaler.npz",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/tactical/classic/cv/zones_and_c4/fold_2_scaler.npz",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/tactical/classic/cv/zones_and_c4/fold_3_scaler.npz",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/tactical/classic/cv/zones_and_c4/fold_4_scaler.npz",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/tactical/classic/cv/zones_and_c4/fold_5_scaler.npz",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/tactical/classic/cv/zones_and_c4/metrics.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/tactical/classic/cv/zones_and_c4/validation_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/tactical/classic/cv/zones_only/fold_1_scaler.npz",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/tactical/classic/cv/zones_only/fold_2_scaler.npz",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/tactical/classic/cv/zones_only/fold_3_scaler.npz",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/tactical/classic/cv/zones_only/fold_4_scaler.npz",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/tactical/classic/cv/zones_only/fold_5_scaler.npz",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/tactical/classic/cv/zones_only/metrics.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/tactical/classic/cv/zones_only/validation_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/tactical/classic/position_model.joblib",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/tactical/classic/position_model_metrics.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/tactical/classic/protocol.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/tactical/classic/test_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/tactical/classic/validation_ablations.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/tactical/classic/validation_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/tactical/comparison.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/tactical/comparison.png",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/tactical/data_validation.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/tactical/event_gru/fold_1/history.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/tactical/event_gru/fold_1/state_scaler.npz",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/tactical/event_gru/fold_1/tokenizer.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/tactical/event_gru/fold_1/validation_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/tactical/event_gru/fold_2/history.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/tactical/event_gru/fold_2/state_scaler.npz",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/tactical/event_gru/fold_2/tokenizer.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/tactical/event_gru/fold_2/validation_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/tactical/event_gru/fold_3/history.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/tactical/event_gru/fold_3/state_scaler.npz",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/tactical/event_gru/fold_3/tokenizer.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/tactical/event_gru/fold_3/validation_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/tactical/event_gru/fold_4/history.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/tactical/event_gru/fold_4/state_scaler.npz",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/tactical/event_gru/fold_4/tokenizer.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/tactical/event_gru/fold_4/validation_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/tactical/event_gru/fold_5/history.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/tactical/event_gru/fold_5/state_scaler.npz",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/tactical/event_gru/fold_5/tokenizer.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/tactical/event_gru/fold_5/validation_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/tactical/event_gru/metrics.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/tactical/event_gru/model.keras",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/tactical/event_gru/protocol.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/tactical/event_gru/state_scaler.npz",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/tactical/event_gru/test_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/tactical/event_gru/tokenizer.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/tactical/event_gru/training_history.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/tactical/event_gru/validation_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/tactical/event_gru/validation_selection.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/tactical/feature_manifest.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/tactical/lr_ablation.png",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/tactical/mlp/candidate_mlp_32/fold_1/history.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/tactical/mlp/candidate_mlp_32/fold_1/state_scaler.npz",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/tactical/mlp/candidate_mlp_32/fold_1/validation_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/tactical/mlp/candidate_mlp_32/fold_2/history.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/tactical/mlp/candidate_mlp_32/fold_2/state_scaler.npz",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/tactical/mlp/candidate_mlp_32/fold_2/validation_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/tactical/mlp/candidate_mlp_32/fold_3/history.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/tactical/mlp/candidate_mlp_32/fold_3/state_scaler.npz",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/tactical/mlp/candidate_mlp_32/fold_3/validation_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/tactical/mlp/candidate_mlp_32/fold_4/history.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/tactical/mlp/candidate_mlp_32/fold_4/state_scaler.npz",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/tactical/mlp/candidate_mlp_32/fold_4/validation_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/tactical/mlp/candidate_mlp_32/fold_5/history.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/tactical/mlp/candidate_mlp_32/fold_5/state_scaler.npz",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/tactical/mlp/candidate_mlp_32/fold_5/validation_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/tactical/mlp/candidate_mlp_32/validation_metrics.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/tactical/mlp/candidate_mlp_32/validation_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/tactical/mlp/candidate_mlp_64_32/fold_1/history.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/tactical/mlp/candidate_mlp_64_32/fold_1/state_scaler.npz",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/tactical/mlp/candidate_mlp_64_32/fold_1/validation_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/tactical/mlp/candidate_mlp_64_32/fold_2/history.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/tactical/mlp/candidate_mlp_64_32/fold_2/state_scaler.npz",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/tactical/mlp/candidate_mlp_64_32/fold_2/validation_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/tactical/mlp/candidate_mlp_64_32/fold_3/history.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/tactical/mlp/candidate_mlp_64_32/fold_3/state_scaler.npz",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/tactical/mlp/candidate_mlp_64_32/fold_3/validation_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/tactical/mlp/candidate_mlp_64_32/fold_4/history.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/tactical/mlp/candidate_mlp_64_32/fold_4/state_scaler.npz",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/tactical/mlp/candidate_mlp_64_32/fold_4/validation_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/tactical/mlp/candidate_mlp_64_32/fold_5/history.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/tactical/mlp/candidate_mlp_64_32/fold_5/state_scaler.npz",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/tactical/mlp/candidate_mlp_64_32/fold_5/validation_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/tactical/mlp/candidate_mlp_64_32/validation_metrics.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/tactical/mlp/candidate_mlp_64_32/validation_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/tactical/mlp/feature_schema.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/tactical/mlp/metrics.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/tactical/mlp/model.keras",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/tactical/mlp/protocol.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/tactical/mlp/state_scaler.npz",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/tactical/mlp/test_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/tactical/mlp/training_history.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/tactical/mlp/validation_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/tactical/mlp/validation_selection.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/tactical/monitoring_evaluation.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/tactical/monitoring_frozen_models.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/tactical/monitoring_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/tactical/portability_verification.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/tactical/position_states.parquet",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/tactical/ui_verification.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/tactical/validation.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/tactical/verification.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/tactical/zones_overlay.png",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_70/verification.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_demos.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_states.parquet",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/sample_replay/equipment.parquet",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/sample_replay/equipment_manifest.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/sample_replay/index.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/sample_replay/radar.png",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/sample_replay/round_2.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_dataset_progress.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_dataset_progress.png",
+      "passed": true
+    },
+    {
+      "name": "preserved_mirage_zones.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_model.joblib",
+      "passed": true
+    },
+    {
+      "name": "preserved_model_comparison.png",
+      "passed": true
+    },
+    {
+      "name": "preserved_model_training_details.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_position_baseline_model.joblib",
+      "passed": true
+    },
+    {
+      "name": "preserved_position_model.joblib",
+      "passed": true
+    },
+    {
+      "name": "preserved_position_model_metrics.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_predictions.csv",
+      "passed": true
+    },
+    {
+      "name": "preserved_replay_model.joblib",
+      "passed": true
+    },
+    {
+      "name": "preserved_replay_model_metrics.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_results.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/history/before_tuning/experiment_history.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/history/before_tuning/experiment_history.png",
+      "passed": true
+    },
+    {
+      "name": "thirteen_prior_history_runs_exact",
+      "passed": true
+    },
+    {
+      "name": "frozen_states",
+      "passed": true
+    },
+    {
+      "name": "frozen_events",
+      "passed": true
+    },
+    {
+      "name": "frozen_feature_manifest",
+      "passed": true
+    },
+    {
+      "name": "frozen_zones_file",
+      "passed": true
+    },
+    {
+      "name": "declared_budget_12_3_6",
+      "passed": true
+    },
+    {
+      "name": "accuracy_primary_fixed_threshold",
+      "passed": true
+    },
+    {
+      "name": "same_56_9_5_data",
+      "passed": true
+    },
+    {
+      "name": "classic_plan_and_data_frozen",
+      "passed": true
+    },
+    {
+      "name": "classic_only_training_selection",
+      "passed": true
+    },
+    {
+      "name": "classic_exact_preregistered_candidates",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_001_none_parameters_match_plan",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_001_none_OOF_keys_labels",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_001_none_OOF_unique_all_training_rows",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_001_none_pooled_metrics",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_001_none_five_folds",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_001_none_fold1_whole_demo_groups",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_001_none_fold1_history_matches_selection",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_001_none_fold1_prediction_keys",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_001_none_fold1_OOF_alignment",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_001_none_fold1_scaler_train_only",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_001_none_fold2_whole_demo_groups",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_001_none_fold2_history_matches_selection",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_001_none_fold2_prediction_keys",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_001_none_fold2_OOF_alignment",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_001_none_fold2_scaler_train_only",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_001_none_fold3_whole_demo_groups",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_001_none_fold3_history_matches_selection",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_001_none_fold3_prediction_keys",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_001_none_fold3_OOF_alignment",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_001_none_fold3_scaler_train_only",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_001_none_fold4_whole_demo_groups",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_001_none_fold4_history_matches_selection",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_001_none_fold4_prediction_keys",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_001_none_fold4_OOF_alignment",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_001_none_fold4_scaler_train_only",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_001_none_fold5_whole_demo_groups",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_001_none_fold5_history_matches_selection",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_001_none_fold5_prediction_keys",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_001_none_fold5_OOF_alignment",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_001_none_fold5_scaler_train_only",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_01_none_parameters_match_plan",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_01_none_OOF_keys_labels",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_01_none_OOF_unique_all_training_rows",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_01_none_pooled_metrics",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_01_none_five_folds",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_01_none_fold1_whole_demo_groups",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_01_none_fold1_history_matches_selection",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_01_none_fold1_prediction_keys",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_01_none_fold1_OOF_alignment",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_01_none_fold1_scaler_train_only",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_01_none_fold2_whole_demo_groups",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_01_none_fold2_history_matches_selection",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_01_none_fold2_prediction_keys",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_01_none_fold2_OOF_alignment",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_01_none_fold2_scaler_train_only",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_01_none_fold3_whole_demo_groups",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_01_none_fold3_history_matches_selection",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_01_none_fold3_prediction_keys",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_01_none_fold3_OOF_alignment",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_01_none_fold3_scaler_train_only",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_01_none_fold4_whole_demo_groups",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_01_none_fold4_history_matches_selection",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_01_none_fold4_prediction_keys",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_01_none_fold4_OOF_alignment",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_01_none_fold4_scaler_train_only",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_01_none_fold5_whole_demo_groups",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_01_none_fold5_history_matches_selection",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_01_none_fold5_prediction_keys",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_01_none_fold5_OOF_alignment",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_01_none_fold5_scaler_train_only",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_1_none_parameters_match_plan",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_1_none_OOF_keys_labels",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_1_none_OOF_unique_all_training_rows",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_1_none_pooled_metrics",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_1_none_five_folds",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_1_none_fold1_whole_demo_groups",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_1_none_fold1_history_matches_selection",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_1_none_fold1_prediction_keys",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_1_none_fold1_OOF_alignment",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_1_none_fold1_scaler_train_only",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_1_none_fold2_whole_demo_groups",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_1_none_fold2_history_matches_selection",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_1_none_fold2_prediction_keys",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_1_none_fold2_OOF_alignment",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_1_none_fold2_scaler_train_only",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_1_none_fold3_whole_demo_groups",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_1_none_fold3_history_matches_selection",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_1_none_fold3_prediction_keys",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_1_none_fold3_OOF_alignment",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_1_none_fold3_scaler_train_only",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_1_none_fold4_whole_demo_groups",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_1_none_fold4_history_matches_selection",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_1_none_fold4_prediction_keys",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_1_none_fold4_OOF_alignment",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_1_none_fold4_scaler_train_only",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_1_none_fold5_whole_demo_groups",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_1_none_fold5_history_matches_selection",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_1_none_fold5_prediction_keys",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_1_none_fold5_OOF_alignment",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_1_none_fold5_scaler_train_only",
+      "passed": true
+    },
+    {
+      "name": "lr_c_1_0_none_parameters_match_plan",
+      "passed": true
+    },
+    {
+      "name": "lr_c_1_0_none_OOF_keys_labels",
+      "passed": true
+    },
+    {
+      "name": "lr_c_1_0_none_OOF_unique_all_training_rows",
+      "passed": true
+    },
+    {
+      "name": "lr_c_1_0_none_pooled_metrics",
+      "passed": true
+    },
+    {
+      "name": "lr_c_1_0_none_five_folds",
+      "passed": true
+    },
+    {
+      "name": "lr_c_1_0_none_fold1_whole_demo_groups",
+      "passed": true
+    },
+    {
+      "name": "lr_c_1_0_none_fold1_history_matches_selection",
+      "passed": true
+    },
+    {
+      "name": "lr_c_1_0_none_fold1_prediction_keys",
+      "passed": true
+    },
+    {
+      "name": "lr_c_1_0_none_fold1_OOF_alignment",
+      "passed": true
+    },
+    {
+      "name": "lr_c_1_0_none_fold1_scaler_train_only",
+      "passed": true
+    },
+    {
+      "name": "lr_c_1_0_none_fold2_whole_demo_groups",
+      "passed": true
+    },
+    {
+      "name": "lr_c_1_0_none_fold2_history_matches_selection",
+      "passed": true
+    },
+    {
+      "name": "lr_c_1_0_none_fold2_prediction_keys",
+      "passed": true
+    },
+    {
+      "name": "lr_c_1_0_none_fold2_OOF_alignment",
+      "passed": true
+    },
+    {
+      "name": "lr_c_1_0_none_fold2_scaler_train_only",
+      "passed": true
+    },
+    {
+      "name": "lr_c_1_0_none_fold3_whole_demo_groups",
+      "passed": true
+    },
+    {
+      "name": "lr_c_1_0_none_fold3_history_matches_selection",
+      "passed": true
+    },
+    {
+      "name": "lr_c_1_0_none_fold3_prediction_keys",
+      "passed": true
+    },
+    {
+      "name": "lr_c_1_0_none_fold3_OOF_alignment",
+      "passed": true
+    },
+    {
+      "name": "lr_c_1_0_none_fold3_scaler_train_only",
+      "passed": true
+    },
+    {
+      "name": "lr_c_1_0_none_fold4_whole_demo_groups",
+      "passed": true
+    },
+    {
+      "name": "lr_c_1_0_none_fold4_history_matches_selection",
+      "passed": true
+    },
+    {
+      "name": "lr_c_1_0_none_fold4_prediction_keys",
+      "passed": true
+    },
+    {
+      "name": "lr_c_1_0_none_fold4_OOF_alignment",
+      "passed": true
+    },
+    {
+      "name": "lr_c_1_0_none_fold4_scaler_train_only",
+      "passed": true
+    },
+    {
+      "name": "lr_c_1_0_none_fold5_whole_demo_groups",
+      "passed": true
+    },
+    {
+      "name": "lr_c_1_0_none_fold5_history_matches_selection",
+      "passed": true
+    },
+    {
+      "name": "lr_c_1_0_none_fold5_prediction_keys",
+      "passed": true
+    },
+    {
+      "name": "lr_c_1_0_none_fold5_OOF_alignment",
+      "passed": true
+    },
+    {
+      "name": "lr_c_1_0_none_fold5_scaler_train_only",
+      "passed": true
+    },
+    {
+      "name": "lr_c_10_0_none_parameters_match_plan",
+      "passed": true
+    },
+    {
+      "name": "lr_c_10_0_none_OOF_keys_labels",
+      "passed": true
+    },
+    {
+      "name": "lr_c_10_0_none_OOF_unique_all_training_rows",
+      "passed": true
+    },
+    {
+      "name": "lr_c_10_0_none_pooled_metrics",
+      "passed": true
+    },
+    {
+      "name": "lr_c_10_0_none_five_folds",
+      "passed": true
+    },
+    {
+      "name": "lr_c_10_0_none_fold1_whole_demo_groups",
+      "passed": true
+    },
+    {
+      "name": "lr_c_10_0_none_fold1_history_matches_selection",
+      "passed": true
+    },
+    {
+      "name": "lr_c_10_0_none_fold1_prediction_keys",
+      "passed": true
+    },
+    {
+      "name": "lr_c_10_0_none_fold1_OOF_alignment",
+      "passed": true
+    },
+    {
+      "name": "lr_c_10_0_none_fold1_scaler_train_only",
+      "passed": true
+    },
+    {
+      "name": "lr_c_10_0_none_fold2_whole_demo_groups",
+      "passed": true
+    },
+    {
+      "name": "lr_c_10_0_none_fold2_history_matches_selection",
+      "passed": true
+    },
+    {
+      "name": "lr_c_10_0_none_fold2_prediction_keys",
+      "passed": true
+    },
+    {
+      "name": "lr_c_10_0_none_fold2_OOF_alignment",
+      "passed": true
+    },
+    {
+      "name": "lr_c_10_0_none_fold2_scaler_train_only",
+      "passed": true
+    },
+    {
+      "name": "lr_c_10_0_none_fold3_whole_demo_groups",
+      "passed": true
+    },
+    {
+      "name": "lr_c_10_0_none_fold3_history_matches_selection",
+      "passed": true
+    },
+    {
+      "name": "lr_c_10_0_none_fold3_prediction_keys",
+      "passed": true
+    },
+    {
+      "name": "lr_c_10_0_none_fold3_OOF_alignment",
+      "passed": true
+    },
+    {
+      "name": "lr_c_10_0_none_fold3_scaler_train_only",
+      "passed": true
+    },
+    {
+      "name": "lr_c_10_0_none_fold4_whole_demo_groups",
+      "passed": true
+    },
+    {
+      "name": "lr_c_10_0_none_fold4_history_matches_selection",
+      "passed": true
+    },
+    {
+      "name": "lr_c_10_0_none_fold4_prediction_keys",
+      "passed": true
+    },
+    {
+      "name": "lr_c_10_0_none_fold4_OOF_alignment",
+      "passed": true
+    },
+    {
+      "name": "lr_c_10_0_none_fold4_scaler_train_only",
+      "passed": true
+    },
+    {
+      "name": "lr_c_10_0_none_fold5_whole_demo_groups",
+      "passed": true
+    },
+    {
+      "name": "lr_c_10_0_none_fold5_history_matches_selection",
+      "passed": true
+    },
+    {
+      "name": "lr_c_10_0_none_fold5_prediction_keys",
+      "passed": true
+    },
+    {
+      "name": "lr_c_10_0_none_fold5_OOF_alignment",
+      "passed": true
+    },
+    {
+      "name": "lr_c_10_0_none_fold5_scaler_train_only",
+      "passed": true
+    },
+    {
+      "name": "lr_c_100_0_none_parameters_match_plan",
+      "passed": true
+    },
+    {
+      "name": "lr_c_100_0_none_OOF_keys_labels",
+      "passed": true
+    },
+    {
+      "name": "lr_c_100_0_none_OOF_unique_all_training_rows",
+      "passed": true
+    },
+    {
+      "name": "lr_c_100_0_none_pooled_metrics",
+      "passed": true
+    },
+    {
+      "name": "lr_c_100_0_none_five_folds",
+      "passed": true
+    },
+    {
+      "name": "lr_c_100_0_none_fold1_whole_demo_groups",
+      "passed": true
+    },
+    {
+      "name": "lr_c_100_0_none_fold1_history_matches_selection",
+      "passed": true
+    },
+    {
+      "name": "lr_c_100_0_none_fold1_prediction_keys",
+      "passed": true
+    },
+    {
+      "name": "lr_c_100_0_none_fold1_OOF_alignment",
+      "passed": true
+    },
+    {
+      "name": "lr_c_100_0_none_fold1_scaler_train_only",
+      "passed": true
+    },
+    {
+      "name": "lr_c_100_0_none_fold2_whole_demo_groups",
+      "passed": true
+    },
+    {
+      "name": "lr_c_100_0_none_fold2_history_matches_selection",
+      "passed": true
+    },
+    {
+      "name": "lr_c_100_0_none_fold2_prediction_keys",
+      "passed": true
+    },
+    {
+      "name": "lr_c_100_0_none_fold2_OOF_alignment",
+      "passed": true
+    },
+    {
+      "name": "lr_c_100_0_none_fold2_scaler_train_only",
+      "passed": true
+    },
+    {
+      "name": "lr_c_100_0_none_fold3_whole_demo_groups",
+      "passed": true
+    },
+    {
+      "name": "lr_c_100_0_none_fold3_history_matches_selection",
+      "passed": true
+    },
+    {
+      "name": "lr_c_100_0_none_fold3_prediction_keys",
+      "passed": true
+    },
+    {
+      "name": "lr_c_100_0_none_fold3_OOF_alignment",
+      "passed": true
+    },
+    {
+      "name": "lr_c_100_0_none_fold3_scaler_train_only",
+      "passed": true
+    },
+    {
+      "name": "lr_c_100_0_none_fold4_whole_demo_groups",
+      "passed": true
+    },
+    {
+      "name": "lr_c_100_0_none_fold4_history_matches_selection",
+      "passed": true
+    },
+    {
+      "name": "lr_c_100_0_none_fold4_prediction_keys",
+      "passed": true
+    },
+    {
+      "name": "lr_c_100_0_none_fold4_OOF_alignment",
+      "passed": true
+    },
+    {
+      "name": "lr_c_100_0_none_fold4_scaler_train_only",
+      "passed": true
+    },
+    {
+      "name": "lr_c_100_0_none_fold5_whole_demo_groups",
+      "passed": true
+    },
+    {
+      "name": "lr_c_100_0_none_fold5_history_matches_selection",
+      "passed": true
+    },
+    {
+      "name": "lr_c_100_0_none_fold5_prediction_keys",
+      "passed": true
+    },
+    {
+      "name": "lr_c_100_0_none_fold5_OOF_alignment",
+      "passed": true
+    },
+    {
+      "name": "lr_c_100_0_none_fold5_scaler_train_only",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_001_balanced_parameters_match_plan",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_001_balanced_OOF_keys_labels",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_001_balanced_OOF_unique_all_training_rows",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_001_balanced_pooled_metrics",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_001_balanced_five_folds",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_001_balanced_fold1_whole_demo_groups",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_001_balanced_fold1_history_matches_selection",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_001_balanced_fold1_prediction_keys",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_001_balanced_fold1_OOF_alignment",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_001_balanced_fold1_scaler_train_only",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_001_balanced_fold2_whole_demo_groups",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_001_balanced_fold2_history_matches_selection",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_001_balanced_fold2_prediction_keys",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_001_balanced_fold2_OOF_alignment",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_001_balanced_fold2_scaler_train_only",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_001_balanced_fold3_whole_demo_groups",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_001_balanced_fold3_history_matches_selection",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_001_balanced_fold3_prediction_keys",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_001_balanced_fold3_OOF_alignment",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_001_balanced_fold3_scaler_train_only",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_001_balanced_fold4_whole_demo_groups",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_001_balanced_fold4_history_matches_selection",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_001_balanced_fold4_prediction_keys",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_001_balanced_fold4_OOF_alignment",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_001_balanced_fold4_scaler_train_only",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_001_balanced_fold5_whole_demo_groups",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_001_balanced_fold5_history_matches_selection",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_001_balanced_fold5_prediction_keys",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_001_balanced_fold5_OOF_alignment",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_001_balanced_fold5_scaler_train_only",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_01_balanced_parameters_match_plan",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_01_balanced_OOF_keys_labels",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_01_balanced_OOF_unique_all_training_rows",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_01_balanced_pooled_metrics",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_01_balanced_five_folds",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_01_balanced_fold1_whole_demo_groups",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_01_balanced_fold1_history_matches_selection",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_01_balanced_fold1_prediction_keys",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_01_balanced_fold1_OOF_alignment",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_01_balanced_fold1_scaler_train_only",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_01_balanced_fold2_whole_demo_groups",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_01_balanced_fold2_history_matches_selection",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_01_balanced_fold2_prediction_keys",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_01_balanced_fold2_OOF_alignment",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_01_balanced_fold2_scaler_train_only",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_01_balanced_fold3_whole_demo_groups",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_01_balanced_fold3_history_matches_selection",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_01_balanced_fold3_prediction_keys",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_01_balanced_fold3_OOF_alignment",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_01_balanced_fold3_scaler_train_only",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_01_balanced_fold4_whole_demo_groups",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_01_balanced_fold4_history_matches_selection",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_01_balanced_fold4_prediction_keys",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_01_balanced_fold4_OOF_alignment",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_01_balanced_fold4_scaler_train_only",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_01_balanced_fold5_whole_demo_groups",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_01_balanced_fold5_history_matches_selection",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_01_balanced_fold5_prediction_keys",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_01_balanced_fold5_OOF_alignment",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_01_balanced_fold5_scaler_train_only",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_1_balanced_parameters_match_plan",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_1_balanced_OOF_keys_labels",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_1_balanced_OOF_unique_all_training_rows",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_1_balanced_pooled_metrics",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_1_balanced_five_folds",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_1_balanced_fold1_whole_demo_groups",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_1_balanced_fold1_history_matches_selection",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_1_balanced_fold1_prediction_keys",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_1_balanced_fold1_OOF_alignment",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_1_balanced_fold1_scaler_train_only",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_1_balanced_fold2_whole_demo_groups",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_1_balanced_fold2_history_matches_selection",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_1_balanced_fold2_prediction_keys",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_1_balanced_fold2_OOF_alignment",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_1_balanced_fold2_scaler_train_only",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_1_balanced_fold3_whole_demo_groups",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_1_balanced_fold3_history_matches_selection",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_1_balanced_fold3_prediction_keys",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_1_balanced_fold3_OOF_alignment",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_1_balanced_fold3_scaler_train_only",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_1_balanced_fold4_whole_demo_groups",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_1_balanced_fold4_history_matches_selection",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_1_balanced_fold4_prediction_keys",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_1_balanced_fold4_OOF_alignment",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_1_balanced_fold4_scaler_train_only",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_1_balanced_fold5_whole_demo_groups",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_1_balanced_fold5_history_matches_selection",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_1_balanced_fold5_prediction_keys",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_1_balanced_fold5_OOF_alignment",
+      "passed": true
+    },
+    {
+      "name": "lr_c_0_1_balanced_fold5_scaler_train_only",
+      "passed": true
+    },
+    {
+      "name": "lr_c_1_0_balanced_parameters_match_plan",
+      "passed": true
+    },
+    {
+      "name": "lr_c_1_0_balanced_OOF_keys_labels",
+      "passed": true
+    },
+    {
+      "name": "lr_c_1_0_balanced_OOF_unique_all_training_rows",
+      "passed": true
+    },
+    {
+      "name": "lr_c_1_0_balanced_pooled_metrics",
+      "passed": true
+    },
+    {
+      "name": "lr_c_1_0_balanced_five_folds",
+      "passed": true
+    },
+    {
+      "name": "lr_c_1_0_balanced_fold1_whole_demo_groups",
+      "passed": true
+    },
+    {
+      "name": "lr_c_1_0_balanced_fold1_history_matches_selection",
+      "passed": true
+    },
+    {
+      "name": "lr_c_1_0_balanced_fold1_prediction_keys",
+      "passed": true
+    },
+    {
+      "name": "lr_c_1_0_balanced_fold1_OOF_alignment",
+      "passed": true
+    },
+    {
+      "name": "lr_c_1_0_balanced_fold1_scaler_train_only",
+      "passed": true
+    },
+    {
+      "name": "lr_c_1_0_balanced_fold2_whole_demo_groups",
+      "passed": true
+    },
+    {
+      "name": "lr_c_1_0_balanced_fold2_history_matches_selection",
+      "passed": true
+    },
+    {
+      "name": "lr_c_1_0_balanced_fold2_prediction_keys",
+      "passed": true
+    },
+    {
+      "name": "lr_c_1_0_balanced_fold2_OOF_alignment",
+      "passed": true
+    },
+    {
+      "name": "lr_c_1_0_balanced_fold2_scaler_train_only",
+      "passed": true
+    },
+    {
+      "name": "lr_c_1_0_balanced_fold3_whole_demo_groups",
+      "passed": true
+    },
+    {
+      "name": "lr_c_1_0_balanced_fold3_history_matches_selection",
+      "passed": true
+    },
+    {
+      "name": "lr_c_1_0_balanced_fold3_prediction_keys",
+      "passed": true
+    },
+    {
+      "name": "lr_c_1_0_balanced_fold3_OOF_alignment",
+      "passed": true
+    },
+    {
+      "name": "lr_c_1_0_balanced_fold3_scaler_train_only",
+      "passed": true
+    },
+    {
+      "name": "lr_c_1_0_balanced_fold4_whole_demo_groups",
+      "passed": true
+    },
+    {
+      "name": "lr_c_1_0_balanced_fold4_history_matches_selection",
+      "passed": true
+    },
+    {
+      "name": "lr_c_1_0_balanced_fold4_prediction_keys",
+      "passed": true
+    },
+    {
+      "name": "lr_c_1_0_balanced_fold4_OOF_alignment",
+      "passed": true
+    },
+    {
+      "name": "lr_c_1_0_balanced_fold4_scaler_train_only",
+      "passed": true
+    },
+    {
+      "name": "lr_c_1_0_balanced_fold5_whole_demo_groups",
+      "passed": true
+    },
+    {
+      "name": "lr_c_1_0_balanced_fold5_history_matches_selection",
+      "passed": true
+    },
+    {
+      "name": "lr_c_1_0_balanced_fold5_prediction_keys",
+      "passed": true
+    },
+    {
+      "name": "lr_c_1_0_balanced_fold5_OOF_alignment",
+      "passed": true
+    },
+    {
+      "name": "lr_c_1_0_balanced_fold5_scaler_train_only",
+      "passed": true
+    },
+    {
+      "name": "lr_c_10_0_balanced_parameters_match_plan",
+      "passed": true
+    },
+    {
+      "name": "lr_c_10_0_balanced_OOF_keys_labels",
+      "passed": true
+    },
+    {
+      "name": "lr_c_10_0_balanced_OOF_unique_all_training_rows",
+      "passed": true
+    },
+    {
+      "name": "lr_c_10_0_balanced_pooled_metrics",
+      "passed": true
+    },
+    {
+      "name": "lr_c_10_0_balanced_five_folds",
+      "passed": true
+    },
+    {
+      "name": "lr_c_10_0_balanced_fold1_whole_demo_groups",
+      "passed": true
+    },
+    {
+      "name": "lr_c_10_0_balanced_fold1_history_matches_selection",
+      "passed": true
+    },
+    {
+      "name": "lr_c_10_0_balanced_fold1_prediction_keys",
+      "passed": true
+    },
+    {
+      "name": "lr_c_10_0_balanced_fold1_OOF_alignment",
+      "passed": true
+    },
+    {
+      "name": "lr_c_10_0_balanced_fold1_scaler_train_only",
+      "passed": true
+    },
+    {
+      "name": "lr_c_10_0_balanced_fold2_whole_demo_groups",
+      "passed": true
+    },
+    {
+      "name": "lr_c_10_0_balanced_fold2_history_matches_selection",
+      "passed": true
+    },
+    {
+      "name": "lr_c_10_0_balanced_fold2_prediction_keys",
+      "passed": true
+    },
+    {
+      "name": "lr_c_10_0_balanced_fold2_OOF_alignment",
+      "passed": true
+    },
+    {
+      "name": "lr_c_10_0_balanced_fold2_scaler_train_only",
+      "passed": true
+    },
+    {
+      "name": "lr_c_10_0_balanced_fold3_whole_demo_groups",
+      "passed": true
+    },
+    {
+      "name": "lr_c_10_0_balanced_fold3_history_matches_selection",
+      "passed": true
+    },
+    {
+      "name": "lr_c_10_0_balanced_fold3_prediction_keys",
+      "passed": true
+    },
+    {
+      "name": "lr_c_10_0_balanced_fold3_OOF_alignment",
+      "passed": true
+    },
+    {
+      "name": "lr_c_10_0_balanced_fold3_scaler_train_only",
+      "passed": true
+    },
+    {
+      "name": "lr_c_10_0_balanced_fold4_whole_demo_groups",
+      "passed": true
+    },
+    {
+      "name": "lr_c_10_0_balanced_fold4_history_matches_selection",
+      "passed": true
+    },
+    {
+      "name": "lr_c_10_0_balanced_fold4_prediction_keys",
+      "passed": true
+    },
+    {
+      "name": "lr_c_10_0_balanced_fold4_OOF_alignment",
+      "passed": true
+    },
+    {
+      "name": "lr_c_10_0_balanced_fold4_scaler_train_only",
+      "passed": true
+    },
+    {
+      "name": "lr_c_10_0_balanced_fold5_whole_demo_groups",
+      "passed": true
+    },
+    {
+      "name": "lr_c_10_0_balanced_fold5_history_matches_selection",
+      "passed": true
+    },
+    {
+      "name": "lr_c_10_0_balanced_fold5_prediction_keys",
+      "passed": true
+    },
+    {
+      "name": "lr_c_10_0_balanced_fold5_OOF_alignment",
+      "passed": true
+    },
+    {
+      "name": "lr_c_10_0_balanced_fold5_scaler_train_only",
+      "passed": true
+    },
+    {
+      "name": "lr_c_100_0_balanced_parameters_match_plan",
+      "passed": true
+    },
+    {
+      "name": "lr_c_100_0_balanced_OOF_keys_labels",
+      "passed": true
+    },
+    {
+      "name": "lr_c_100_0_balanced_OOF_unique_all_training_rows",
+      "passed": true
+    },
+    {
+      "name": "lr_c_100_0_balanced_pooled_metrics",
+      "passed": true
+    },
+    {
+      "name": "lr_c_100_0_balanced_five_folds",
+      "passed": true
+    },
+    {
+      "name": "lr_c_100_0_balanced_fold1_whole_demo_groups",
+      "passed": true
+    },
+    {
+      "name": "lr_c_100_0_balanced_fold1_history_matches_selection",
+      "passed": true
+    },
+    {
+      "name": "lr_c_100_0_balanced_fold1_prediction_keys",
+      "passed": true
+    },
+    {
+      "name": "lr_c_100_0_balanced_fold1_OOF_alignment",
+      "passed": true
+    },
+    {
+      "name": "lr_c_100_0_balanced_fold1_scaler_train_only",
+      "passed": true
+    },
+    {
+      "name": "lr_c_100_0_balanced_fold2_whole_demo_groups",
+      "passed": true
+    },
+    {
+      "name": "lr_c_100_0_balanced_fold2_history_matches_selection",
+      "passed": true
+    },
+    {
+      "name": "lr_c_100_0_balanced_fold2_prediction_keys",
+      "passed": true
+    },
+    {
+      "name": "lr_c_100_0_balanced_fold2_OOF_alignment",
+      "passed": true
+    },
+    {
+      "name": "lr_c_100_0_balanced_fold2_scaler_train_only",
+      "passed": true
+    },
+    {
+      "name": "lr_c_100_0_balanced_fold3_whole_demo_groups",
+      "passed": true
+    },
+    {
+      "name": "lr_c_100_0_balanced_fold3_history_matches_selection",
+      "passed": true
+    },
+    {
+      "name": "lr_c_100_0_balanced_fold3_prediction_keys",
+      "passed": true
+    },
+    {
+      "name": "lr_c_100_0_balanced_fold3_OOF_alignment",
+      "passed": true
+    },
+    {
+      "name": "lr_c_100_0_balanced_fold3_scaler_train_only",
+      "passed": true
+    },
+    {
+      "name": "lr_c_100_0_balanced_fold4_whole_demo_groups",
+      "passed": true
+    },
+    {
+      "name": "lr_c_100_0_balanced_fold4_history_matches_selection",
+      "passed": true
+    },
+    {
+      "name": "lr_c_100_0_balanced_fold4_prediction_keys",
+      "passed": true
+    },
+    {
+      "name": "lr_c_100_0_balanced_fold4_OOF_alignment",
+      "passed": true
+    },
+    {
+      "name": "lr_c_100_0_balanced_fold4_scaler_train_only",
+      "passed": true
+    },
+    {
+      "name": "lr_c_100_0_balanced_fold5_whole_demo_groups",
+      "passed": true
+    },
+    {
+      "name": "lr_c_100_0_balanced_fold5_history_matches_selection",
+      "passed": true
+    },
+    {
+      "name": "lr_c_100_0_balanced_fold5_prediction_keys",
+      "passed": true
+    },
+    {
+      "name": "lr_c_100_0_balanced_fold5_OOF_alignment",
+      "passed": true
+    },
+    {
+      "name": "lr_c_100_0_balanced_fold5_scaler_train_only",
+      "passed": true
+    },
+    {
+      "name": "classic_winner_accuracy_Brier_order",
+      "passed": true
+    },
+    {
+      "name": "classic_frozen_final_position_model.joblib",
+      "passed": true
+    },
+    {
+      "name": "classic_frozen_final_selection.json",
+      "passed": true
+    },
+    {
+      "name": "classic_frozen_final_protocol.json",
+      "passed": true
+    },
+    {
+      "name": "classic_frozen_final_validation_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "classic_report_has_selected_parameters",
+      "passed": true
+    },
+    {
+      "name": "final_LR_parameters",
+      "passed": true
+    },
+    {
+      "name": "classic_monitoring9_keys",
+      "passed": true
+    },
+    {
+      "name": "classic_reloaded_probability_parity",
+      "passed": true
+    },
+    {
+      "name": "classic_monitoring9_scores",
+      "passed": true
+    },
+    {
+      "name": "event_gru_plan_and_data_frozen",
+      "passed": true
+    },
+    {
+      "name": "event_gru_only_training_selection",
+      "passed": true
+    },
+    {
+      "name": "event_gru_exact_preregistered_candidates",
+      "passed": true
+    },
+    {
+      "name": "gru_baseline32_parameters_match_plan",
+      "passed": true
+    },
+    {
+      "name": "gru_baseline32_OOF_keys_labels",
+      "passed": true
+    },
+    {
+      "name": "gru_baseline32_OOF_unique_all_training_rows",
+      "passed": true
+    },
+    {
+      "name": "gru_baseline32_pooled_metrics",
+      "passed": true
+    },
+    {
+      "name": "gru_baseline32_five_folds",
+      "passed": true
+    },
+    {
+      "name": "gru_baseline32_fold1_whole_demo_groups",
+      "passed": true
+    },
+    {
+      "name": "gru_baseline32_fold1_history_matches_selection",
+      "passed": true
+    },
+    {
+      "name": "gru_baseline32_fold1_prediction_keys",
+      "passed": true
+    },
+    {
+      "name": "gru_baseline32_fold1_OOF_alignment",
+      "passed": true
+    },
+    {
+      "name": "gru_baseline32_fold1_scaler_train_only",
+      "passed": true
+    },
+    {
+      "name": "gru_baseline32_fold1_vocab_train_only",
+      "passed": true
+    },
+    {
+      "name": "gru_baseline32_fold1_artifact_model.keras",
+      "passed": true
+    },
+    {
+      "name": "gru_baseline32_fold1_artifact_tokenizer.json",
+      "passed": true
+    },
+    {
+      "name": "gru_baseline32_fold1_artifact_state_scaler.npz",
+      "passed": true
+    },
+    {
+      "name": "gru_baseline32_fold1_artifact_validation_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "gru_baseline32_fold1_epoch_numbers",
+      "passed": true
+    },
+    {
+      "name": "gru_baseline32_fold1_epoch1_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "gru_baseline32_fold1_epoch2_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "gru_baseline32_fold1_epoch3_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "gru_baseline32_fold1_epoch4_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "gru_baseline32_fold1_epoch5_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "gru_baseline32_fold1_epoch6_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "gru_baseline32_fold1_epoch7_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "gru_baseline32_fold1_epoch8_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "gru_baseline32_fold1_epoch_choice_train_accuracy",
+      "passed": true
+    },
+    {
+      "name": "gru_baseline32_fold2_whole_demo_groups",
+      "passed": true
+    },
+    {
+      "name": "gru_baseline32_fold2_history_matches_selection",
+      "passed": true
+    },
+    {
+      "name": "gru_baseline32_fold2_prediction_keys",
+      "passed": true
+    },
+    {
+      "name": "gru_baseline32_fold2_OOF_alignment",
+      "passed": true
+    },
+    {
+      "name": "gru_baseline32_fold2_scaler_train_only",
+      "passed": true
+    },
+    {
+      "name": "gru_baseline32_fold2_vocab_train_only",
+      "passed": true
+    },
+    {
+      "name": "gru_baseline32_fold2_artifact_model.keras",
+      "passed": true
+    },
+    {
+      "name": "gru_baseline32_fold2_artifact_tokenizer.json",
+      "passed": true
+    },
+    {
+      "name": "gru_baseline32_fold2_artifact_state_scaler.npz",
+      "passed": true
+    },
+    {
+      "name": "gru_baseline32_fold2_artifact_validation_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "gru_baseline32_fold2_epoch_numbers",
+      "passed": true
+    },
+    {
+      "name": "gru_baseline32_fold2_epoch1_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "gru_baseline32_fold2_epoch2_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "gru_baseline32_fold2_epoch3_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "gru_baseline32_fold2_epoch4_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "gru_baseline32_fold2_epoch5_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "gru_baseline32_fold2_epoch6_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "gru_baseline32_fold2_epoch_choice_train_accuracy",
+      "passed": true
+    },
+    {
+      "name": "gru_baseline32_fold3_whole_demo_groups",
+      "passed": true
+    },
+    {
+      "name": "gru_baseline32_fold3_history_matches_selection",
+      "passed": true
+    },
+    {
+      "name": "gru_baseline32_fold3_prediction_keys",
+      "passed": true
+    },
+    {
+      "name": "gru_baseline32_fold3_OOF_alignment",
+      "passed": true
+    },
+    {
+      "name": "gru_baseline32_fold3_scaler_train_only",
+      "passed": true
+    },
+    {
+      "name": "gru_baseline32_fold3_vocab_train_only",
+      "passed": true
+    },
+    {
+      "name": "gru_baseline32_fold3_artifact_model.keras",
+      "passed": true
+    },
+    {
+      "name": "gru_baseline32_fold3_artifact_tokenizer.json",
+      "passed": true
+    },
+    {
+      "name": "gru_baseline32_fold3_artifact_state_scaler.npz",
+      "passed": true
+    },
+    {
+      "name": "gru_baseline32_fold3_artifact_validation_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "gru_baseline32_fold3_epoch_numbers",
+      "passed": true
+    },
+    {
+      "name": "gru_baseline32_fold3_epoch1_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "gru_baseline32_fold3_epoch2_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "gru_baseline32_fold3_epoch3_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "gru_baseline32_fold3_epoch4_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "gru_baseline32_fold3_epoch5_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "gru_baseline32_fold3_epoch6_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "gru_baseline32_fold3_epoch7_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "gru_baseline32_fold3_epoch8_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "gru_baseline32_fold3_epoch9_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "gru_baseline32_fold3_epoch10_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "gru_baseline32_fold3_epoch_choice_train_accuracy",
+      "passed": true
+    },
+    {
+      "name": "gru_baseline32_fold4_whole_demo_groups",
+      "passed": true
+    },
+    {
+      "name": "gru_baseline32_fold4_history_matches_selection",
+      "passed": true
+    },
+    {
+      "name": "gru_baseline32_fold4_prediction_keys",
+      "passed": true
+    },
+    {
+      "name": "gru_baseline32_fold4_OOF_alignment",
+      "passed": true
+    },
+    {
+      "name": "gru_baseline32_fold4_scaler_train_only",
+      "passed": true
+    },
+    {
+      "name": "gru_baseline32_fold4_vocab_train_only",
+      "passed": true
+    },
+    {
+      "name": "gru_baseline32_fold4_artifact_model.keras",
+      "passed": true
+    },
+    {
+      "name": "gru_baseline32_fold4_artifact_tokenizer.json",
+      "passed": true
+    },
+    {
+      "name": "gru_baseline32_fold4_artifact_state_scaler.npz",
+      "passed": true
+    },
+    {
+      "name": "gru_baseline32_fold4_artifact_validation_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "gru_baseline32_fold4_epoch_numbers",
+      "passed": true
+    },
+    {
+      "name": "gru_baseline32_fold4_epoch1_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "gru_baseline32_fold4_epoch2_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "gru_baseline32_fold4_epoch3_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "gru_baseline32_fold4_epoch4_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "gru_baseline32_fold4_epoch5_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "gru_baseline32_fold4_epoch6_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "gru_baseline32_fold4_epoch7_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "gru_baseline32_fold4_epoch8_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "gru_baseline32_fold4_epoch_choice_train_accuracy",
+      "passed": true
+    },
+    {
+      "name": "gru_baseline32_fold5_whole_demo_groups",
+      "passed": true
+    },
+    {
+      "name": "gru_baseline32_fold5_history_matches_selection",
+      "passed": true
+    },
+    {
+      "name": "gru_baseline32_fold5_prediction_keys",
+      "passed": true
+    },
+    {
+      "name": "gru_baseline32_fold5_OOF_alignment",
+      "passed": true
+    },
+    {
+      "name": "gru_baseline32_fold5_scaler_train_only",
+      "passed": true
+    },
+    {
+      "name": "gru_baseline32_fold5_vocab_train_only",
+      "passed": true
+    },
+    {
+      "name": "gru_baseline32_fold5_artifact_model.keras",
+      "passed": true
+    },
+    {
+      "name": "gru_baseline32_fold5_artifact_tokenizer.json",
+      "passed": true
+    },
+    {
+      "name": "gru_baseline32_fold5_artifact_state_scaler.npz",
+      "passed": true
+    },
+    {
+      "name": "gru_baseline32_fold5_artifact_validation_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "gru_baseline32_fold5_epoch_numbers",
+      "passed": true
+    },
+    {
+      "name": "gru_baseline32_fold5_epoch1_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "gru_baseline32_fold5_epoch2_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "gru_baseline32_fold5_epoch3_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "gru_baseline32_fold5_epoch4_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "gru_baseline32_fold5_epoch5_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "gru_baseline32_fold5_epoch6_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "gru_baseline32_fold5_epoch_choice_train_accuracy",
+      "passed": true
+    },
+    {
+      "name": "gru_small16_regularized_parameters_match_plan",
+      "passed": true
+    },
+    {
+      "name": "gru_small16_regularized_OOF_keys_labels",
+      "passed": true
+    },
+    {
+      "name": "gru_small16_regularized_OOF_unique_all_training_rows",
+      "passed": true
+    },
+    {
+      "name": "gru_small16_regularized_pooled_metrics",
+      "passed": true
+    },
+    {
+      "name": "gru_small16_regularized_five_folds",
+      "passed": true
+    },
+    {
+      "name": "gru_small16_regularized_fold1_whole_demo_groups",
+      "passed": true
+    },
+    {
+      "name": "gru_small16_regularized_fold1_history_matches_selection",
+      "passed": true
+    },
+    {
+      "name": "gru_small16_regularized_fold1_prediction_keys",
+      "passed": true
+    },
+    {
+      "name": "gru_small16_regularized_fold1_OOF_alignment",
+      "passed": true
+    },
+    {
+      "name": "gru_small16_regularized_fold1_scaler_train_only",
+      "passed": true
+    },
+    {
+      "name": "gru_small16_regularized_fold1_vocab_train_only",
+      "passed": true
+    },
+    {
+      "name": "gru_small16_regularized_fold1_artifact_model.keras",
+      "passed": true
+    },
+    {
+      "name": "gru_small16_regularized_fold1_artifact_tokenizer.json",
+      "passed": true
+    },
+    {
+      "name": "gru_small16_regularized_fold1_artifact_state_scaler.npz",
+      "passed": true
+    },
+    {
+      "name": "gru_small16_regularized_fold1_artifact_validation_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "gru_small16_regularized_fold1_epoch_numbers",
+      "passed": true
+    },
+    {
+      "name": "gru_small16_regularized_fold1_epoch1_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "gru_small16_regularized_fold1_epoch2_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "gru_small16_regularized_fold1_epoch3_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "gru_small16_regularized_fold1_epoch4_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "gru_small16_regularized_fold1_epoch5_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "gru_small16_regularized_fold1_epoch6_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "gru_small16_regularized_fold1_epoch7_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "gru_small16_regularized_fold1_epoch8_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "gru_small16_regularized_fold1_epoch9_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "gru_small16_regularized_fold1_epoch10_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "gru_small16_regularized_fold1_epoch_choice_train_accuracy",
+      "passed": true
+    },
+    {
+      "name": "gru_small16_regularized_fold2_whole_demo_groups",
+      "passed": true
+    },
+    {
+      "name": "gru_small16_regularized_fold2_history_matches_selection",
+      "passed": true
+    },
+    {
+      "name": "gru_small16_regularized_fold2_prediction_keys",
+      "passed": true
+    },
+    {
+      "name": "gru_small16_regularized_fold2_OOF_alignment",
+      "passed": true
+    },
+    {
+      "name": "gru_small16_regularized_fold2_scaler_train_only",
+      "passed": true
+    },
+    {
+      "name": "gru_small16_regularized_fold2_vocab_train_only",
+      "passed": true
+    },
+    {
+      "name": "gru_small16_regularized_fold2_artifact_model.keras",
+      "passed": true
+    },
+    {
+      "name": "gru_small16_regularized_fold2_artifact_tokenizer.json",
+      "passed": true
+    },
+    {
+      "name": "gru_small16_regularized_fold2_artifact_state_scaler.npz",
+      "passed": true
+    },
+    {
+      "name": "gru_small16_regularized_fold2_artifact_validation_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "gru_small16_regularized_fold2_epoch_numbers",
+      "passed": true
+    },
+    {
+      "name": "gru_small16_regularized_fold2_epoch1_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "gru_small16_regularized_fold2_epoch2_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "gru_small16_regularized_fold2_epoch3_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "gru_small16_regularized_fold2_epoch4_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "gru_small16_regularized_fold2_epoch5_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "gru_small16_regularized_fold2_epoch6_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "gru_small16_regularized_fold2_epoch7_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "gru_small16_regularized_fold2_epoch8_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "gru_small16_regularized_fold2_epoch9_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "gru_small16_regularized_fold2_epoch_choice_train_accuracy",
+      "passed": true
+    },
+    {
+      "name": "gru_small16_regularized_fold3_whole_demo_groups",
+      "passed": true
+    },
+    {
+      "name": "gru_small16_regularized_fold3_history_matches_selection",
+      "passed": true
+    },
+    {
+      "name": "gru_small16_regularized_fold3_prediction_keys",
+      "passed": true
+    },
+    {
+      "name": "gru_small16_regularized_fold3_OOF_alignment",
+      "passed": true
+    },
+    {
+      "name": "gru_small16_regularized_fold3_scaler_train_only",
+      "passed": true
+    },
+    {
+      "name": "gru_small16_regularized_fold3_vocab_train_only",
+      "passed": true
+    },
+    {
+      "name": "gru_small16_regularized_fold3_artifact_model.keras",
+      "passed": true
+    },
+    {
+      "name": "gru_small16_regularized_fold3_artifact_tokenizer.json",
+      "passed": true
+    },
+    {
+      "name": "gru_small16_regularized_fold3_artifact_state_scaler.npz",
+      "passed": true
+    },
+    {
+      "name": "gru_small16_regularized_fold3_artifact_validation_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "gru_small16_regularized_fold3_epoch_numbers",
+      "passed": true
+    },
+    {
+      "name": "gru_small16_regularized_fold3_epoch1_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "gru_small16_regularized_fold3_epoch2_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "gru_small16_regularized_fold3_epoch3_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "gru_small16_regularized_fold3_epoch4_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "gru_small16_regularized_fold3_epoch5_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "gru_small16_regularized_fold3_epoch6_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "gru_small16_regularized_fold3_epoch7_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "gru_small16_regularized_fold3_epoch8_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "gru_small16_regularized_fold3_epoch_choice_train_accuracy",
+      "passed": true
+    },
+    {
+      "name": "gru_small16_regularized_fold4_whole_demo_groups",
+      "passed": true
+    },
+    {
+      "name": "gru_small16_regularized_fold4_history_matches_selection",
+      "passed": true
+    },
+    {
+      "name": "gru_small16_regularized_fold4_prediction_keys",
+      "passed": true
+    },
+    {
+      "name": "gru_small16_regularized_fold4_OOF_alignment",
+      "passed": true
+    },
+    {
+      "name": "gru_small16_regularized_fold4_scaler_train_only",
+      "passed": true
+    },
+    {
+      "name": "gru_small16_regularized_fold4_vocab_train_only",
+      "passed": true
+    },
+    {
+      "name": "gru_small16_regularized_fold4_artifact_model.keras",
+      "passed": true
+    },
+    {
+      "name": "gru_small16_regularized_fold4_artifact_tokenizer.json",
+      "passed": true
+    },
+    {
+      "name": "gru_small16_regularized_fold4_artifact_state_scaler.npz",
+      "passed": true
+    },
+    {
+      "name": "gru_small16_regularized_fold4_artifact_validation_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "gru_small16_regularized_fold4_epoch_numbers",
+      "passed": true
+    },
+    {
+      "name": "gru_small16_regularized_fold4_epoch1_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "gru_small16_regularized_fold4_epoch2_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "gru_small16_regularized_fold4_epoch3_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "gru_small16_regularized_fold4_epoch4_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "gru_small16_regularized_fold4_epoch5_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "gru_small16_regularized_fold4_epoch6_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "gru_small16_regularized_fold4_epoch7_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "gru_small16_regularized_fold4_epoch8_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "gru_small16_regularized_fold4_epoch9_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "gru_small16_regularized_fold4_epoch10_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "gru_small16_regularized_fold4_epoch11_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "gru_small16_regularized_fold4_epoch12_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "gru_small16_regularized_fold4_epoch13_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "gru_small16_regularized_fold4_epoch14_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "gru_small16_regularized_fold4_epoch15_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "gru_small16_regularized_fold4_epoch16_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "gru_small16_regularized_fold4_epoch17_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "gru_small16_regularized_fold4_epoch18_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "gru_small16_regularized_fold4_epoch_choice_train_accuracy",
+      "passed": true
+    },
+    {
+      "name": "gru_small16_regularized_fold5_whole_demo_groups",
+      "passed": true
+    },
+    {
+      "name": "gru_small16_regularized_fold5_history_matches_selection",
+      "passed": true
+    },
+    {
+      "name": "gru_small16_regularized_fold5_prediction_keys",
+      "passed": true
+    },
+    {
+      "name": "gru_small16_regularized_fold5_OOF_alignment",
+      "passed": true
+    },
+    {
+      "name": "gru_small16_regularized_fold5_scaler_train_only",
+      "passed": true
+    },
+    {
+      "name": "gru_small16_regularized_fold5_vocab_train_only",
+      "passed": true
+    },
+    {
+      "name": "gru_small16_regularized_fold5_artifact_model.keras",
+      "passed": true
+    },
+    {
+      "name": "gru_small16_regularized_fold5_artifact_tokenizer.json",
+      "passed": true
+    },
+    {
+      "name": "gru_small16_regularized_fold5_artifact_state_scaler.npz",
+      "passed": true
+    },
+    {
+      "name": "gru_small16_regularized_fold5_artifact_validation_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "gru_small16_regularized_fold5_epoch_numbers",
+      "passed": true
+    },
+    {
+      "name": "gru_small16_regularized_fold5_epoch1_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "gru_small16_regularized_fold5_epoch2_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "gru_small16_regularized_fold5_epoch3_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "gru_small16_regularized_fold5_epoch4_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "gru_small16_regularized_fold5_epoch5_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "gru_small16_regularized_fold5_epoch6_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "gru_small16_regularized_fold5_epoch_choice_train_accuracy",
+      "passed": true
+    },
+    {
+      "name": "gru_wide64_regularized_parameters_match_plan",
+      "passed": true
+    },
+    {
+      "name": "gru_wide64_regularized_OOF_keys_labels",
+      "passed": true
+    },
+    {
+      "name": "gru_wide64_regularized_OOF_unique_all_training_rows",
+      "passed": true
+    },
+    {
+      "name": "gru_wide64_regularized_pooled_metrics",
+      "passed": true
+    },
+    {
+      "name": "gru_wide64_regularized_five_folds",
+      "passed": true
+    },
+    {
+      "name": "gru_wide64_regularized_fold1_whole_demo_groups",
+      "passed": true
+    },
+    {
+      "name": "gru_wide64_regularized_fold1_history_matches_selection",
+      "passed": true
+    },
+    {
+      "name": "gru_wide64_regularized_fold1_prediction_keys",
+      "passed": true
+    },
+    {
+      "name": "gru_wide64_regularized_fold1_OOF_alignment",
+      "passed": true
+    },
+    {
+      "name": "gru_wide64_regularized_fold1_scaler_train_only",
+      "passed": true
+    },
+    {
+      "name": "gru_wide64_regularized_fold1_vocab_train_only",
+      "passed": true
+    },
+    {
+      "name": "gru_wide64_regularized_fold1_artifact_model.keras",
+      "passed": true
+    },
+    {
+      "name": "gru_wide64_regularized_fold1_artifact_tokenizer.json",
+      "passed": true
+    },
+    {
+      "name": "gru_wide64_regularized_fold1_artifact_state_scaler.npz",
+      "passed": true
+    },
+    {
+      "name": "gru_wide64_regularized_fold1_artifact_validation_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "gru_wide64_regularized_fold1_epoch_numbers",
+      "passed": true
+    },
+    {
+      "name": "gru_wide64_regularized_fold1_epoch1_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "gru_wide64_regularized_fold1_epoch2_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "gru_wide64_regularized_fold1_epoch3_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "gru_wide64_regularized_fold1_epoch4_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "gru_wide64_regularized_fold1_epoch5_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "gru_wide64_regularized_fold1_epoch6_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "gru_wide64_regularized_fold1_epoch7_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "gru_wide64_regularized_fold1_epoch8_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "gru_wide64_regularized_fold1_epoch9_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "gru_wide64_regularized_fold1_epoch10_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "gru_wide64_regularized_fold1_epoch_choice_train_accuracy",
+      "passed": true
+    },
+    {
+      "name": "gru_wide64_regularized_fold2_whole_demo_groups",
+      "passed": true
+    },
+    {
+      "name": "gru_wide64_regularized_fold2_history_matches_selection",
+      "passed": true
+    },
+    {
+      "name": "gru_wide64_regularized_fold2_prediction_keys",
+      "passed": true
+    },
+    {
+      "name": "gru_wide64_regularized_fold2_OOF_alignment",
+      "passed": true
+    },
+    {
+      "name": "gru_wide64_regularized_fold2_scaler_train_only",
+      "passed": true
+    },
+    {
+      "name": "gru_wide64_regularized_fold2_vocab_train_only",
+      "passed": true
+    },
+    {
+      "name": "gru_wide64_regularized_fold2_artifact_model.keras",
+      "passed": true
+    },
+    {
+      "name": "gru_wide64_regularized_fold2_artifact_tokenizer.json",
+      "passed": true
+    },
+    {
+      "name": "gru_wide64_regularized_fold2_artifact_state_scaler.npz",
+      "passed": true
+    },
+    {
+      "name": "gru_wide64_regularized_fold2_artifact_validation_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "gru_wide64_regularized_fold2_epoch_numbers",
+      "passed": true
+    },
+    {
+      "name": "gru_wide64_regularized_fold2_epoch1_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "gru_wide64_regularized_fold2_epoch2_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "gru_wide64_regularized_fold2_epoch3_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "gru_wide64_regularized_fold2_epoch4_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "gru_wide64_regularized_fold2_epoch5_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "gru_wide64_regularized_fold2_epoch6_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "gru_wide64_regularized_fold2_epoch7_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "gru_wide64_regularized_fold2_epoch8_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "gru_wide64_regularized_fold2_epoch9_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "gru_wide64_regularized_fold2_epoch10_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "gru_wide64_regularized_fold2_epoch11_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "gru_wide64_regularized_fold2_epoch_choice_train_accuracy",
+      "passed": true
+    },
+    {
+      "name": "gru_wide64_regularized_fold3_whole_demo_groups",
+      "passed": true
+    },
+    {
+      "name": "gru_wide64_regularized_fold3_history_matches_selection",
+      "passed": true
+    },
+    {
+      "name": "gru_wide64_regularized_fold3_prediction_keys",
+      "passed": true
+    },
+    {
+      "name": "gru_wide64_regularized_fold3_OOF_alignment",
+      "passed": true
+    },
+    {
+      "name": "gru_wide64_regularized_fold3_scaler_train_only",
+      "passed": true
+    },
+    {
+      "name": "gru_wide64_regularized_fold3_vocab_train_only",
+      "passed": true
+    },
+    {
+      "name": "gru_wide64_regularized_fold3_artifact_model.keras",
+      "passed": true
+    },
+    {
+      "name": "gru_wide64_regularized_fold3_artifact_tokenizer.json",
+      "passed": true
+    },
+    {
+      "name": "gru_wide64_regularized_fold3_artifact_state_scaler.npz",
+      "passed": true
+    },
+    {
+      "name": "gru_wide64_regularized_fold3_artifact_validation_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "gru_wide64_regularized_fold3_epoch_numbers",
+      "passed": true
+    },
+    {
+      "name": "gru_wide64_regularized_fold3_epoch1_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "gru_wide64_regularized_fold3_epoch2_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "gru_wide64_regularized_fold3_epoch3_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "gru_wide64_regularized_fold3_epoch4_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "gru_wide64_regularized_fold3_epoch5_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "gru_wide64_regularized_fold3_epoch6_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "gru_wide64_regularized_fold3_epoch7_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "gru_wide64_regularized_fold3_epoch8_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "gru_wide64_regularized_fold3_epoch9_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "gru_wide64_regularized_fold3_epoch_choice_train_accuracy",
+      "passed": true
+    },
+    {
+      "name": "gru_wide64_regularized_fold4_whole_demo_groups",
+      "passed": true
+    },
+    {
+      "name": "gru_wide64_regularized_fold4_history_matches_selection",
+      "passed": true
+    },
+    {
+      "name": "gru_wide64_regularized_fold4_prediction_keys",
+      "passed": true
+    },
+    {
+      "name": "gru_wide64_regularized_fold4_OOF_alignment",
+      "passed": true
+    },
+    {
+      "name": "gru_wide64_regularized_fold4_scaler_train_only",
+      "passed": true
+    },
+    {
+      "name": "gru_wide64_regularized_fold4_vocab_train_only",
+      "passed": true
+    },
+    {
+      "name": "gru_wide64_regularized_fold4_artifact_model.keras",
+      "passed": true
+    },
+    {
+      "name": "gru_wide64_regularized_fold4_artifact_tokenizer.json",
+      "passed": true
+    },
+    {
+      "name": "gru_wide64_regularized_fold4_artifact_state_scaler.npz",
+      "passed": true
+    },
+    {
+      "name": "gru_wide64_regularized_fold4_artifact_validation_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "gru_wide64_regularized_fold4_epoch_numbers",
+      "passed": true
+    },
+    {
+      "name": "gru_wide64_regularized_fold4_epoch1_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "gru_wide64_regularized_fold4_epoch2_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "gru_wide64_regularized_fold4_epoch3_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "gru_wide64_regularized_fold4_epoch4_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "gru_wide64_regularized_fold4_epoch5_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "gru_wide64_regularized_fold4_epoch6_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "gru_wide64_regularized_fold4_epoch7_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "gru_wide64_regularized_fold4_epoch8_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "gru_wide64_regularized_fold4_epoch9_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "gru_wide64_regularized_fold4_epoch_choice_train_accuracy",
+      "passed": true
+    },
+    {
+      "name": "gru_wide64_regularized_fold5_whole_demo_groups",
+      "passed": true
+    },
+    {
+      "name": "gru_wide64_regularized_fold5_history_matches_selection",
+      "passed": true
+    },
+    {
+      "name": "gru_wide64_regularized_fold5_prediction_keys",
+      "passed": true
+    },
+    {
+      "name": "gru_wide64_regularized_fold5_OOF_alignment",
+      "passed": true
+    },
+    {
+      "name": "gru_wide64_regularized_fold5_scaler_train_only",
+      "passed": true
+    },
+    {
+      "name": "gru_wide64_regularized_fold5_vocab_train_only",
+      "passed": true
+    },
+    {
+      "name": "gru_wide64_regularized_fold5_artifact_model.keras",
+      "passed": true
+    },
+    {
+      "name": "gru_wide64_regularized_fold5_artifact_tokenizer.json",
+      "passed": true
+    },
+    {
+      "name": "gru_wide64_regularized_fold5_artifact_state_scaler.npz",
+      "passed": true
+    },
+    {
+      "name": "gru_wide64_regularized_fold5_artifact_validation_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "gru_wide64_regularized_fold5_epoch_numbers",
+      "passed": true
+    },
+    {
+      "name": "gru_wide64_regularized_fold5_epoch1_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "gru_wide64_regularized_fold5_epoch2_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "gru_wide64_regularized_fold5_epoch3_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "gru_wide64_regularized_fold5_epoch4_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "gru_wide64_regularized_fold5_epoch5_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "gru_wide64_regularized_fold5_epoch6_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "gru_wide64_regularized_fold5_epoch7_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "gru_wide64_regularized_fold5_epoch8_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "gru_wide64_regularized_fold5_epoch_choice_train_accuracy",
+      "passed": true
+    },
+    {
+      "name": "event_gru_winner_accuracy_Brier_order",
+      "passed": true
+    },
+    {
+      "name": "event_gru_frozen_final_model.keras",
+      "passed": true
+    },
+    {
+      "name": "event_gru_frozen_final_state_scaler.npz",
+      "passed": true
+    },
+    {
+      "name": "event_gru_frozen_final_tokenizer.json",
+      "passed": true
+    },
+    {
+      "name": "event_gru_frozen_final_selection.json",
+      "passed": true
+    },
+    {
+      "name": "event_gru_frozen_final_protocol.json",
+      "passed": true
+    },
+    {
+      "name": "event_gru_frozen_final_validation_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "event_gru_frozen_final_training_result.json",
+      "passed": true
+    },
+    {
+      "name": "event_gru_final_epochs_from_selected_CV",
+      "passed": true
+    },
+    {
+      "name": "event_gru_report_has_selected_parameters",
+      "passed": true
+    },
+    {
+      "name": "final_GRU_parameters",
+      "passed": true
+    },
+    {
+      "name": "event_gru_monitoring9_keys",
+      "passed": true
+    },
+    {
+      "name": "event_gru_reloaded_probability_parity",
+      "passed": true
+    },
+    {
+      "name": "event_gru_monitoring9_scores",
+      "passed": true
+    },
+    {
+      "name": "mlp_plan_and_data_frozen",
+      "passed": true
+    },
+    {
+      "name": "mlp_only_training_selection",
+      "passed": true
+    },
+    {
+      "name": "mlp_exact_preregistered_candidates",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_standard_parameters_match_plan",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_standard_OOF_keys_labels",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_standard_OOF_unique_all_training_rows",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_standard_pooled_metrics",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_standard_five_folds",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_standard_fold1_whole_demo_groups",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_standard_fold1_history_matches_selection",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_standard_fold1_prediction_keys",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_standard_fold1_OOF_alignment",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_standard_fold1_scaler_train_only",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_standard_fold1_epoch_numbers",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_standard_fold1_epoch1_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_standard_fold1_epoch2_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_standard_fold1_epoch3_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_standard_fold1_epoch4_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_standard_fold1_epoch5_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_standard_fold1_epoch6_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_standard_fold1_epoch7_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_standard_fold1_epoch8_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_standard_fold1_epoch9_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_standard_fold1_epoch_choice_train_accuracy",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_standard_fold2_whole_demo_groups",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_standard_fold2_history_matches_selection",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_standard_fold2_prediction_keys",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_standard_fold2_OOF_alignment",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_standard_fold2_scaler_train_only",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_standard_fold2_epoch_numbers",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_standard_fold2_epoch1_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_standard_fold2_epoch2_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_standard_fold2_epoch3_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_standard_fold2_epoch4_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_standard_fold2_epoch5_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_standard_fold2_epoch6_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_standard_fold2_epoch7_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_standard_fold2_epoch8_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_standard_fold2_epoch9_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_standard_fold2_epoch10_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_standard_fold2_epoch11_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_standard_fold2_epoch12_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_standard_fold2_epoch_choice_train_accuracy",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_standard_fold3_whole_demo_groups",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_standard_fold3_history_matches_selection",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_standard_fold3_prediction_keys",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_standard_fold3_OOF_alignment",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_standard_fold3_scaler_train_only",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_standard_fold3_epoch_numbers",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_standard_fold3_epoch1_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_standard_fold3_epoch2_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_standard_fold3_epoch3_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_standard_fold3_epoch4_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_standard_fold3_epoch5_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_standard_fold3_epoch6_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_standard_fold3_epoch_choice_train_accuracy",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_standard_fold4_whole_demo_groups",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_standard_fold4_history_matches_selection",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_standard_fold4_prediction_keys",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_standard_fold4_OOF_alignment",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_standard_fold4_scaler_train_only",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_standard_fold4_epoch_numbers",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_standard_fold4_epoch1_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_standard_fold4_epoch2_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_standard_fold4_epoch3_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_standard_fold4_epoch4_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_standard_fold4_epoch5_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_standard_fold4_epoch6_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_standard_fold4_epoch7_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_standard_fold4_epoch8_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_standard_fold4_epoch9_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_standard_fold4_epoch10_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_standard_fold4_epoch11_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_standard_fold4_epoch12_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_standard_fold4_epoch13_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_standard_fold4_epoch14_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_standard_fold4_epoch15_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_standard_fold4_epoch_choice_train_accuracy",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_standard_fold5_whole_demo_groups",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_standard_fold5_history_matches_selection",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_standard_fold5_prediction_keys",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_standard_fold5_OOF_alignment",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_standard_fold5_scaler_train_only",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_standard_fold5_epoch_numbers",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_standard_fold5_epoch1_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_standard_fold5_epoch2_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_standard_fold5_epoch3_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_standard_fold5_epoch4_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_standard_fold5_epoch5_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_standard_fold5_epoch6_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_standard_fold5_epoch7_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_standard_fold5_epoch8_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_standard_fold5_epoch_choice_train_accuracy",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_standard_parameters_match_plan",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_standard_OOF_keys_labels",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_standard_OOF_unique_all_training_rows",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_standard_pooled_metrics",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_standard_five_folds",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_standard_fold1_whole_demo_groups",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_standard_fold1_history_matches_selection",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_standard_fold1_prediction_keys",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_standard_fold1_OOF_alignment",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_standard_fold1_scaler_train_only",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_standard_fold1_epoch_numbers",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_standard_fold1_epoch1_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_standard_fold1_epoch2_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_standard_fold1_epoch3_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_standard_fold1_epoch4_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_standard_fold1_epoch5_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_standard_fold1_epoch6_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_standard_fold1_epoch7_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_standard_fold1_epoch8_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_standard_fold1_epoch9_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_standard_fold1_epoch10_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_standard_fold1_epoch11_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_standard_fold1_epoch12_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_standard_fold1_epoch_choice_train_accuracy",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_standard_fold2_whole_demo_groups",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_standard_fold2_history_matches_selection",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_standard_fold2_prediction_keys",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_standard_fold2_OOF_alignment",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_standard_fold2_scaler_train_only",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_standard_fold2_epoch_numbers",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_standard_fold2_epoch1_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_standard_fold2_epoch2_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_standard_fold2_epoch3_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_standard_fold2_epoch4_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_standard_fold2_epoch5_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_standard_fold2_epoch6_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_standard_fold2_epoch7_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_standard_fold2_epoch8_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_standard_fold2_epoch_choice_train_accuracy",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_standard_fold3_whole_demo_groups",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_standard_fold3_history_matches_selection",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_standard_fold3_prediction_keys",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_standard_fold3_OOF_alignment",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_standard_fold3_scaler_train_only",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_standard_fold3_epoch_numbers",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_standard_fold3_epoch1_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_standard_fold3_epoch2_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_standard_fold3_epoch3_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_standard_fold3_epoch4_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_standard_fold3_epoch5_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_standard_fold3_epoch6_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_standard_fold3_epoch7_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_standard_fold3_epoch8_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_standard_fold3_epoch9_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_standard_fold3_epoch10_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_standard_fold3_epoch11_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_standard_fold3_epoch_choice_train_accuracy",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_standard_fold4_whole_demo_groups",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_standard_fold4_history_matches_selection",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_standard_fold4_prediction_keys",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_standard_fold4_OOF_alignment",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_standard_fold4_scaler_train_only",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_standard_fold4_epoch_numbers",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_standard_fold4_epoch1_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_standard_fold4_epoch2_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_standard_fold4_epoch3_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_standard_fold4_epoch4_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_standard_fold4_epoch5_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_standard_fold4_epoch6_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_standard_fold4_epoch7_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_standard_fold4_epoch8_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_standard_fold4_epoch9_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_standard_fold4_epoch10_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_standard_fold4_epoch_choice_train_accuracy",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_standard_fold5_whole_demo_groups",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_standard_fold5_history_matches_selection",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_standard_fold5_prediction_keys",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_standard_fold5_OOF_alignment",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_standard_fold5_scaler_train_only",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_standard_fold5_epoch_numbers",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_standard_fold5_epoch1_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_standard_fold5_epoch2_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_standard_fold5_epoch3_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_standard_fold5_epoch4_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_standard_fold5_epoch5_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_standard_fold5_epoch6_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_standard_fold5_epoch7_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_standard_fold5_epoch8_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_standard_fold5_epoch_choice_train_accuracy",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_standard_parameters_match_plan",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_standard_OOF_keys_labels",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_standard_OOF_unique_all_training_rows",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_standard_pooled_metrics",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_standard_five_folds",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_standard_fold1_whole_demo_groups",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_standard_fold1_history_matches_selection",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_standard_fold1_prediction_keys",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_standard_fold1_OOF_alignment",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_standard_fold1_scaler_train_only",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_standard_fold1_epoch_numbers",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_standard_fold1_epoch1_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_standard_fold1_epoch2_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_standard_fold1_epoch3_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_standard_fold1_epoch4_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_standard_fold1_epoch5_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_standard_fold1_epoch6_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_standard_fold1_epoch7_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_standard_fold1_epoch_choice_train_accuracy",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_standard_fold2_whole_demo_groups",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_standard_fold2_history_matches_selection",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_standard_fold2_prediction_keys",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_standard_fold2_OOF_alignment",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_standard_fold2_scaler_train_only",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_standard_fold2_epoch_numbers",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_standard_fold2_epoch1_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_standard_fold2_epoch2_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_standard_fold2_epoch3_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_standard_fold2_epoch4_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_standard_fold2_epoch5_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_standard_fold2_epoch6_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_standard_fold2_epoch_choice_train_accuracy",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_standard_fold3_whole_demo_groups",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_standard_fold3_history_matches_selection",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_standard_fold3_prediction_keys",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_standard_fold3_OOF_alignment",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_standard_fold3_scaler_train_only",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_standard_fold3_epoch_numbers",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_standard_fold3_epoch1_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_standard_fold3_epoch2_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_standard_fold3_epoch3_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_standard_fold3_epoch4_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_standard_fold3_epoch5_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_standard_fold3_epoch6_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_standard_fold3_epoch7_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_standard_fold3_epoch8_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_standard_fold3_epoch_choice_train_accuracy",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_standard_fold4_whole_demo_groups",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_standard_fold4_history_matches_selection",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_standard_fold4_prediction_keys",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_standard_fold4_OOF_alignment",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_standard_fold4_scaler_train_only",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_standard_fold4_epoch_numbers",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_standard_fold4_epoch1_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_standard_fold4_epoch2_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_standard_fold4_epoch3_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_standard_fold4_epoch4_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_standard_fold4_epoch5_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_standard_fold4_epoch6_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_standard_fold4_epoch7_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_standard_fold4_epoch_choice_train_accuracy",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_standard_fold5_whole_demo_groups",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_standard_fold5_history_matches_selection",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_standard_fold5_prediction_keys",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_standard_fold5_OOF_alignment",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_standard_fold5_scaler_train_only",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_standard_fold5_epoch_numbers",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_standard_fold5_epoch1_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_standard_fold5_epoch2_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_standard_fold5_epoch3_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_standard_fold5_epoch4_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_standard_fold5_epoch5_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_standard_fold5_epoch6_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_standard_fold5_epoch_choice_train_accuracy",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_regularized_parameters_match_plan",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_regularized_OOF_keys_labels",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_regularized_OOF_unique_all_training_rows",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_regularized_pooled_metrics",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_regularized_five_folds",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_regularized_fold1_whole_demo_groups",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_regularized_fold1_history_matches_selection",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_regularized_fold1_prediction_keys",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_regularized_fold1_OOF_alignment",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_regularized_fold1_scaler_train_only",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_regularized_fold1_epoch_numbers",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_regularized_fold1_epoch1_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_regularized_fold1_epoch2_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_regularized_fold1_epoch3_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_regularized_fold1_epoch4_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_regularized_fold1_epoch5_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_regularized_fold1_epoch6_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_regularized_fold1_epoch7_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_regularized_fold1_epoch8_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_regularized_fold1_epoch9_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_regularized_fold1_epoch10_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_regularized_fold1_epoch11_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_regularized_fold1_epoch12_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_regularized_fold1_epoch13_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_regularized_fold1_epoch14_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_regularized_fold1_epoch15_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_regularized_fold1_epoch16_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_regularized_fold1_epoch17_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_regularized_fold1_epoch_choice_train_accuracy",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_regularized_fold2_whole_demo_groups",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_regularized_fold2_history_matches_selection",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_regularized_fold2_prediction_keys",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_regularized_fold2_OOF_alignment",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_regularized_fold2_scaler_train_only",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_regularized_fold2_epoch_numbers",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_regularized_fold2_epoch1_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_regularized_fold2_epoch2_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_regularized_fold2_epoch3_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_regularized_fold2_epoch4_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_regularized_fold2_epoch5_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_regularized_fold2_epoch6_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_regularized_fold2_epoch7_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_regularized_fold2_epoch8_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_regularized_fold2_epoch9_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_regularized_fold2_epoch10_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_regularized_fold2_epoch11_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_regularized_fold2_epoch12_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_regularized_fold2_epoch13_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_regularized_fold2_epoch14_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_regularized_fold2_epoch15_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_regularized_fold2_epoch16_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_regularized_fold2_epoch17_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_regularized_fold2_epoch18_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_regularized_fold2_epoch19_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_regularized_fold2_epoch20_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_regularized_fold2_epoch21_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_regularized_fold2_epoch22_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_regularized_fold2_epoch23_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_regularized_fold2_epoch24_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_regularized_fold2_epoch25_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_regularized_fold2_epoch26_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_regularized_fold2_epoch_choice_train_accuracy",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_regularized_fold3_whole_demo_groups",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_regularized_fold3_history_matches_selection",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_regularized_fold3_prediction_keys",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_regularized_fold3_OOF_alignment",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_regularized_fold3_scaler_train_only",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_regularized_fold3_epoch_numbers",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_regularized_fold3_epoch1_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_regularized_fold3_epoch2_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_regularized_fold3_epoch3_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_regularized_fold3_epoch4_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_regularized_fold3_epoch5_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_regularized_fold3_epoch6_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_regularized_fold3_epoch7_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_regularized_fold3_epoch8_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_regularized_fold3_epoch9_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_regularized_fold3_epoch_choice_train_accuracy",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_regularized_fold4_whole_demo_groups",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_regularized_fold4_history_matches_selection",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_regularized_fold4_prediction_keys",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_regularized_fold4_OOF_alignment",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_regularized_fold4_scaler_train_only",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_regularized_fold4_epoch_numbers",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_regularized_fold4_epoch1_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_regularized_fold4_epoch2_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_regularized_fold4_epoch3_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_regularized_fold4_epoch4_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_regularized_fold4_epoch5_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_regularized_fold4_epoch6_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_regularized_fold4_epoch7_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_regularized_fold4_epoch8_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_regularized_fold4_epoch9_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_regularized_fold4_epoch10_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_regularized_fold4_epoch11_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_regularized_fold4_epoch12_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_regularized_fold4_epoch13_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_regularized_fold4_epoch14_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_regularized_fold4_epoch15_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_regularized_fold4_epoch16_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_regularized_fold4_epoch_choice_train_accuracy",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_regularized_fold5_whole_demo_groups",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_regularized_fold5_history_matches_selection",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_regularized_fold5_prediction_keys",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_regularized_fold5_OOF_alignment",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_regularized_fold5_scaler_train_only",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_regularized_fold5_epoch_numbers",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_regularized_fold5_epoch1_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_regularized_fold5_epoch2_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_regularized_fold5_epoch3_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_regularized_fold5_epoch4_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_regularized_fold5_epoch5_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_regularized_fold5_epoch6_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_regularized_fold5_epoch7_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_regularized_fold5_epoch8_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_regularized_fold5_epoch9_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_regularized_fold5_epoch10_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_32_regularized_fold5_epoch_choice_train_accuracy",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_regularized_parameters_match_plan",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_regularized_OOF_keys_labels",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_regularized_OOF_unique_all_training_rows",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_regularized_pooled_metrics",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_regularized_five_folds",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_regularized_fold1_whole_demo_groups",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_regularized_fold1_history_matches_selection",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_regularized_fold1_prediction_keys",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_regularized_fold1_OOF_alignment",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_regularized_fold1_scaler_train_only",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_regularized_fold1_epoch_numbers",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_regularized_fold1_epoch1_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_regularized_fold1_epoch2_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_regularized_fold1_epoch3_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_regularized_fold1_epoch4_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_regularized_fold1_epoch5_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_regularized_fold1_epoch6_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_regularized_fold1_epoch7_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_regularized_fold1_epoch8_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_regularized_fold1_epoch9_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_regularized_fold1_epoch10_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_regularized_fold1_epoch11_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_regularized_fold1_epoch12_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_regularized_fold1_epoch13_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_regularized_fold1_epoch14_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_regularized_fold1_epoch_choice_train_accuracy",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_regularized_fold2_whole_demo_groups",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_regularized_fold2_history_matches_selection",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_regularized_fold2_prediction_keys",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_regularized_fold2_OOF_alignment",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_regularized_fold2_scaler_train_only",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_regularized_fold2_epoch_numbers",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_regularized_fold2_epoch1_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_regularized_fold2_epoch2_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_regularized_fold2_epoch3_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_regularized_fold2_epoch4_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_regularized_fold2_epoch5_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_regularized_fold2_epoch6_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_regularized_fold2_epoch7_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_regularized_fold2_epoch8_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_regularized_fold2_epoch9_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_regularized_fold2_epoch10_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_regularized_fold2_epoch11_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_regularized_fold2_epoch12_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_regularized_fold2_epoch13_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_regularized_fold2_epoch14_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_regularized_fold2_epoch15_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_regularized_fold2_epoch16_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_regularized_fold2_epoch17_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_regularized_fold2_epoch18_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_regularized_fold2_epoch19_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_regularized_fold2_epoch20_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_regularized_fold2_epoch21_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_regularized_fold2_epoch_choice_train_accuracy",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_regularized_fold3_whole_demo_groups",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_regularized_fold3_history_matches_selection",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_regularized_fold3_prediction_keys",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_regularized_fold3_OOF_alignment",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_regularized_fold3_scaler_train_only",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_regularized_fold3_epoch_numbers",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_regularized_fold3_epoch1_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_regularized_fold3_epoch2_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_regularized_fold3_epoch3_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_regularized_fold3_epoch4_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_regularized_fold3_epoch5_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_regularized_fold3_epoch6_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_regularized_fold3_epoch7_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_regularized_fold3_epoch8_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_regularized_fold3_epoch9_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_regularized_fold3_epoch10_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_regularized_fold3_epoch11_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_regularized_fold3_epoch12_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_regularized_fold3_epoch13_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_regularized_fold3_epoch14_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_regularized_fold3_epoch15_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_regularized_fold3_epoch_choice_train_accuracy",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_regularized_fold4_whole_demo_groups",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_regularized_fold4_history_matches_selection",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_regularized_fold4_prediction_keys",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_regularized_fold4_OOF_alignment",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_regularized_fold4_scaler_train_only",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_regularized_fold4_epoch_numbers",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_regularized_fold4_epoch1_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_regularized_fold4_epoch2_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_regularized_fold4_epoch3_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_regularized_fold4_epoch4_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_regularized_fold4_epoch5_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_regularized_fold4_epoch6_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_regularized_fold4_epoch_choice_train_accuracy",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_regularized_fold5_whole_demo_groups",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_regularized_fold5_history_matches_selection",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_regularized_fold5_prediction_keys",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_regularized_fold5_OOF_alignment",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_regularized_fold5_scaler_train_only",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_regularized_fold5_epoch_numbers",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_regularized_fold5_epoch1_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_regularized_fold5_epoch2_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_regularized_fold5_epoch3_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_regularized_fold5_epoch4_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_regularized_fold5_epoch5_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_regularized_fold5_epoch6_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_regularized_fold5_epoch7_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_regularized_fold5_epoch8_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_64_32_regularized_fold5_epoch_choice_train_accuracy",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_regularized_parameters_match_plan",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_regularized_OOF_keys_labels",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_regularized_OOF_unique_all_training_rows",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_regularized_pooled_metrics",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_regularized_five_folds",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_regularized_fold1_whole_demo_groups",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_regularized_fold1_history_matches_selection",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_regularized_fold1_prediction_keys",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_regularized_fold1_OOF_alignment",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_regularized_fold1_scaler_train_only",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_regularized_fold1_epoch_numbers",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_regularized_fold1_epoch1_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_regularized_fold1_epoch2_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_regularized_fold1_epoch3_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_regularized_fold1_epoch4_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_regularized_fold1_epoch5_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_regularized_fold1_epoch6_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_regularized_fold1_epoch7_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_regularized_fold1_epoch8_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_regularized_fold1_epoch9_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_regularized_fold1_epoch10_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_regularized_fold1_epoch11_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_regularized_fold1_epoch_choice_train_accuracy",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_regularized_fold2_whole_demo_groups",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_regularized_fold2_history_matches_selection",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_regularized_fold2_prediction_keys",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_regularized_fold2_OOF_alignment",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_regularized_fold2_scaler_train_only",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_regularized_fold2_epoch_numbers",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_regularized_fold2_epoch1_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_regularized_fold2_epoch2_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_regularized_fold2_epoch3_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_regularized_fold2_epoch4_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_regularized_fold2_epoch5_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_regularized_fold2_epoch6_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_regularized_fold2_epoch7_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_regularized_fold2_epoch8_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_regularized_fold2_epoch9_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_regularized_fold2_epoch10_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_regularized_fold2_epoch11_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_regularized_fold2_epoch12_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_regularized_fold2_epoch_choice_train_accuracy",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_regularized_fold3_whole_demo_groups",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_regularized_fold3_history_matches_selection",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_regularized_fold3_prediction_keys",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_regularized_fold3_OOF_alignment",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_regularized_fold3_scaler_train_only",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_regularized_fold3_epoch_numbers",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_regularized_fold3_epoch1_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_regularized_fold3_epoch2_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_regularized_fold3_epoch3_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_regularized_fold3_epoch4_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_regularized_fold3_epoch5_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_regularized_fold3_epoch6_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_regularized_fold3_epoch7_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_regularized_fold3_epoch8_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_regularized_fold3_epoch9_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_regularized_fold3_epoch_choice_train_accuracy",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_regularized_fold4_whole_demo_groups",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_regularized_fold4_history_matches_selection",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_regularized_fold4_prediction_keys",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_regularized_fold4_OOF_alignment",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_regularized_fold4_scaler_train_only",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_regularized_fold4_epoch_numbers",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_regularized_fold4_epoch1_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_regularized_fold4_epoch2_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_regularized_fold4_epoch3_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_regularized_fold4_epoch4_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_regularized_fold4_epoch5_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_regularized_fold4_epoch6_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_regularized_fold4_epoch7_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_regularized_fold4_epoch8_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_regularized_fold4_epoch9_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_regularized_fold4_epoch10_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_regularized_fold4_epoch11_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_regularized_fold4_epoch12_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_regularized_fold4_epoch13_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_regularized_fold4_epoch14_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_regularized_fold4_epoch15_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_regularized_fold4_epoch16_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_regularized_fold4_epoch17_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_regularized_fold4_epoch18_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_regularized_fold4_epoch19_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_regularized_fold4_epoch20_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_regularized_fold4_epoch21_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_regularized_fold4_epoch22_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_regularized_fold4_epoch23_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_regularized_fold4_epoch_choice_train_accuracy",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_regularized_fold5_whole_demo_groups",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_regularized_fold5_history_matches_selection",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_regularized_fold5_prediction_keys",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_regularized_fold5_OOF_alignment",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_regularized_fold5_scaler_train_only",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_regularized_fold5_epoch_numbers",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_regularized_fold5_epoch1_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_regularized_fold5_epoch2_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_regularized_fold5_epoch3_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_regularized_fold5_epoch4_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_regularized_fold5_epoch5_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_regularized_fold5_epoch6_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_regularized_fold5_epoch7_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_regularized_fold5_epoch8_before_early_stop",
+      "passed": true
+    },
+    {
+      "name": "mlp_128_64_regularized_fold5_epoch_choice_train_accuracy",
+      "passed": true
+    },
+    {
+      "name": "mlp_winner_accuracy_Brier_order",
+      "passed": true
+    },
+    {
+      "name": "mlp_frozen_final_model.keras",
+      "passed": true
+    },
+    {
+      "name": "mlp_frozen_final_state_scaler.npz",
+      "passed": true
+    },
+    {
+      "name": "mlp_frozen_final_feature_schema.json",
+      "passed": true
+    },
+    {
+      "name": "mlp_frozen_final_selection.json",
+      "passed": true
+    },
+    {
+      "name": "mlp_frozen_final_protocol.json",
+      "passed": true
+    },
+    {
+      "name": "mlp_frozen_final_validation_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "mlp_final_epochs_from_selected_CV",
+      "passed": true
+    },
+    {
+      "name": "mlp_report_has_selected_parameters",
+      "passed": true
+    },
+    {
+      "name": "final_MLP_parameters",
+      "passed": true
+    },
+    {
+      "name": "mlp_monitoring9_keys",
+      "passed": true
+    },
+    {
+      "name": "mlp_reloaded_probability_parity",
+      "passed": true
+    },
+    {
+      "name": "mlp_monitoring9_scores",
+      "passed": true
+    },
+    {
+      "name": "all_three_frozen_before_any_monitoring",
+      "passed": true
+    },
+    {
+      "name": "monitoring_freeze_data/position_dataset_70/tactical/tuning/classic/position_model.joblib",
+      "passed": true
+    },
+    {
+      "name": "monitoring_freeze_data/position_dataset_70/tactical/tuning/classic/selection.json",
+      "passed": true
+    },
+    {
+      "name": "monitoring_freeze_data/position_dataset_70/tactical/tuning/classic/protocol.json",
+      "passed": true
+    },
+    {
+      "name": "monitoring_freeze_data/position_dataset_70/tactical/tuning/classic/validation_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "monitoring_freeze_data/position_dataset_70/tactical/tuning/classic/training_complete.json",
+      "passed": true
+    },
+    {
+      "name": "monitoring_freeze_data/position_dataset_70/tactical/classic/position_model_metrics.json",
+      "passed": true
+    },
+    {
+      "name": "monitoring_freeze_data/position_dataset_70/tactical/classic/test_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "monitoring_freeze_data/position_dataset_70/tactical/monitoring_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "monitoring_freeze_data/position_dataset_70/tactical/monitoring_evaluation.json",
+      "passed": true
+    },
+    {
+      "name": "monitoring_freeze_data/position_dataset_70/tactical/tuning/event_gru/model.keras",
+      "passed": true
+    },
+    {
+      "name": "monitoring_freeze_data/position_dataset_70/tactical/tuning/event_gru/state_scaler.npz",
+      "passed": true
+    },
+    {
+      "name": "monitoring_freeze_data/position_dataset_70/tactical/tuning/event_gru/tokenizer.json",
+      "passed": true
+    },
+    {
+      "name": "monitoring_freeze_data/position_dataset_70/tactical/tuning/event_gru/selection.json",
+      "passed": true
+    },
+    {
+      "name": "monitoring_freeze_data/position_dataset_70/tactical/tuning/event_gru/protocol.json",
+      "passed": true
+    },
+    {
+      "name": "monitoring_freeze_data/position_dataset_70/tactical/tuning/event_gru/validation_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "monitoring_freeze_data/position_dataset_70/tactical/tuning/event_gru/training_result.json",
+      "passed": true
+    },
+    {
+      "name": "monitoring_freeze_data/position_dataset_70/tactical/tuning/event_gru/training_complete.json",
+      "passed": true
+    },
+    {
+      "name": "monitoring_freeze_data/position_dataset_70/tactical/event_gru/metrics.json",
+      "passed": true
+    },
+    {
+      "name": "monitoring_freeze_data/position_dataset_70/tactical/event_gru/test_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "monitoring_freeze_data/position_dataset_70/tactical/tuning/mlp/model.keras",
+      "passed": true
+    },
+    {
+      "name": "monitoring_freeze_data/position_dataset_70/tactical/tuning/mlp/state_scaler.npz",
+      "passed": true
+    },
+    {
+      "name": "monitoring_freeze_data/position_dataset_70/tactical/tuning/mlp/feature_schema.json",
+      "passed": true
+    },
+    {
+      "name": "monitoring_freeze_data/position_dataset_70/tactical/tuning/mlp/selection.json",
+      "passed": true
+    },
+    {
+      "name": "monitoring_freeze_data/position_dataset_70/tactical/tuning/mlp/protocol.json",
+      "passed": true
+    },
+    {
+      "name": "monitoring_freeze_data/position_dataset_70/tactical/tuning/mlp/validation_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "monitoring_freeze_data/position_dataset_70/tactical/tuning/mlp/training_complete.json",
+      "passed": true
+    },
+    {
+      "name": "monitoring_freeze_data/position_dataset_70/tactical/mlp/metrics.json",
+      "passed": true
+    },
+    {
+      "name": "monitoring_freeze_data/position_dataset_70/tactical/mlp/test_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "monitoring_freeze_data/position_dataset_70/tactical/feature_manifest.json",
+      "passed": true
+    },
+    {
+      "name": "monitoring_freeze_mirage_zones.json",
+      "passed": true
+    },
+    {
+      "name": "monitoring_freeze_data/position_dataset_70/equipment/holdout_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "monitoring_freeze_data/position_dataset_70/equipment/holdout_evaluation.json",
+      "passed": true
+    },
+    {
+      "name": "monitoring_freeze_data/position_dataset_70/equipment/classic/position_model.joblib",
+      "passed": true
+    },
+    {
+      "name": "monitoring_freeze_data/position_dataset_70/equipment/classic/position_model_metrics.json",
+      "passed": true
+    },
+    {
+      "name": "monitoring_freeze_data/position_dataset_70/equipment/event_gru/model.keras",
+      "passed": true
+    },
+    {
+      "name": "monitoring_freeze_data/position_dataset_70/equipment/event_gru/tokenizer.json",
+      "passed": true
+    },
+    {
+      "name": "monitoring_freeze_data/position_dataset_70/equipment/event_gru/state_scaler.npz",
+      "passed": true
+    },
+    {
+      "name": "monitoring_freeze_data/position_dataset_70/equipment/event_gru/metrics.json",
+      "passed": true
+    },
+    {
+      "name": "monitoring_freeze_data/position_dataset_70/equipment/event_gru/protocol.json",
+      "passed": true
+    },
+    {
+      "name": "monitoring_freeze_data/position_dataset_70/equipment/event_gru/validation_selection.json",
+      "passed": true
+    },
+    {
+      "name": "monitoring_freeze_data/position_dataset_70/equipment/mlp/model.keras",
+      "passed": true
+    },
+    {
+      "name": "monitoring_freeze_data/position_dataset_70/equipment/mlp/state_scaler.npz",
+      "passed": true
+    },
+    {
+      "name": "monitoring_freeze_data/position_dataset_70/equipment/mlp/feature_schema.json",
+      "passed": true
+    },
+    {
+      "name": "monitoring_freeze_data/position_dataset_70/equipment/mlp/metrics.json",
+      "passed": true
+    },
+    {
+      "name": "monitoring_freeze_data/position_dataset_70/equipment/mlp/protocol.json",
+      "passed": true
+    },
+    {
+      "name": "monitoring_freeze_data/position_dataset_70/equipment/mlp/validation_selection.json",
+      "passed": true
+    },
+    {
+      "name": "monitoring_freeze_data/position_dataset_70/tactical/classic/position_model.joblib",
+      "passed": true
+    },
+    {
+      "name": "monitoring_freeze_data/position_dataset_70/tactical/event_gru/model.keras",
+      "passed": true
+    },
+    {
+      "name": "monitoring_freeze_data/position_dataset_70/tactical/event_gru/tokenizer.json",
+      "passed": true
+    },
+    {
+      "name": "monitoring_freeze_data/position_dataset_70/tactical/event_gru/state_scaler.npz",
+      "passed": true
+    },
+    {
+      "name": "monitoring_freeze_data/position_dataset_70/tactical/event_gru/protocol.json",
+      "passed": true
+    },
+    {
+      "name": "monitoring_freeze_data/position_dataset_70/tactical/event_gru/validation_selection.json",
+      "passed": true
+    },
+    {
+      "name": "monitoring_freeze_data/position_dataset_70/tactical/mlp/model.keras",
+      "passed": true
+    },
+    {
+      "name": "monitoring_freeze_data/position_dataset_70/tactical/mlp/state_scaler.npz",
+      "passed": true
+    },
+    {
+      "name": "monitoring_freeze_data/position_dataset_70/tactical/mlp/feature_schema.json",
+      "passed": true
+    },
+    {
+      "name": "monitoring_freeze_data/position_dataset_70/tactical/mlp/protocol.json",
+      "passed": true
+    },
+    {
+      "name": "monitoring_freeze_data/position_dataset_70/tactical/mlp/validation_selection.json",
+      "passed": true
+    },
+    {
+      "name": "monitoring_freeze_data/position_dataset_70/tactical/classic/protocol.json",
+      "passed": true
+    },
+    {
+      "name": "reused_monitoring_not_fresh",
+      "passed": true
+    },
+    {
+      "name": "monitoring9_keys_baseline/classic",
+      "passed": true
+    },
+    {
+      "name": "monitoring9_metrics_baseline/classic",
+      "passed": true
+    },
+    {
+      "name": "monitoring9_keys_tuned/classic",
+      "passed": true
+    },
+    {
+      "name": "monitoring9_metrics_tuned/classic",
+      "passed": true
+    },
+    {
+      "name": "monitoring9_keys_baseline/gru",
+      "passed": true
+    },
+    {
+      "name": "monitoring9_metrics_baseline/gru",
+      "passed": true
+    },
+    {
+      "name": "monitoring9_keys_tuned/gru",
+      "passed": true
+    },
+    {
+      "name": "monitoring9_metrics_tuned/gru",
+      "passed": true
+    },
+    {
+      "name": "monitoring9_keys_baseline/mlp",
+      "passed": true
+    },
+    {
+      "name": "monitoring9_metrics_baseline/mlp",
+      "passed": true
+    },
+    {
+      "name": "monitoring9_keys_tuned/mlp",
+      "passed": true
+    },
+    {
+      "name": "monitoring9_metrics_tuned/mlp",
+      "passed": true
+    },
+    {
+      "name": "reused5_keys_baseline/classic",
+      "passed": true
+    },
+    {
+      "name": "reused5_metrics_baseline/classic",
+      "passed": true
+    },
+    {
+      "name": "reused5_keys_tuned/classic",
+      "passed": true
+    },
+    {
+      "name": "reused5_metrics_tuned/classic",
+      "passed": true
+    },
+    {
+      "name": "reused5_keys_baseline/gru",
+      "passed": true
+    },
+    {
+      "name": "reused5_metrics_baseline/gru",
+      "passed": true
+    },
+    {
+      "name": "reused5_keys_tuned/gru",
+      "passed": true
+    },
+    {
+      "name": "reused5_metrics_tuned/gru",
+      "passed": true
+    },
+    {
+      "name": "reused5_keys_baseline/mlp",
+      "passed": true
+    },
+    {
+      "name": "reused5_metrics_baseline/mlp",
+      "passed": true
+    },
+    {
+      "name": "reused5_keys_tuned/mlp",
+      "passed": true
+    },
+    {
+      "name": "reused5_metrics_tuned/mlp",
+      "passed": true
+    }
+  ]
+}
