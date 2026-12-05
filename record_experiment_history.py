@@ -25,10 +25,11 @@ def run_identity(run):
     return hashlib.sha256(json.dumps(values, sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:16]
 
 
-def make_run(path, label, accuracy_digits, brier_digits, commit=None, include_source_hash=False):
+def make_run(path, label, accuracy_digits, brier_digits, commit=None, include_source_hash=False,
+             variant="С позициями"):
     raw = path.read_bytes()
     report = json.loads(raw)
-    result = report["models"]["С позициями"]
+    result = report["models"][variant]
     run = {
         "label": label,
         "dataset_demos": report["train_demos"] + report["test_demos"],
@@ -41,6 +42,8 @@ def make_run(path, label, accuracy_digits, brier_digits, commit=None, include_so
     }
     if include_source_hash:
         run["source_sha256"] = hashlib.sha256(raw).hexdigest()
+    if variant != "С позициями":
+        run["variant"] = variant
     run["id"] = run_identity(run)
     return run
 
@@ -62,12 +65,12 @@ def exact_source_commit(path):
 
 def plot_history(report):
     runs = report["runs"]
-    labels = [f"Этап {i + 1}: {r['dataset_demos']} демо\nТестовых демо: {r['test_demos']}"
+    labels = [f"{'GRU' if 'GRU' in r['algorithm'] else f'Этап {i + 1}'}: {r['dataset_demos']} демо\nТестовых демо: {r['test_demos']}"
               for i, r in enumerate(runs)]
     colors = ["#9AA8B6"] * (len(runs) - 1) + ["#336B87"]
-    fig, axes = plt.subplots(1, 2, figsize=(11, 5))
+    fig, axes = plt.subplots(1, 2, figsize=(max(11, 3.4 * len(runs)), 5))
     fig.suptitle("История результатов проекта", fontsize=17, fontweight="bold", y=.98)
-    fig.text(.5, .88, "Сохранены исходные результаты каждого этапа · модель с позициями", ha="center", fontsize=10)
+    fig.text(.5, .88, "Сохранены исходные результаты каждого этапа · сравнение подходов", ha="center", fontsize=10)
     for ax, field, title in zip(axes, ("accuracy", "brier"), ("Accuracy ↑", "Brier ↓")):
         values = [100 * r[field] if field == "accuracy" else r[field] for r in runs]
         texts = [f"{value:.{r['accuracy_digits']}f}%" if field == "accuracy"
@@ -91,6 +94,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--metrics", type=Path, default=CURRENT)
     parser.add_argument("--label", default="После расширения")
+    parser.add_argument("--variant", default="С позициями",
+                        help="Ключ модели в models полного отчёта")
     args = parser.parse_args()
     metrics_path = args.metrics.resolve()
     if not metrics_path.is_relative_to(ROOT):
@@ -108,7 +113,8 @@ def main():
                   "note": "Original published metrics; changes in test sets, preprocessing and weights prevent causal attribution to dataset size.",
                   "runs": [original]}
     current = make_run(metrics_path, args.label, 2, 4,
-                       exact_source_commit(metrics_path), include_source_hash=True)
+                       exact_source_commit(metrics_path), include_source_hash=True,
+                       variant=args.variant)
     if current["id"] not in {run["id"] for run in report["runs"]}:
         report["runs"].append(current)
     REPORT.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")

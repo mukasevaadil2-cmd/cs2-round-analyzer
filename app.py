@@ -12,6 +12,10 @@ import streamlit.components.v1 as components
 
 from predict_replay import predict_replay
 from dataset_progress_view import render_dataset_progress
+from event_gru_view import read_gru_report, render_event_gru_comparison, render_event_round_log
+from event_replay import (GRU_MODEL_KEY, EventReplayUnavailable, artifact_folder,
+                          artifact_revision, artifacts_ready, predict_event_match,
+                          replay_model_metrics, source_metadata)
 
 
 folder = Path(__file__).resolve().parent
@@ -46,17 +50,31 @@ for source in [sample_root, replay_root, *sorted(replay_root.glob("*/"))]:
 
 
 @st.cache_data(show_spinner="Считаем прогнозы по раундам...")
-def load_match(replay_dir, index_updated, model_updated, model_file):
+def load_match(replay_dir, index_updated, model_updated, model_file, event_revision=()):
     replay_folder = Path(replay_dir)
     index_file = replay_folder / "index.json"
     index = json.loads(index_file.read_text(encoding="utf-8"))
-    bundle = joblib.load(folder / model_file)
+    bundle = None if model_file == GRU_MODEL_KEY else joblib.load(folder / model_file)
     replays = {}
     for item in index["rounds"]:
         replay = json.loads((replay_folder / item["file"]).read_text(encoding="utf-8"))
-        replays[item["round"]] = predict_replay(replay, bundle)
-        replays[item["round"]]["model_metrics"] = bundle["metrics"]
+        replays[item["round"]] = replay if bundle is None else predict_replay(replay, bundle)
+        if bundle is not None:
+            replays[item["round"]]["model_metrics"] = bundle["metrics"]
+    if model_file == GRU_MODEL_KEY:
+        replays = predict_event_match(folder, index, replays,
+                                     load_event_predictor(str(artifact_folder(folder)), event_revision))
+        metrics = replay_model_metrics(read_gru_report(folder))
+        for replay in replays.values():
+            replay["model_metrics"] = metrics
     return index, replays
+
+
+@st.cache_resource(show_spinner="Загружаем GRU...")
+def load_event_predictor(model_dir, revision):
+    # Обычные модели работают и без TensorFlow.
+    from event_gru_predictor import EventGRUPredictor
+    return EventGRUPredictor(model_dir).load()
 
 
 if replay_sources:
@@ -75,6 +93,17 @@ if replay_sources:
             choices = {f"С позициями · {total_demos} демо": "position_model.joblib",
                        f"Без позиций · {total_demos} демо": "position_baseline_model.joblib",
                        **choices}
+        if artifacts_ready(folder) and index_file.exists():
+            replay_index = json.loads(index_file.read_text(encoding="utf-8"))
+            try:
+                source_metadata(folder, replay_index.get("source_demo"), replay_index.get("source_sha256"))
+            except EventReplayUnavailable:
+                st.caption("GRU пока доступна для повторов с полным журналом событий из набора 50 демок.")
+            else:
+                gru_report = read_gru_report(folder)
+                if gru_report is not None:
+                    count = gru_report["train_demos"] + gru_report["test_demos"]
+                    choices[f"GRU · события + позиции · {count} демо"] = GRU_MODEL_KEY
         choice = st.selectbox("Прогноз раунда", list(choices))
         model_file = choices[choice]
         if model_file == "position_model.joblib":
@@ -84,9 +113,23 @@ if replay_sources:
             st.caption(f"Проверка на {pilot_metrics['test_demos']} тестовых демках: "
                        f"с позициями {with_positions:.1%}, без них {without_positions:.1%}.")
             st.caption("Выбранная модель: " + pilot_metrics["models"]["С позициями"]["algorithm"])
+        if model_file == GRU_MODEL_KEY:
+            gru_report = read_gru_report(folder)
+            gru_scores = gru_report["models"]["События + позиции"]
+            st.caption(f"GRU: accuracy {gru_scores['accuracy']:.2%}, Brier {gru_scores['brier']:.5f} "
+                       f"на тех же {gru_report['test_demos']} контрольных матчах. "
+                       "Прогноз учитывает только события до выбранного кадра.")
         if index_file.exists():
-            index, replays = load_match(str(replay_folder), index_file.stat().st_mtime_ns,
-                                        (folder / model_file).stat().st_mtime_ns, model_file)
+            revision = artifact_revision(folder) if model_file == GRU_MODEL_KEY else ()
+            model_path = artifact_folder(folder) / "model.keras" if model_file == GRU_MODEL_KEY else folder / model_file
+            try:
+                index, replays = load_match(str(replay_folder), index_file.stat().st_mtime_ns,
+                                            model_path.stat().st_mtime_ns, model_file, revision)
+            except (EventReplayUnavailable, ImportError, RuntimeError, OSError) as error:
+                if model_file != GRU_MODEL_KEY:
+                    raise
+                st.error(f"Не удалось рассчитать событийный прогноз: {error}")
+                st.stop()
             rounds = [item["round"] for item in index["rounds"]]
             chosen = st.selectbox(f"Раунд демки · доступно {len(rounds)}", rounds,
                                   index=rounds.index(index["default_round"]))
@@ -98,6 +141,8 @@ if replay_sources:
                     "Событие рядом со сдвигом": (item['summary']['biggest_event'] or {}).get("text", "—"),
                     "Сдвиг CT, п.п.": (item['summary']['biggest_event'] or {}).get("delta_pp"),
                 } for number, item in replays.items()]), hide_index=True)
+            if model_file == GRU_MODEL_KEY:
+                render_event_round_log(folder, replay["event_context"]["source_sha256"], chosen)
         else:
             replay = json.loads((replay_folder / "replay.json").read_text(encoding="utf-8"))
             replay_model = joblib.load(folder / model_file)
@@ -141,6 +186,8 @@ if (folder / "position_model_metrics.json").exists():
         st.info(f"Фиксированная проверка: {new_test['demos']} отдельных матчей, "
                 f"accuracy {new_test['accuracy']:.1%}, Brier {new_test['brier']:.3f}. "
                 "Они были отложены до извлечения данных и теперь используются для сравнения этапов.")
+
+render_event_gru_comparison(folder)
 
 
 @st.cache_data

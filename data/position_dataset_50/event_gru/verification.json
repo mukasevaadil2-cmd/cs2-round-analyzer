@@ -1,0 +1,324 @@
+{
+  "status": "passed",
+  "checks": [
+    {
+      "name": "frozen_history_archive_sha",
+      "passed": true
+    },
+    {
+      "name": "original_three_history_records_preserved",
+      "passed": true
+    },
+    {
+      "name": "preserved_position_model.joblib",
+      "passed": true
+    },
+    {
+      "name": "preserved_position_baseline_model.joblib",
+      "passed": true
+    },
+    {
+      "name": "preserved_position_model_metrics.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_model.joblib",
+      "passed": true
+    },
+    {
+      "name": "preserved_results.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_replay_model.joblib",
+      "passed": true
+    },
+    {
+      "name": "preserved_dataset_progress.json",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/position_states.parquet",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/player_positions.parquet",
+      "passed": true
+    },
+    {
+      "name": "preserved_data/position_dataset_50/training/position_model_metrics.json",
+      "passed": true
+    },
+    {
+      "name": "fixed_data_and_event_hashes",
+      "passed": true
+    },
+    {
+      "name": "frozen_41_train_9_test_counts",
+      "passed": true
+    },
+    {
+      "name": "train_test_disjoint",
+      "passed": true
+    },
+    {
+      "name": "protocol_groups_match_actual_partition",
+      "passed": true
+    },
+    {
+      "name": "same_nine_tests_as_classical_stage",
+      "passed": true
+    },
+    {
+      "name": "loaded_final_model_matches_all_saved_probabilities",
+      "passed": true
+    },
+    {
+      "name": "finite_probability_range",
+      "passed": true
+    },
+    {
+      "name": "final_metrics_recomputed",
+      "passed": true
+    },
+    {
+      "name": "classic_report_still_exact_Без позиций",
+      "passed": true
+    },
+    {
+      "name": "comparison_same_classic_probabilities_Без позиций",
+      "passed": true
+    },
+    {
+      "name": "classic_report_still_exact_С позициями",
+      "passed": true
+    },
+    {
+      "name": "comparison_same_classic_probabilities_С позициями",
+      "passed": true
+    },
+    {
+      "name": "oof_16324_unique_keys_and_41_groups",
+      "passed": true
+    },
+    {
+      "name": "fold_disjoint_1",
+      "passed": true
+    },
+    {
+      "name": "fold_oof_rows_and_predictions_1",
+      "passed": true
+    },
+    {
+      "name": "fold_1_weapon_train_only_vocabulary",
+      "passed": true
+    },
+    {
+      "name": "fold_1_grenade_train_only_vocabulary",
+      "passed": true
+    },
+    {
+      "name": "fold_train_only_scaler_1",
+      "passed": true
+    },
+    {
+      "name": "fold_disjoint_2",
+      "passed": true
+    },
+    {
+      "name": "fold_oof_rows_and_predictions_2",
+      "passed": true
+    },
+    {
+      "name": "fold_2_weapon_train_only_vocabulary",
+      "passed": true
+    },
+    {
+      "name": "fold_2_grenade_train_only_vocabulary",
+      "passed": true
+    },
+    {
+      "name": "fold_train_only_scaler_2",
+      "passed": true
+    },
+    {
+      "name": "fold_disjoint_3",
+      "passed": true
+    },
+    {
+      "name": "fold_oof_rows_and_predictions_3",
+      "passed": true
+    },
+    {
+      "name": "fold_3_weapon_train_only_vocabulary",
+      "passed": true
+    },
+    {
+      "name": "fold_3_grenade_train_only_vocabulary",
+      "passed": true
+    },
+    {
+      "name": "fold_train_only_scaler_3",
+      "passed": true
+    },
+    {
+      "name": "fold_disjoint_4",
+      "passed": true
+    },
+    {
+      "name": "fold_oof_rows_and_predictions_4",
+      "passed": true
+    },
+    {
+      "name": "fold_4_weapon_train_only_vocabulary",
+      "passed": true
+    },
+    {
+      "name": "fold_4_grenade_train_only_vocabulary",
+      "passed": true
+    },
+    {
+      "name": "fold_train_only_scaler_4",
+      "passed": true
+    },
+    {
+      "name": "fold_disjoint_5",
+      "passed": true
+    },
+    {
+      "name": "fold_oof_rows_and_predictions_5",
+      "passed": true
+    },
+    {
+      "name": "fold_5_weapon_train_only_vocabulary",
+      "passed": true
+    },
+    {
+      "name": "fold_5_grenade_train_only_vocabulary",
+      "passed": true
+    },
+    {
+      "name": "fold_train_only_scaler_5",
+      "passed": true
+    },
+    {
+      "name": "five_validation_groups_cover_training_once",
+      "passed": true
+    },
+    {
+      "name": "final_epoch_train_cv_median",
+      "passed": true
+    },
+    {
+      "name": "oof_brier_recomputed",
+      "passed": true
+    },
+    {
+      "name": "final_36_state_features_scaler_train_only",
+      "passed": true
+    },
+    {
+      "name": "final_train_only_vocabulary_weapon",
+      "passed": true
+    },
+    {
+      "name": "final_train_only_vocabulary_grenade",
+      "passed": true
+    },
+    {
+      "name": "context_256_covers_all_observed_rounds",
+      "passed": true
+    },
+    {
+      "name": "future_events_cannot_change_inputs",
+      "passed": true
+    },
+    {
+      "name": "target_ignored_by_input_encoder",
+      "passed": true
+    },
+    {
+      "name": "unseen_weapon_maps_to_UNK",
+      "passed": true
+    },
+    {
+      "name": "tokenizer_fit_rejects_test_events",
+      "passed": true
+    },
+    {
+      "name": "strict_256_recent_event_window",
+      "passed": true
+    },
+    {
+      "name": "right_padding_mask_invariance",
+      "passed": true
+    }
+  ],
+  "neural_metrics": {
+    "accuracy": 0.725177304964539,
+    "brier": 0.17011857066517558,
+    "log_loss": 0.49941579692460863,
+    "round_weighted_accuracy": 0.7443001019327508,
+    "round_weighted_brier": 0.16074442733541303,
+    "confusion_matrix": [
+      [
+        1426,
+        765
+      ],
+      [
+        320,
+        1437
+      ]
+    ]
+  },
+  "classic_metrics": {
+    "Без позиций": {
+      "accuracy": 0.7256838905775076,
+      "brier": 0.17070305467979635,
+      "log_loss": 0.5026545051732638,
+      "round_weighted_accuracy": 0.7477574778630237,
+      "round_weighted_brier": 0.16004078225425392,
+      "confusion_matrix": [
+        [
+          1391,
+          800
+        ],
+        [
+          283,
+          1474
+        ]
+      ]
+    },
+    "С позициями": {
+      "accuracy": 0.7231509625126646,
+      "brier": 0.1720798907441601,
+      "log_loss": 0.5058781358125862,
+      "round_weighted_accuracy": 0.7426278017252601,
+      "round_weighted_brier": 0.16193339107801924,
+      "confusion_matrix": [
+        [
+          1405,
+          786
+        ],
+        [
+          307,
+          1450
+        ]
+      ]
+    }
+  },
+  "model_sha256": "b60033a3b57523cd51bd4fd2b91a2543ffd139df7a5a0ccfb5611575a4d3fe36",
+  "baseline_provenance": {
+    "position_model.joblib": "44a40b9e7bbda210168864f4e9121248e905b54268871302179e3d00e0ab7c33",
+    "position_baseline_model.joblib": "3588fc9cd4cb11b297d6d8fc89de0e5cfb1654a2b96a34d0dbe4841dc26c4cba",
+    "position_model_metrics.json": "46a0365ea1f83f281a16c9523160913587bcb4aaba6b5c81c56988ef146656b9",
+    "model.joblib": "b3d2d5b3b1c1f37ec16b96b0936a0923155bc7e16ddf8c7d155cb4e541ad2f60",
+    "results.json": "630ec3dcb9505ed52b96e6ee14598d8a76231082a2c48c36b7f0245a2227e4fd",
+    "replay_model.joblib": "f341ab109fce624d318ae3ae5bccec0fb71e67d66bdf0ed113ac095c08770fc8",
+    "experiment_history.json": "72f3f996d5570c94c8a2af567cc8aec1f0af23cd88b04e6974f9a12b1d0136c6",
+    "dataset_progress.json": "5e281380d664f198f70d8558fd7d0d8495dc8efb58ee4f4553553186acbbed6a",
+    "data/position_dataset_50/position_states.parquet": "552280c453de194bc189217f33f00c1e7fb4542abdcd6856414f1058d8eb5c13",
+    "data/position_dataset_50/player_positions.parquet": "2afbd076e0cde88492509bad74f4885b410496772b9f624cd3b48ce46ac3a1fe",
+    "data/position_dataset_50/training/position_model_metrics.json": "46a0365ea1f83f281a16c9523160913587bcb4aaba6b5c81c56988ef146656b9"
+  }
+}

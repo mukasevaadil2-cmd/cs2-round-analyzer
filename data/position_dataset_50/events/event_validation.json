@@ -1,0 +1,45 @@
+{
+  "status": "passed",
+  "checks": {
+    "column_whitelist_21": true,
+    "file_hash": true,
+    "state_source_hash": true,
+    "50_unique_demos": true,
+    "41_train_and_9_test": true,
+    "all_1119_rounds": true,
+    "904_train_and_215_test_rounds": true,
+    "same_round_keys_as_states": true,
+    "metadata_identical": true,
+    "events_strictly_pre_outcome": true,
+    "elapsed_exact": true,
+    "one_START_per_round": true,
+    "START_at_zero": true,
+    "finite_numbers": true,
+    "no_identity_or_terminal_features": true,
+    "no_terminal_event_types": true,
+    "known_position_masks": true,
+    "unknown_positions_zero": true,
+    "target_present_for_combat": true,
+    "one_grenade_throw_per_actor_tick_type": true,
+    "same_tick_priority_stable": true,
+    "every_query_has_START_history": true,
+    "all_contexts_fit_256": true
+  },
+  "demos": 50,
+  "rounds": 1119,
+  "events": 87017,
+  "events_sha256": "24a04fec31a80e332fdf271df1bb0d47863621651bb5d2c9985740b3994639c4",
+  "train_context_stats": {
+    "rounds": 904,
+    "mean": 77.79756637168141,
+    "p50": 79.0,
+    "p95": 114.0,
+    "max": 144,
+    "over_256": 0
+  },
+  "diagnostics": {
+    "outside_active_round": 5500,
+    "non_roster_or_unresolved_target": 887,
+    "unknown_event_position": 76
+  }
+}

@@ -54,6 +54,25 @@
       "dataset_sha256": "552280c453de194bc189217f33f00c1e7fb4542abdcd6856414f1058d8eb5c13",
       "source_sha256": "46a0365ea1f83f281a16c9523160913587bcb4aaba6b5c81c56988ef146656b9",
       "id": "72e1a895bdb12010"
+    },
+    {
+      "label": "GRU: события + позиции, 50 демо",
+      "dataset_demos": 50,
+      "train_demos": 41,
+      "test_demos": 9,
+      "train_states": 16324,
+      "test_states": 3948,
+      "algorithm": "GRU + события и позиции",
+      "accuracy": 0.725177304964539,
+      "brier": 0.17011857066517558,
+      "accuracy_digits": 2,
+      "brier_digits": 4,
+      "source_file": "data/position_dataset_50/event_gru/metrics.json",
+      "source_commit": null,
+      "dataset_sha256": "552280c453de194bc189217f33f00c1e7fb4542abdcd6856414f1058d8eb5c13",
+      "source_sha256": "c078b8aa5f5cdcefd5a21fdbaf8573b2a61f98a5ed14676f16bb300cda9db575",
+      "variant": "События + позиции",
+      "id": "33cce9962b69e157"
     }
   ]
 }

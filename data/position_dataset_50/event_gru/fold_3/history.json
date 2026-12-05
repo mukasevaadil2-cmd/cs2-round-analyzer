@@ -1,0 +1,91 @@
+{
+  "best_epoch": 11,
+  "best_round_weighted_brier": 0.16123953833957794,
+  "elapsed_seconds": 68.46899999999914,
+  "epochs": [
+    {
+      "epoch": 1,
+      "weighted_training_loss": 0.5581209466345359,
+      "validation_round_weighted_brier": 0.1735290922273063
+    },
+    {
+      "epoch": 2,
+      "weighted_training_loss": 0.45617347858443574,
+      "validation_round_weighted_brier": 0.16787492086304862
+    },
+    {
+      "epoch": 3,
+      "weighted_training_loss": 0.4412156415172487,
+      "validation_round_weighted_brier": 0.16545382441139506
+    },
+    {
+      "epoch": 4,
+      "weighted_training_loss": 0.43002882003263954,
+      "validation_round_weighted_brier": 0.16580840471178102
+    },
+    {
+      "epoch": 5,
+      "weighted_training_loss": 0.4247701492468172,
+      "validation_round_weighted_brier": 0.1649995516782663
+    },
+    {
+      "epoch": 6,
+      "weighted_training_loss": 0.41984396458744244,
+      "validation_round_weighted_brier": 0.16291718593813623
+    },
+    {
+      "epoch": 7,
+      "weighted_training_loss": 0.41607807240882605,
+      "validation_round_weighted_brier": 0.16364617709038354
+    },
+    {
+      "epoch": 8,
+      "weighted_training_loss": 0.41266269274236905,
+      "validation_round_weighted_brier": 0.1617430700436194
+    },
+    {
+      "epoch": 9,
+      "weighted_training_loss": 0.40923658953826936,
+      "validation_round_weighted_brier": 0.16630581511714967
+    },
+    {
+      "epoch": 10,
+      "weighted_training_loss": 0.4036040198669724,
+      "validation_round_weighted_brier": 0.16591155236557248
+    },
+    {
+      "epoch": 11,
+      "weighted_training_loss": 0.40004090988543733,
+      "validation_round_weighted_brier": 0.16123953833957794
+    },
+    {
+      "epoch": 12,
+      "weighted_training_loss": 0.39860344213576626,
+      "validation_round_weighted_brier": 0.16497178672406354
+    },
+    {
+      "epoch": 13,
+      "weighted_training_loss": 0.3938075479823456,
+      "validation_round_weighted_brier": 0.16493313339921467
+    },
+    {
+      "epoch": 14,
+      "weighted_training_loss": 0.3900333741627765,
+      "validation_round_weighted_brier": 0.16656420329361055
+    },
+    {
+      "epoch": 15,
+      "weighted_training_loss": 0.38429101471549987,
+      "validation_round_weighted_brier": 0.1682963803565663
+    }
+  ],
+  "validation_context": {
+    "states": 16324,
+    "mean": 42.69204851752021,
+    "p50": 40.0,
+    "p95": 94.0,
+    "max": 142,
+    "truncated_states": 0,
+    "truncated_fraction": 0.0
+  }
+}

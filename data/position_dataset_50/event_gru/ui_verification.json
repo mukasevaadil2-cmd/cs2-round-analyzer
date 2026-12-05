@@ -1,0 +1,86 @@
+{
+  "status": "passed",
+  "checks_passed": 40,
+  "checks": [
+    "default_no_exception",
+    "four_choices_old_three_preserved",
+    "default_is_preserved_LR",
+    "Демонстрационный раунд · Aurora — Spirit_no_exception",
+    "Демонстрационный раунд · Aurora — Spirit_no_error",
+    "Демонстрационный раунд · Aurora — Spirit_probabilities_valid",
+    "Демонстрационный раунд · Aurora — Spirit_nonconstant_real_output",
+    "Демонстрационный раунд · Aurora — Spirit_metrics_from_actual_GRU",
+    "Демонстрационный раунд · Aurora — Spirit_post_outcome_frozen",
+    "Демонстрационный раунд · Aurora — Spirit_summary_from_model",
+    "Демонстрационный раунд · Aurora — Spirit_canonical_event_context",
+    "Демонстрационный раунд · Aurora — Spirit_event_token_table",
+    "sample_130_frames",
+    "neural_prediction_differs_from_old_LR",
+    "aurora-vs-spirit-m1-mirage.dem_no_exception",
+    "aurora-vs-spirit-m1-mirage.dem_no_error",
+    "aurora-vs-spirit-m1-mirage.dem_probabilities_valid",
+    "aurora-vs-spirit-m1-mirage.dem_nonconstant_real_output",
+    "aurora-vs-spirit-m1-mirage.dem_metrics_from_actual_GRU",
+    "aurora-vs-spirit-m1-mirage.dem_post_outcome_frozen",
+    "aurora-vs-spirit-m1-mirage.dem_summary_from_model",
+    "aurora-vs-spirit-m1-mirage.dem_canonical_event_context",
+    "aurora-vs-spirit-m1-mirage.dem_event_token_table",
+    "full_Aurora_has_22_rounds",
+    "all_22_round_summaries_available",
+    "analysis_no_exception",
+    "comparison_three_models",
+    "comparison_actual_neural_metrics",
+    "context_caption_present",
+    "zero_truncation_caption",
+    "neural_confusion_matrix_matches",
+    "history_contains_old_runs_and_GRU",
+    "legacy_works_without_tensorflow",
+    "missing_tensorflow_has_no_app_exception",
+    "missing_tensorflow_explained_without_fake_forecast",
+    "token_tables_no_exception",
+    "saved_vocabulary_table",
+    "round_log_token_ids_present",
+    "round_log_ids_match_saved_tokenizer",
+    "PAD_not_emitted_as_real_event"
+  ],
+  "real_model_cases": [
+    {
+      "source": "Демонстрационный раунд · Aurora — Spirit",
+      "selected_round": 2,
+      "frames": 130,
+      "active_frames": 125,
+      "probability_range": [
+        0.1767,
+        0.9693
+      ],
+      "event_tokens": 56
+    },
+    {
+      "source": "aurora-vs-spirit-m1-mirage.dem",
+      "selected_round": 2,
+      "frames": 130,
+      "active_frames": 125,
+      "probability_range": [
+        0.1767,
+        0.9693
+      ],
+      "event_tokens": 56
+    }
+  ],
+  "history_dataset_demos": [
+    8,
+    32,
+    50,
+    50
+  ],
+  "training_invoked": false,
+  "optional_dependency_test": "isolated blocked import with fresh data/resource caches; no packages modified",
+  "token_table_checks": [
+    "token_tables_no_exception",
+    "saved_vocabulary_table",
+    "round_log_token_ids_present",
+    "round_log_ids_match_saved_tokenizer",
+    "PAD_not_emitted_as_real_event"
+  ],
+  "token_id_source": "saved tokenizer.json event_types"
+}

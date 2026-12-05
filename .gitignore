@@ -6,6 +6,8 @@ demos/
 data/local_replays/
 streamlit_position_*.log
 data/position_cache/
+data/event_cache/
+data/position_dataset_50/event_gru/checkpoints/
 *.log
 *.part
 data/*.xlsx
