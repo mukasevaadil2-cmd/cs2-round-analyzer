@@ -141,9 +141,11 @@ def _render_history(folder, runs):
         brier = f"{run['brier']:.{run['brier_digits']}f}"
         rows.append({
             "Этап": f"{'GRU' if 'GRU' in run['algorithm'] else 'MLP' if 'MLP' in run['algorithm'] else 'Этап'} {index}: {run['dataset_demos']} демо\n"
-                    + ("Снаряжение\n" if run.get("feature_set") == "equipment" else "")
+                    + ("Зоны + C4\n" if run.get("feature_set") == "tactical" else
+                       "Снаряжение\n" if run.get("feature_set") == "equipment" else "")
                     + f"Контроль: {run['test_demos']}"
-                    + (f"\nНовый тест: {run['holdout_demos']}" if run.get("holdout_demos") else ""),
+                    + ((f"\nДоп. контроль: {run['holdout_demos']}" if run.get("holdout_reused") else
+                        f"\nНовый тест: {run['holdout_demos']}") if run.get("holdout_demos") else ""),
             "Запуск": run["label"],
             "Демок в датасете": run["dataset_demos"],
             "Обучающих демок": run["train_demos"],
@@ -190,7 +192,8 @@ def _render_history(folder, runs):
     with st.expander("Подробности запусков"):
         st.dataframe(pd.DataFrame([{
             "Запуск": run["label"], "Алгоритм": run["algorithm"],
-            "Признаки": "Со снаряжением" if run.get("feature_set") == "equipment" else "Исходные",
+            "Признаки": "Зоны и C4" if run.get("feature_set") == "tactical" else
+                       "Со снаряжением" if run.get("feature_set") == "equipment" else "Исходные",
             "Обучающих состояний": run["train_states"],
             "Тестовых состояний": run["test_states"],
             "Источник результата": run["source_file"],

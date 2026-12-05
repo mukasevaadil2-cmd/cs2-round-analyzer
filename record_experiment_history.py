@@ -48,6 +48,8 @@ def make_run(path, label, accuracy_digits, brier_digits, commit=None, include_so
         run["feature_set"] = report["feature_set"]
     if report.get("holdout_demos", 0):
         run["holdout_demos"] = report["holdout_demos"]
+    if report.get("holdout_reused"):
+        run["holdout_reused"] = True
     run["id"] = run_identity(run)
     return run
 
@@ -70,9 +72,11 @@ def exact_source_commit(path):
 def plot_history(report):
     runs = report["runs"]
     labels = [f"{'GRU' if 'GRU' in r['algorithm'] else 'MLP' if 'MLP' in r['algorithm'] else 'Этап'} {i + 1}: {r['dataset_demos']} демо\n"
-              + ("Снаряжение\n" if r.get("feature_set") == "equipment" else "")
+              + ("Зоны + C4\n" if r.get("feature_set") == "tactical" else
+                 "Снаряжение\n" if r.get("feature_set") == "equipment" else "")
               + f"Контроль: {r['test_demos']}"
-              + (f"\nНовый тест: {r['holdout_demos']}" if r.get("holdout_demos") else "")
+              + ((f"\nДоп. контроль: {r['holdout_demos']}" if r.get("holdout_reused") else
+                  f"\nНовый тест: {r['holdout_demos']}") if r.get("holdout_demos") else "")
               for i, r in enumerate(runs)]
     colors = ["#9AA8B6"] * (len(runs) - 1) + ["#336B87"]
     reserved = any(run.get("holdout_demos") for run in runs)

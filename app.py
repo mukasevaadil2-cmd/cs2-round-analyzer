@@ -18,12 +18,14 @@ from event_replay import (GRU_MODEL_KEY, EventReplayUnavailable, artifact_folder
                           replay_model_metrics, source_metadata)
 from equipment_replay import (EQUIPMENT_BASE, EQUIPMENT_POSITION, EQUIPMENT_GRU, EQUIPMENT_MLP,
                               EQUIPMENT_BASE_70, EQUIPMENT_POSITION_70, EQUIPMENT_GRU_70, EQUIPMENT_MLP_70,
+                              TACTICAL_POSITION_70, TACTICAL_GRU_70, TACTICAL_MLP_70, TACTICAL_KEYS,
                               EQUIPMENT_KEYS, equipment_model_path, equipment_model_ready,
                               equipment_revision, predict_equipment_match, equipment_stage, equipment_kind,
                               equipment_dataset_folder, equipment_source_metadata, reserved_holdout_source)
 from equipment_view import read_equipment_report, render_equipment_comparison
 from state_mlp_view import read_state_mlp_report, render_state_mlp_comparison
 from stage_comparison_view import render_stage_comparison, render_fresh_holdout
+from tactical_view import read_tactical_report, render_tactical_comparison, add_tactical_overlay
 
 
 folder = Path(__file__).resolve().parent
@@ -141,6 +143,12 @@ if replay_sources:
             if equipment_model_ready(folder, key):
                 count = len(json.loads((equipment_dataset_folder(folder, 70) / "position_demos.json").read_text(encoding="utf-8")))
                 equipment_choices.append((f"{text} · {count} демо", key))
+        for text, key in [("LR · зоны + C4", TACTICAL_POSITION_70),
+                          ("GRU · события + зоны + C4", TACTICAL_GRU_70),
+                          ("MLP · зоны + C4", TACTICAL_MLP_70)]:
+            if equipment_model_ready(folder, key):
+                count = len(json.loads((equipment_dataset_folder(folder, 70) / "position_demos.json").read_text(encoding="utf-8")))
+                equipment_choices.append((f"{text} · {count} демо", key))
         if index_file.exists() and equipment_choices:
             replay_index = json.loads(index_file.read_text(encoding="utf-8"))
             for label, key in equipment_choices:
@@ -167,20 +175,27 @@ if replay_sources:
                        "Прогноз учитывает только события до выбранного кадра.")
         if model_file in EQUIPMENT_KEYS:
             stage, kind = equipment_stage(model_file), equipment_kind(model_file)
-            report = (read_state_mlp_report(folder, stage) if kind == EQUIPMENT_MLP else
+            report = (read_tactical_report(folder, kind) if model_file in TACTICAL_KEYS else
+                      read_state_mlp_report(folder, stage) if kind == EQUIPMENT_MLP else
                       read_equipment_report(folder, neural=kind == EQUIPMENT_GRU, stage=stage))
             variant = "События + позиции" if kind == EQUIPMENT_GRU else (
                 "Без позиций" if kind == EQUIPMENT_BASE else "С позициями")
             scores = report["models"][variant]
-            st.caption(f"С оружием, бронёй и гранатами: {scores['algorithm']}; "
+            prefix = "С зонами и C4 в дополнение к позициям и экипировке" if model_file in TACTICAL_KEYS else "С оружием, бронёй и гранатами"
+            st.caption(f"{prefix}: {scores['algorithm']}; "
                        f"accuracy {scores['accuracy']:.2%}, Brier {scores['brier']:.5f} "
                        f"на тех же {report['test_demos']} контрольных матчах. Экипировка берётся на точном tick кадра.")
             if stage == 70:
                 st.caption(f"В обучении {report['train_demos']} демок; свежие holdout-матчи "
                            "отложены для отдельной итоговой проверки.")
             if kind == EQUIPMENT_MLP:
-                st.caption("MLP получает 74 числовых признака текущего состояния. "
+                st.caption(("MLP получает числовые признаки текущего состояния, включая зоны и C4. "
+                            if model_file in TACTICAL_KEYS else "MLP получает 74 числовых признака текущего состояния. ") +
                            "Историю событий она не обрабатывает; этим она отличается от GRU.")
+            if model_file in TACTICAL_KEYS:
+                st.caption("Зоны — приближённая ручная 2D-разметка Mirage, без различения этажей. "
+                           "Положение C4 берётся из текущего инвентаря или последнего уже наблюдавшегося события; "
+                           "события после выбранного кадра не используются.")
         if index_file.exists():
             revision = (equipment_revision(folder, model_file) if model_file in EQUIPMENT_KEYS else
                         artifact_revision(folder) if model_file == GRU_MODEL_KEY else ())
@@ -218,6 +233,8 @@ if replay_sources:
         radar = base64.b64encode((replay_folder / "radar.png").read_bytes()).decode("ascii")
         payload = json.dumps(replay, ensure_ascii=False).replace("<", "\\u003c")
         html = (folder / "replay_ui.html").read_text(encoding="utf-8")
+        if model_file in TACTICAL_KEYS:
+            html = add_tactical_overlay(html)
         html = html.replace("__REPLAY_JSON__", payload).replace("__RADAR_BASE64__", radar)
         components.html(html, height=1050, scrolling=False)
         st.stop()
@@ -259,6 +276,7 @@ render_equipment_comparison(folder)
 render_state_mlp_comparison(folder)
 render_stage_comparison(folder)
 render_fresh_holdout(folder)
+render_tactical_comparison(folder)
 
 
 @st.cache_data

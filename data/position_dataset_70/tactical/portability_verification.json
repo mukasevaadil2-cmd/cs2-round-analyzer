@@ -1,0 +1,9 @@
+{
+  "status": "passed",
+  "preserved_files_exact_in_git_index": 278,
+  "previous_json_objects_identical_to_parent": 139,
+  "previous_csv_values_identical_to_parent": 1,
+  "geometry_sha256": "494a64ecb05984636b4431f3e0023927ef1f767d5398ffa32133171a431a6bac",
+  "policy": "JSON/CSV stored as exact bytes across platforms; CR-at-EOL allowed; previous values and local preserved SHA256 remain unchanged.",
+  "frozen_model_artifacts_exact_in_git_index": 33
+}

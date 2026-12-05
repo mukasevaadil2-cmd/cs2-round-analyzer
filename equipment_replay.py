@@ -19,16 +19,24 @@ EQUIPMENT_BASE_70 = "equipment_base_70"
 EQUIPMENT_POSITION_70 = "equipment_position_70"
 EQUIPMENT_GRU_70 = "equipment_gru_70"
 EQUIPMENT_MLP_70 = "equipment_mlp_70"
+TACTICAL_POSITION_70 = "tactical_position_70"
+TACTICAL_GRU_70 = "tactical_gru_70"
+TACTICAL_MLP_70 = "tactical_mlp_70"
+TACTICAL_KEYS = {TACTICAL_POSITION_70, TACTICAL_GRU_70, TACTICAL_MLP_70}
 EQUIPMENT_KEYS = {EQUIPMENT_BASE, EQUIPMENT_POSITION, EQUIPMENT_GRU, EQUIPMENT_MLP,
-                  EQUIPMENT_BASE_70, EQUIPMENT_POSITION_70, EQUIPMENT_GRU_70, EQUIPMENT_MLP_70}
+                  EQUIPMENT_BASE_70, EQUIPMENT_POSITION_70, EQUIPMENT_GRU_70, EQUIPMENT_MLP_70,
+                  *TACTICAL_KEYS}
 SIDECAR_SCHEMA = 1
 
 
 def equipment_stage(key):
-    return 70 if key in {EQUIPMENT_BASE_70, EQUIPMENT_POSITION_70, EQUIPMENT_GRU_70, EQUIPMENT_MLP_70} else 50
+    return 70 if key in {EQUIPMENT_BASE_70, EQUIPMENT_POSITION_70, EQUIPMENT_GRU_70, EQUIPMENT_MLP_70, *TACTICAL_KEYS} else 50
 
 
 def equipment_kind(key):
+    if key in TACTICAL_KEYS:
+        return {TACTICAL_POSITION_70: EQUIPMENT_POSITION, TACTICAL_GRU_70: EQUIPMENT_GRU,
+                TACTICAL_MLP_70: EQUIPMENT_MLP}[key]
     return key.removesuffix("_70")
 
 
@@ -41,7 +49,9 @@ def equipment_folder(root, stage=50):
 
 
 def equipment_model_path(root, key):
-    base, kind = equipment_folder(root, equipment_stage(key)), equipment_kind(key)
+    base = (equipment_dataset_folder(root, 70) / "tactical" if key in TACTICAL_KEYS else
+            equipment_folder(root, equipment_stage(key)))
+    kind = equipment_kind(key)
     return base / ("event_gru/model.keras" if kind == EQUIPMENT_GRU else
                    "mlp/model.keras" if kind == EQUIPMENT_MLP else
                    "classic/position_baseline_model.joblib" if kind == EQUIPMENT_BASE else
@@ -62,6 +72,8 @@ def equipment_model_ready(root, key):
     dataset = equipment_dataset_folder(root, equipment_stage(key))
     shared = [dataset / "events" / name for name in ("events.parquet", "event_manifest.json")]
     shared.append(dataset / "position_demos.json")
+    if key in TACTICAL_KEYS:
+        shared.append(Path(root) / "mirage_zones.json")
     return all((directory / name).is_file() for name in names) and all(path.is_file() for path in shared)
 
 
@@ -70,7 +82,10 @@ def equipment_revision(root, key):
     paths = [directory / name for name in _artifact_names(root, key)]
     paths += [equipment_dataset_folder(root, equipment_stage(key)) / "events" / name
               for name in ("events.parquet", "event_manifest.json")]
-    return tuple(path.stat().st_mtime_ns for path in paths)
+    if key in TACTICAL_KEYS:
+        paths.append(Path(root) / "mirage_zones.json")
+    revision = tuple(path.stat().st_mtime_ns for path in paths)
+    return revision + (_sha(Path(root) / "mirage_zones.json"),) if key in TACTICAL_KEYS else revision
 
 
 def _sha(path):
@@ -215,13 +230,26 @@ def predict_equipment_match(root, index, replays, key, replay_dir=None, predicto
     meta, requests, equipment = equipment_sidecar(root, index, replays, replay_dir, stage)
     events = pd.read_parquet(dataset / "events/events.parquet",
                              filters=[("demo_sha256", "==", meta["sha256"])])
+    tactical_zones = None
+    if key in TACTICAL_KEYS:
+        from tactical_features import load_zones, tactical_frame_analysis
+        directory = equipment_model_path(root, key).parent
+        report_file = directory / ("position_model_metrics.json" if kind == EQUIPMENT_POSITION else "metrics.json")
+        tactical_report = json.loads(report_file.read_text(encoding="utf-8"))
+        if tactical_report.get("zones_sha256") != _sha(root / "mirage_zones.json"):
+            raise EventReplayUnavailable("Разметка зон не совпала с зафиксированной тактической моделью.")
+        try:
+            tactical_zones = load_zones(root / "mirage_zones.json")
+        except ValueError as error:
+            raise EventReplayUnavailable(f"Не удалось прочитать разметку зон: {error}") from error
     by_tick = {int(tick): frame for tick, frame in equipment.groupby("tick")}
     request_by_round = {int(number): frame for number, frame in requests.groupby("round", sort=False)}
     rows, lengths = [], []
     for number, replay in replays.items():
         active = [frame for frame in replay["frames"] if frame["time"] < replay.get("outcome_time", replay["duration"])]
         round_requests = request_by_round[int(number)]
-        plants = events.loc[events["round"].eq(int(number)) & events.event_type.eq("BOMB_PLANT"), "tick"].to_numpy()
+        round_events = events.loc[events["round"].eq(int(number))]
+        plants = round_events.loc[round_events.event_type.eq("BOMB_PLANT"), "tick"].to_numpy()
         for frame, request in zip(active, round_requests.itertuples()):
             native = by_tick[int(request.tick)]
             native_by_id = {str(p["steamid"]): p for p in native.to_dict("records")}
@@ -232,11 +260,22 @@ def predict_equipment_match(root, index, replays, key, replay_dir=None, predicto
                     continue
                 if str(actual["side"]) != old["side"] or int(actual["hp"]) != int(old["hp"]):
                     raise EventReplayUnavailable("Сторона или HP точного среза экипировки не совпали с кадром.")
-                players.append({**old, **{name: actual[name] for name in PLAYER_EQUIPMENT_FIELDS}})
+                player = {**old, **{name: actual[name] for name in PLAYER_EQUIPMENT_FIELDS}}
+                if key in TACTICAL_KEYS:
+                    player["tick"] = int(actual["tick"])
+                players.append(player)
             if len(players) != 10 or sum(p["side"] == "CT" for p in players) != 5:
                 raise EventReplayUnavailable("Не совпал состав точного кадра экипировки.")
             values = frame_features(players, request.elapsed, bool(np.any(plants <= request.tick)))
             values.update(equipment_frame_features(players))
+            if key in TACTICAL_KEYS:
+                try:
+                    analysis = tactical_frame_analysis(players, request.elapsed, round_events, int(request.tick),
+                                                       zones=tactical_zones, tick_rate=meta["tick_rate"])
+                except ValueError as error:
+                    raise EventReplayUnavailable(f"Не удалось проверить зоны и состояние C4 текущего кадра: {error}") from error
+                values.update(analysis["features"])
+                frame["tactical"] = analysis["metadata"]
             rows.append({"demo_filename": meta["file"], "demo_sha256": meta["sha256"],
                          "round": int(number), "tick": int(request.tick), **values})
         lengths.append((int(number), len(active)))
@@ -269,6 +308,16 @@ def predict_equipment_match(root, index, replays, key, replay_dir=None, predicto
         _apply_probabilities(replays[number], probability[cursor:cursor + count])
         replays[number]["model_metrics"] = metrics
         replays[number]["equipment_context"] = {"source_sha256": meta["sha256"], "exact_ticks": True}
+        if key in TACTICAL_KEYS:
+            replay = replays[number]
+            active = [f for f in replay["frames"] if f["time"] < replay.get("outcome_time", replay["duration"])]
+            for frame in replay["frames"]:
+                if frame["time"] >= replay.get("outcome_time", replay["duration"]):
+                    frame["tactical"] = active[-1]["tactical"]
+            replay["tactical_zones"] = tactical_zones
+            replay["tactical_context"] = {"zones_sha256": tactical_report["zones_sha256"],
+                                           "coordinate_precision": "0.1 radar pixel; 2D only",
+                                           "events_policy": "tick <= current frame tick"}
         if kind == EQUIPMENT_GRU:
             replays[number]["event_context"] = {"source_sha256": meta["sha256"],
                                                 "events_in_round": int(events["round"].eq(number).sum())}

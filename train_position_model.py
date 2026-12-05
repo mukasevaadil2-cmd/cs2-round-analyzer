@@ -62,6 +62,10 @@ def feature_sets(feature_set="original"):
     if feature_set == "equipment":
         from equipment_features import ENRICHED_BASE_FEATURES, ENRICHED_POSITION_FEATURES
         return list(ENRICHED_BASE_FEATURES), list(ENRICHED_POSITION_FEATURES)
+    if feature_set == "tactical":
+        from equipment_features import ENRICHED_BASE_FEATURES
+        from tactical_features import TACTICAL_FEATURES
+        return list(ENRICHED_BASE_FEATURES), list(TACTICAL_FEATURES)
     raise ValueError(f"Unknown feature set: {feature_set}")
 
 

@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "coordinate_system": "radar_pixels_1024",
+  "map_asset_version": 2000950,
+  "map": "de_mirage",
+  "coordinate_rounding_decimals": 1,
+  "method": "Manual broad tactical regions traced on the pinned Mirage radar, before model fitting; first matching polygon wins; all other points explicitly map to other.",
+  "limitations": "Approximate 2D regions, not Valve navigation areas or exact callout boundaries. Heights, walls, walkability and line of sight are not inferred. Distances are straight-line radar distances.",
+  "reference_radar": "data/sample_replay/radar.png",
+  "priority": ["palace", "window", "connector", "market", "a_site", "b_site", "b_apps", "short", "mid", "a_approach", "t_spawn", "ct_spawn"],
+  "sites": {"a": [560.0, 760.0], "b": [250.0, 275.0]},
+  "zones": [
+    {"name": "a_site", "label": "A: плент и ближние позиции", "polygon": [[475, 640], [645, 640], [680, 710], [680, 825], [570, 873], [470, 835]]},
+    {"name": "b_site", "label": "B: плент и ближние позиции", "polygon": [[106, 225], [349, 220], [349, 330], [318, 395], [160, 397], [163, 348], [112, 328]]},
+    {"name": "mid", "label": "Мид", "polygon": [[463, 388], [750, 388], [757, 495], [682, 534], [558, 532], [542, 506], [463, 506]]},
+    {"name": "connector", "label": "Коннектор", "polygon": [[474, 504], [550, 504], [550, 600], [486, 600], [486, 563], [474, 563]]},
+    {"name": "window", "label": "Окно и ближний проход", "polygon": [[390, 397], [463, 397], [463, 516], [390, 516]]},
+    {"name": "short", "label": "Шорт и подход к B", "polygon": [[338, 275], [464, 275], [499, 386], [463, 405], [391, 397], [391, 350], [338, 350]]},
+    {"name": "market", "label": "Маркет", "polygon": [[157, 395], [335, 395], [338, 489], [157, 489]]},
+    {"name": "palace", "label": "Палас", "polygon": [[675, 724], [865, 724], [865, 835], [646, 835], [646, 789], [675, 789]]},
+    {"name": "b_apps", "label": "B-апартаменты и верхний коридор", "polygon": [[215, 156], [446, 156], [446, 211], [623, 211], [623, 275], [398, 275], [398, 212], [215, 212]]},
+    {"name": "t_spawn", "label": "T-спавн и восточный коридор", "polygon": [[846, 254], [941, 304], [941, 597], [860, 597], [860, 383], [846, 383]]},
+    {"name": "ct_spawn", "label": "CT-спавн и западный подход", "polygon": [[232, 650], [371, 650], [374, 781], [438, 815], [438, 852], [350, 839], [299, 793], [232, 750]]},
+    {"name": "a_approach", "label": "Подходы с T-стороны к A", "polygon": [[632, 534], [863, 534], [863, 723], [675, 723], [645, 640], [608, 640], [608, 622], [632, 622]]}
+  ]
+}

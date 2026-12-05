@@ -181,7 +181,7 @@ def main():
     parser.add_argument("--output-dir", type=Path)
     parser.add_argument("--baseline-dir", type=Path,
                         help="Directory with matching saved tabular models; never refitted here")
-    parser.add_argument("--feature-set", choices=["original", "equipment"], default="original")
+    parser.add_argument("--feature-set", choices=["original", "equipment", "tactical"], default="original")
     parser.add_argument("--max-events", type=int, default=256)
     parser.add_argument("--units", type=int, default=32)
     parser.add_argument("--max-epochs", type=int, default=20)
@@ -193,12 +193,12 @@ def main():
     args = parser.parse_args()
     stage_dir = args.dataset_dir.resolve()
     dataset_dir = stage_dir
-    if args.feature_set == "equipment":
-        dataset_dir /= "equipment"
+    if args.feature_set != "original":
+        dataset_dir /= args.feature_set
     args.states = args.states or dataset_dir / "position_states.parquet"
     args.events = args.events or stage_dir / "events/events.parquet"
     args.output_dir = args.output_dir or dataset_dir / "event_gru"
-    args.baseline_dir = args.baseline_dir or (dataset_dir / "classic" if args.feature_set == "equipment" else ROOT)
+    args.baseline_dir = args.baseline_dir or (dataset_dir / "classic" if args.feature_set != "original" else ROOT)
     if (args.feature_set == "equipment"
             and args.output_dir.resolve() == (ROOT / "data/position_dataset_50/event_gru").resolve()):
         parser.error("Use a separate output directory for the equipment GRU")
@@ -216,13 +216,20 @@ def main():
     states, events = pd.read_parquet(args.states), pd.read_parquet(args.events)
     train, test = check_inputs(states, events, args.state_features)
     _, _, reserved = split_stage_states(states)
+    zones_sha = None
+    if args.feature_set == "tactical":
+        zones_sha = digest(ROOT / "mirage_zones.json")
+        if json.loads((dataset_dir / "feature_manifest.json").read_text(encoding="utf-8"))["zones_sha256"] != zones_sha:
+            raise ValueError("Tactical dataset and semantic-zone geometry differ")
     train_events = events[events.split.eq("train")].copy()
     if args.benchmark:
         benchmark(train, train_events, args, tf)
         return
     # Fail before any neural fit if the intended comparison artifacts are absent
     # or belong to another dataset. Reading these models is not test inference.
-    for filename in ["position_baseline_model.joblib", "position_model.joblib"]:
+    baseline_variants = [("С позициями", "position_model.joblib")] if args.feature_set == "tactical" else [
+        ("Без позиций", "position_baseline_model.joblib"), ("С позициями", "position_model.joblib")]
+    for _, filename in baseline_variants:
         bundle = joblib.load(args.baseline_dir / filename)
         if bundle.get("dataset_sha256") != digest(args.states):
             raise ValueError("Saved tabular baseline uses a different dataset")
@@ -250,6 +257,11 @@ def main():
     if stage_dir != DEFAULT_DATASET or reserved["demos"]:
         protocol.update(dataset_dir=stage_dir.relative_to(ROOT).as_posix(), reserved_holdout=reserved,
                         test_policy="Reused monitoring demos; reserved holdout excluded until all models are frozen")
+    if args.feature_set == "tactical":
+        protocol["test_policy"] = "Both 9-demo and 5-demo sets were previously viewed monitoring sets; neither enters fit/CV; five scored only after all tactical families freeze"
+        protocol["reserved_holdout"]["previously_evaluated_monitoring"] = True
+        protocol.update(zones_sha256=zones_sha, feature_manifest_sha256=digest(dataset_dir / "feature_manifest.json"),
+                        source_state_dataset_sha256=digest(stage_dir / "equipment/position_states.parquet"))
     protocol_path = out / "protocol.json"
     if protocol_path.exists() and json.loads(protocol_path.read_text(encoding="utf-8")) != protocol:
         raise ValueError("Existing experiment has different settings/data; use another --output-dir")
@@ -345,7 +357,7 @@ def main():
     saved_validation["ct_probability"] = oof
     saved_validation.to_parquet(out / "validation_predictions.parquet", index=False)
     baselines = {}
-    for name, filename in [("Без позиций", "position_baseline_model.joblib"), ("С позициями", "position_model.joblib")]:
+    for name, filename in baseline_variants:
         bundle = joblib.load(args.baseline_dir / filename)
         if bundle["dataset_sha256"] != protocol["dataset_sha256"]:
             raise ValueError("Saved tabular baseline uses a different dataset")
@@ -377,6 +389,9 @@ def main():
         report.update(dataset_demos=int(states.demo_sha256.nunique()), dataset_states=len(states),
                       holdout_demos=reserved["demos"], holdout_states=reserved["states"])
         report["evaluation"]["unit"] = f"same {len(test)} monitoring anchors, grouped whole-demo train/test; holdout reserved"
+    if args.feature_set == "tactical":
+        report["evaluation"]["limitation"] = "Both nine-demo and five-demo evaluation sets are reused monitoring sets, not fresh holdouts"
+        report.update(zones_sha256=zones_sha, feature_manifest_sha256=protocol["feature_manifest_sha256"], holdout_reused=True)
     write_json(out / "training_history.json", {"folds": folds, "final": final_history})
     write_json(out / "metrics.json", report)
     print(json.dumps({"algorithm": ALGORITHM, "accuracy": result["accuracy"], "brier": result["brier"],
