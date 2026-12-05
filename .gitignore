@@ -17,3 +17,5 @@ data/position_dataset_50/event_gru/checkpoints/
 data/*.xlsx
 data/position_dataset_50/*.xlsx
 position_predictions.csv
+report_work/
+reports/*/evidence/report_verification.json

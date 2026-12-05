@@ -1,0 +1,340 @@
+{
+  "model": "HistGradientBoosting tactical136 selected by training-only 5-fold grouped CV",
+  "threshold": 0.5,
+  "sources": {
+    "test": {
+      "path": "C:\\SVM_practice\\cs2-round-analyzer\\data\\position_dataset_70\\tactical\\hgb\\test_predictions.parquet",
+      "sha256": "e61ded1f5aa5669aa5cae3eb51d8171f3756023131d6f4e081aa09e8ab2ce036"
+    },
+    "holdout": {
+      "path": "C:\\SVM_practice\\cs2-round-analyzer\\data\\position_dataset_70\\tactical\\hgb\\reused5_predictions.parquet",
+      "sha256": "ef97ff0ab7b401213843fb727e99bbae626a95eaf4be189c334cbf959e68352d"
+    }
+  },
+  "state_source": "C:\\SVM_practice\\cs2-round-analyzer\\data\\position_dataset_70\\tactical\\position_states.parquet",
+  "selection_rule": "9-match reused control only; two largest-probability-error mistakes for each actual class in distinct rounds, plus one closest-to-threshold mistake before 20 seconds. Illustrative, not representative estimates.",
+  "monitoring_summary": {
+    "test": {
+      "states": 3948,
+      "wrong_states": 1029,
+      "correct_states": 2919,
+      "accuracy": 0.7393617021276596,
+      "brier": 0.16363628931282467,
+      "by_phase": [
+        {
+          "phase": "0-20 s",
+          "states": 860,
+          "accuracy": 0.6290697674418604,
+          "brier": 0.21342193318033723
+        },
+        {
+          "phase": "20-40 s",
+          "states": 854,
+          "accuracy": 0.6779859484777517,
+          "brier": 0.19401287584386637
+        },
+        {
+          "phase": "40-60 s",
+          "states": 792,
+          "accuracy": 0.7550505050505051,
+          "brier": 0.1575070229375739
+        },
+        {
+          "phase": "60-90 s",
+          "states": 877,
+          "accuracy": 0.799315849486887,
+          "brier": 0.14047367566477428
+        },
+        {
+          "phase": "90+ s",
+          "states": 565,
+          "accuracy": 0.8849557522123894,
+          "brier": 0.0864871433216183
+        }
+      ],
+      "calibration_bins": [
+        {
+          "bin": "(-0.001, 0.1]",
+          "states": 650,
+          "mean_predicted_ct_probability": 0.032663571618441876,
+          "observed_ct_win_frequency": 0.02923076923076923
+        },
+        {
+          "bin": "(0.1, 0.2]",
+          "states": 254,
+          "mean_predicted_ct_probability": 0.1511018070234384,
+          "observed_ct_win_frequency": 0.08661417322834646
+        },
+        {
+          "bin": "(0.2, 0.3]",
+          "states": 250,
+          "mean_predicted_ct_probability": 0.24952492676189889,
+          "observed_ct_win_frequency": 0.276
+        },
+        {
+          "bin": "(0.3, 0.4]",
+          "states": 281,
+          "mean_predicted_ct_probability": 0.35404305971221206,
+          "observed_ct_win_frequency": 0.298932384341637
+        },
+        {
+          "bin": "(0.4, 0.5]",
+          "states": 391,
+          "mean_predicted_ct_probability": 0.45337264688559825,
+          "observed_ct_win_frequency": 0.35294117647058826
+        },
+        {
+          "bin": "(0.5, 0.6]",
+          "states": 545,
+          "mean_predicted_ct_probability": 0.5510248554397514,
+          "observed_ct_win_frequency": 0.43119266055045874
+        },
+        {
+          "bin": "(0.6, 0.7]",
+          "states": 312,
+          "mean_predicted_ct_probability": 0.6447986649070825,
+          "observed_ct_win_frequency": 0.5288461538461539
+        },
+        {
+          "bin": "(0.7, 0.8]",
+          "states": 295,
+          "mean_predicted_ct_probability": 0.7512545365003467,
+          "observed_ct_win_frequency": 0.6711864406779661
+        },
+        {
+          "bin": "(0.8, 0.9]",
+          "states": 314,
+          "mean_predicted_ct_probability": 0.8504066617333603,
+          "observed_ct_win_frequency": 0.6847133757961783
+        },
+        {
+          "bin": "(0.9, 1.0]",
+          "states": 656,
+          "mean_predicted_ct_probability": 0.9637697381132921,
+          "observed_ct_win_frequency": 0.9329268292682927
+        }
+      ],
+      "calibration_note": "Descriptive empirical frequency over dependent snapshots, not evidence of independence or recalibration."
+    },
+    "holdout": {
+      "states": 2334,
+      "wrong_states": 629,
+      "correct_states": 1705,
+      "accuracy": 0.7305055698371894,
+      "brier": 0.16675808475209777,
+      "by_phase": [
+        {
+          "phase": "0-20 s",
+          "states": 520,
+          "accuracy": 0.6538461538461539,
+          "brier": 0.21688512316769973
+        },
+        {
+          "phase": "20-40 s",
+          "states": 517,
+          "accuracy": 0.690522243713733,
+          "brier": 0.19314304590306036
+        },
+        {
+          "phase": "40-60 s",
+          "states": 477,
+          "accuracy": 0.7568134171907757,
+          "brier": 0.14837812712994575
+        },
+        {
+          "phase": "60-90 s",
+          "states": 558,
+          "accuracy": 0.7634408602150538,
+          "brier": 0.13936055180897639
+        },
+        {
+          "phase": "90+ s",
+          "states": 262,
+          "accuracy": 0.8435114503816794,
+          "brier": 0.10701754382411138
+        }
+      ],
+      "calibration_bins": [
+        {
+          "bin": "(-0.001, 0.1]",
+          "states": 301,
+          "mean_predicted_ct_probability": 0.033304670968760726,
+          "observed_ct_win_frequency": 0.03322259136212625
+        },
+        {
+          "bin": "(0.1, 0.2]",
+          "states": 112,
+          "mean_predicted_ct_probability": 0.1480344971029232,
+          "observed_ct_win_frequency": 0.13392857142857142
+        },
+        {
+          "bin": "(0.2, 0.3]",
+          "states": 106,
+          "mean_predicted_ct_probability": 0.25269500772830317,
+          "observed_ct_win_frequency": 0.330188679245283
+        },
+        {
+          "bin": "(0.3, 0.4]",
+          "states": 138,
+          "mean_predicted_ct_probability": 0.3501450536941648,
+          "observed_ct_win_frequency": 0.5434782608695652
+        },
+        {
+          "bin": "(0.4, 0.5]",
+          "states": 250,
+          "mean_predicted_ct_probability": 0.4554710857498536,
+          "observed_ct_win_frequency": 0.612
+        },
+        {
+          "bin": "(0.5, 0.6]",
+          "states": 362,
+          "mean_predicted_ct_probability": 0.5446006529763266,
+          "observed_ct_win_frequency": 0.6546961325966851
+        },
+        {
+          "bin": "(0.6, 0.7]",
+          "states": 182,
+          "mean_predicted_ct_probability": 0.6518396999571222,
+          "observed_ct_win_frequency": 0.6098901098901099
+        },
+        {
+          "bin": "(0.7, 0.8]",
+          "states": 218,
+          "mean_predicted_ct_probability": 0.749962999353776,
+          "observed_ct_win_frequency": 0.6422018348623854
+        },
+        {
+          "bin": "(0.8, 0.9]",
+          "states": 208,
+          "mean_predicted_ct_probability": 0.8533786142136291,
+          "observed_ct_win_frequency": 0.7403846153846154
+        },
+        {
+          "bin": "(0.9, 1.0]",
+          "states": 457,
+          "mean_predicted_ct_probability": 0.9667573479218591,
+          "observed_ct_win_frequency": 0.9715536105032823
+        }
+      ],
+      "calibration_note": "Descriptive empirical frequency over dependent snapshots, not evidence of independence or recalibration."
+    }
+  },
+  "examples": [
+    {
+      "demo_filename": "spirit-vs-furia-m3-mirage.dem",
+      "demo_sha256": "a97332744b47f84c2df2012bb51e5e61e24080b4f73bba014e551d1adac63e82",
+      "round": 11,
+      "tick": 87055,
+      "elapsed": 75.0,
+      "ct_win": 0,
+      "ct_probability": 0.9755641791,
+      "predicted_ct": 1,
+      "ct_alive": 2,
+      "t_alive": 1,
+      "ct_hp": 166,
+      "t_hp": 48,
+      "ct_equipment": 10700,
+      "t_equipment": 5300,
+      "bomb_planted": 0,
+      "c4_carried": 1.0,
+      "c4_dropped_observed": 0.0,
+      "c4_unknown": 0.0,
+      "c4_seconds_since_plant": 0.0,
+      "actual_winner": "T",
+      "predicted_winner": "CT"
+    },
+    {
+      "demo_filename": "2395999__eyeballers-vs-faze-m1-mirage.dem",
+      "demo_sha256": "5f2d3e5c08c75088b39ef2a48bb48045e7681be0f3ab2e74318e10749b7621c8",
+      "round": 7,
+      "tick": 65846,
+      "elapsed": 95.0,
+      "ct_win": 0,
+      "ct_probability": 0.9494317109,
+      "predicted_ct": 1,
+      "ct_alive": 5,
+      "t_alive": 3,
+      "ct_hp": 486,
+      "t_hp": 265,
+      "ct_equipment": 24150,
+      "t_equipment": 17650,
+      "bomb_planted": 0,
+      "c4_carried": 1.0,
+      "c4_dropped_observed": 0.0,
+      "c4_unknown": 0.0,
+      "c4_seconds_since_plant": 0.0,
+      "actual_winner": "T",
+      "predicted_winner": "CT"
+    },
+    {
+      "demo_filename": "2391109__the-mongolz-vs-aurora-m2-mirage.dem",
+      "demo_sha256": "33895cc7d3d9d8fc26037c2faa3d489332699bf6e831dfe9e9d4409687d8b9ab",
+      "round": 5,
+      "tick": 46054,
+      "elapsed": 35.0,
+      "ct_win": 1,
+      "ct_probability": 0.0371917624,
+      "predicted_ct": 0,
+      "ct_alive": 2,
+      "t_alive": 4,
+      "ct_hp": 200,
+      "t_hp": 278,
+      "ct_equipment": 6150,
+      "t_equipment": 19700,
+      "bomb_planted": 0,
+      "c4_carried": 0.0,
+      "c4_dropped_observed": 1.0,
+      "c4_unknown": 0.0,
+      "c4_seconds_since_plant": 0.0,
+      "actual_winner": "CT",
+      "predicted_winner": "T"
+    },
+    {
+      "demo_filename": "2387411__falcons-vs-furia-m2-mirage.dem",
+      "demo_sha256": "103336a6551a4fea87763a4a2e5032e893f5e5e7d805f3dcea730b67bd012370",
+      "round": 8,
+      "tick": 72701,
+      "elapsed": 80.0,
+      "ct_win": 1,
+      "ct_probability": 0.0439671644,
+      "predicted_ct": 0,
+      "ct_alive": 3,
+      "t_alive": 4,
+      "ct_hp": 259,
+      "t_hp": 327,
+      "ct_equipment": 3800,
+      "t_equipment": 20450,
+      "bomb_planted": 0,
+      "c4_carried": 1.0,
+      "c4_dropped_observed": 0.0,
+      "c4_unknown": 0.0,
+      "c4_seconds_since_plant": 0.0,
+      "actual_winner": "CT",
+      "predicted_winner": "T"
+    },
+    {
+      "demo_filename": "2395999__eyeballers-vs-faze-m1-mirage.dem",
+      "demo_sha256": "5f2d3e5c08c75088b39ef2a48bb48045e7681be0f3ab2e74318e10749b7621c8",
+      "round": 9,
+      "tick": 78433,
+      "elapsed": 5.0,
+      "ct_win": 1,
+      "ct_probability": 0.4990076131,
+      "predicted_ct": 0,
+      "ct_alive": 5,
+      "t_alive": 5,
+      "ct_hp": 500,
+      "t_hp": 500,
+      "ct_equipment": 26750,
+      "t_equipment": 26750,
+      "bomb_planted": 0,
+      "c4_carried": 1.0,
+      "c4_dropped_observed": 0.0,
+      "c4_unknown": 0.0,
+      "c4_seconds_since_plant": 0.0,
+      "actual_winner": "CT",
+      "predicted_winner": "T"
+    }
+  ],
+  "limitations": "These are observed errors, not proven reasons for defeat. Current feature aggregates do not reveal tactics, visibility or future actions. No new prediction or model fit was performed."
+}

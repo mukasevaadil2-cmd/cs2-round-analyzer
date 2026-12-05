@@ -1,0 +1,6 @@
+﻿demo_filename,demo_sha256,round,tick,elapsed,ct_win,ct_probability,predicted_ct,ct_alive,t_alive,ct_hp,t_hp,ct_equipment,t_equipment,bomb_planted,c4_carried,c4_dropped_observed,c4_unknown,c4_seconds_since_plant,actual_winner,predicted_winner
+spirit-vs-furia-m3-mirage.dem,a97332744b47f84c2df2012bb51e5e61e24080b4f73bba014e551d1adac63e82,11,87055,75.0,0,0.9755641791370337,1,2,1,166,48,10700,5300,0,1.0,0.0,0.0,0.0,T,CT
+2395999__eyeballers-vs-faze-m1-mirage.dem,5f2d3e5c08c75088b39ef2a48bb48045e7681be0f3ab2e74318e10749b7621c8,7,65846,95.0,0,0.9494317109126795,1,5,3,486,265,24150,17650,0,1.0,0.0,0.0,0.0,T,CT
+2391109__the-mongolz-vs-aurora-m2-mirage.dem,33895cc7d3d9d8fc26037c2faa3d489332699bf6e831dfe9e9d4409687d8b9ab,5,46054,35.0,1,0.03719176244907659,0,2,4,200,278,6150,19700,0,0.0,1.0,0.0,0.0,CT,T
+2387411__falcons-vs-furia-m2-mirage.dem,103336a6551a4fea87763a4a2e5032e893f5e5e7d805f3dcea730b67bd012370,8,72701,80.0,1,0.04396716444561456,0,3,4,259,327,3800,20450,0,1.0,0.0,0.0,0.0,CT,T
+2395999__eyeballers-vs-faze-m1-mirage.dem,5f2d3e5c08c75088b39ef2a48bb48045e7681be0f3ab2e74318e10749b7621c8,9,78433,5.0,1,0.49900761311389263,0,5,5,500,500,26750,26750,0,1.0,0.0,0.0,0.0,CT,T
