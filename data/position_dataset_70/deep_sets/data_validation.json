@@ -1,0 +1,40 @@
+{
+  "status": "passed",
+  "metadata_preserved_exactly": true,
+  "global_float32_matches_original": true,
+  "current_exact_keys": true,
+  "states": 29090,
+  "player_rows": 290900,
+  "counts": {
+    "holdout": {
+      "demos": 5,
+      "states": 2334,
+      "rounds": 130
+    },
+    "test": {
+      "demos": 9,
+      "states": 3948,
+      "rounds": 215
+    },
+    "train": {
+      "demos": 56,
+      "states": 22808,
+      "rounds": 1268
+    }
+  },
+  "live_player_rows": 231495,
+  "numeric_features": 23,
+  "no_identity_features": true,
+  "no_preprocessing_fit": true,
+  "source_hashes_unchanged": true,
+  "input_hashes": {
+    "states": "f59e7890bfa8a3d1f78446c441a63502d02b2870cf04731f6895f764a1b9b7e7",
+    "players": "07476bc2d0eafa8eb34c74327165714bf2aafbd8aec51f4ee1ad5c5afa1c2c45",
+    "tactical_manifest": "58c99b4b603126e007946293f61e79f3fa0226835b45ccdea35b06884c183f3d",
+    "equipment_manifest": "0e8cc3dca3b094ae11159d6ca9579fead0f28ad650be018f2b0cfeab11a940b8",
+    "core": "5ece1d972ef912939d2f908e824ea83a55b650c865c4989a281c205d5761f115",
+    "builder": "36e2850de737efafc7cbbef47c300c8451a3c501263c3b9c3c5f8032804f3481",
+    "tests": "2d820de1174e57e7d1cbd9333e708a2841ad58e487645e10446e1ad343b84ac2"
+  },
+  "player_data_sha256": "2d217610f77ea517f39ff031714a47616ab25dcf0a799eec9b91aa0f3ee21b07"
+}

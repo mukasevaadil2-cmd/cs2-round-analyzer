@@ -18,7 +18,7 @@ from equipment_replay import (EQUIPMENT_BASE, EQUIPMENT_POSITION, EQUIPMENT_GRU,
                               EQUIPMENT_BASE_70, EQUIPMENT_POSITION_70, EQUIPMENT_GRU_70, EQUIPMENT_MLP_70,
                               TACTICAL_POSITION_70, TACTICAL_GRU_70, TACTICAL_MLP_70, TACTICAL_KEYS,
                               TUNED_POSITION_70, TUNED_GRU_70, TUNED_MLP_70, TUNED_KEYS,
-                              HGB_POSITION_70,
+                              HGB_POSITION_70, HGB_REGULARIZED_70, HGB_KEYS,
                               EQUIPMENT_KEYS, equipment_model_path, equipment_model_ready,
                               equipment_revision, predict_equipment_match, equipment_stage, equipment_kind,
                               equipment_dataset_folder, equipment_source_metadata, reserved_holdout_source)
@@ -27,6 +27,8 @@ from state_mlp_view import read_state_mlp_report
 from tactical_view import read_tactical_report, add_tactical_overlay
 from tuning_view import render_tuned_parameters
 from compact_analysis_view import read_hgb_report, render_compact_analysis
+from defense_view import (REPLAY_LABELS, DEFENSE_MODELS, read_defense_results,
+                          render_defense_analysis, render_about)
 
 
 folder = Path(__file__).resolve().parent
@@ -104,12 +106,22 @@ def load_state_predictor(model_dir, revision):
     return StateMLPPredictor(model_dir).load()
 
 
+def read_regularized_model_report(root):
+    path = equipment_model_path(root, HGB_REGULARIZED_70).parent / "position_model_metrics.json"
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+st.title("CS2 Round Analyzer")
+st.caption("Вероятность победы и ключевые моменты записанного раунда")
+view = st.segmented_control("Раздел", ["Повтор матча", "Анализ модели", "О проекте"], default="Повтор матча")
+if view == "О проекте":
+    render_about(folder)
+    st.stop()
+
 if replay_sources:
-    view = st.segmented_control("Раздел", ["Повтор матча", "Анализ модели"], default="Повтор матча")
     if view == "Повтор матча":
         labels = [label for label, _ in replay_sources]
-        default_match = next((i for i, label in enumerate(labels) if "aurora-vs-spirit" in label), 0)
-        selected_match = st.selectbox("Матч для повтора", labels, index=default_match)
+        selected_match = st.selectbox("Матч для повтора", labels, index=0)
         replay_folder = replay_sources[labels.index(selected_match)][1]
         index_file = replay_folder / "index.json"
         choices = {"Исходная модель · 271 демка": "replay_model.joblib"}
@@ -159,6 +171,9 @@ if replay_sources:
         if equipment_model_ready(folder, HGB_POSITION_70):
             count = len(json.loads((equipment_dataset_folder(folder, 70) / "position_demos.json").read_text(encoding="utf-8")))
             equipment_choices.append((f"HistGradientBoosting · зоны + C4 · {count} демо", HGB_POSITION_70))
+        if equipment_model_ready(folder, HGB_REGULARIZED_70):
+            count = len(json.loads((equipment_dataset_folder(folder, 70) / "position_demos.json").read_text(encoding="utf-8")))
+            equipment_choices.append((f"HGB · регуляризация · {count} демо", HGB_REGULARIZED_70))
         if index_file.exists() and equipment_choices:
             replay_index = json.loads(index_file.read_text(encoding="utf-8"))
             for label, key in equipment_choices:
@@ -168,7 +183,16 @@ if replay_sources:
                     continue
                 else:
                     choices[label] = key
-        choice = st.selectbox("Прогноз раунда", list(choices))
+        with st.expander("Архив моделей повтора", expanded=False):
+            show_archive_models = st.checkbox("Показать все сохранённые модели", key="replay_archive_models")
+            st.caption("Основной показ использует три модели на 70 демо. Предыдущие варианты сохранены для воспроизводимости.")
+        if not show_archive_models:
+            available_keys = set(choices.values())
+            choices = {label: key for label, key in REPLAY_LABELS.items() if key in available_keys}
+            if not choices:
+                st.info("Для этого повтора пока нет данных основных моделей. Выберите демонстрационный раунд Aurora — Spirit или откройте архив моделей.")
+                st.stop()
+        choice = st.selectbox("Прогноз раунда", list(choices), key="defense_replay_model")
         model_file = choices[choice]
         if model_file == "position_model.joblib":
             pilot_metrics = json.loads((folder / "position_model_metrics.json").read_text(encoding="utf-8"))
@@ -183,9 +207,10 @@ if replay_sources:
             st.caption(f"GRU: accuracy {gru_scores['accuracy']:.2%}, Brier {gru_scores['brier']:.5f} "
                        f"на тех же {gru_report['test_demos']} контрольных матчах. "
                        "Прогноз учитывает только события до выбранного кадра.")
-        if model_file in EQUIPMENT_KEYS:
+        if model_file in EQUIPMENT_KEYS and show_archive_models:
             stage, kind = equipment_stage(model_file), equipment_kind(model_file)
-            report = (read_hgb_report(folder) if model_file == HGB_POSITION_70 else
+            report = (read_regularized_model_report(folder) if model_file == HGB_REGULARIZED_70 else
+                      read_hgb_report(folder) if model_file == HGB_POSITION_70 else
                       read_tactical_report(folder, kind, tuned=model_file in TUNED_KEYS) if model_file in TACTICAL_KEYS else
                       read_state_mlp_report(folder, stage) if kind == EQUIPMENT_MLP else
                       read_equipment_report(folder, neural=kind == EQUIPMENT_GRU, stage=stage))
@@ -207,8 +232,18 @@ if replay_sources:
                 st.caption("Зоны — приближённая ручная 2D-разметка Mirage, без различения этажей. "
                            "Положение C4 берётся из текущего инвентаря или последнего уже наблюдавшегося события; "
                            "события после выбранного кадра не используются.")
-            if model_file in TUNED_KEYS or model_file == HGB_POSITION_70:
+            if model_file == HGB_REGULARIZED_70:
+                st.caption("Регуляризация ограничивает сложность деревьев. Число деревьев и остальные параметры "
+                           "выбраны по проверочным прогнозам внутри обучающих матчей; все исходные кадры сохранены.")
+                if not report.get("selected_for_use", False):
+                    st.caption("Этот вариант сохранён для сравнения; по OOF прежний HGB остался лучшим.")
+            if model_file in TUNED_KEYS or model_file in HGB_KEYS:
                 render_tuned_parameters(report)
+        if not show_archive_models:
+            selected_definition = next(item for item in DEFENSE_MODELS if item['replay_key'] == model_file)
+            score = read_defense_results(folder)['monitoring9_models'][selected_definition['id']]
+            st.caption(f"{choice}: {score['accuracy']:.2%} на 9 контрольных демо. "
+                       "Прогноз использует только состояние до выбранного момента; это оценка вероятности, а не гарантия.")
         if index_file.exists():
             revision = (equipment_revision(folder, model_file) if model_file in EQUIPMENT_KEYS else
                         artifact_revision(folder) if model_file == GRU_MODEL_KEY else ())
@@ -220,7 +255,11 @@ if replay_sources:
             except (EventReplayUnavailable, ImportError, RuntimeError, OSError) as error:
                 if model_file != GRU_MODEL_KEY and model_file not in EQUIPMENT_KEYS:
                     raise
-                st.error(f"Не удалось рассчитать выбранный прогноз: {error}")
+                if isinstance(error, ImportError) and equipment_kind(model_file) == EQUIPMENT_MLP:
+                    st.warning("Для MLP нужны нейросетевые библиотеки из requirements-neural.txt. "
+                               "Сейчас можно выбрать логистическую регрессию или HGB; их прогнозы работают без TensorFlow.")
+                else:
+                    st.error(f"Не удалось рассчитать выбранный прогноз: {error}")
                 st.stop()
             rounds = [item["round"] for item in index["rounds"]]
             chosen = st.selectbox(f"Раунд демки · доступно {len(rounds)}", rounds,
@@ -252,4 +291,6 @@ if replay_sources:
         components.html(html, height=1050, scrolling=False)
         st.stop()
 
-render_compact_analysis(folder)
+if view == "Повтор матча" and not replay_sources:
+    st.info("Подготовленный повтор не найден. Проверьте папку data/sample_replay; результаты моделей доступны ниже.")
+render_defense_analysis(folder)

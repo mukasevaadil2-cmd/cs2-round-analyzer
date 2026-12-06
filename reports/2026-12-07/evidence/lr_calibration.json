@@ -1,0 +1,62 @@
+[
+  {
+    "bin": 0,
+    "n": 578,
+    "mean_probability": 0.03909608954211262,
+    "observed_frequency": 0.039792387543252594
+  },
+  {
+    "bin": 1,
+    "n": 323,
+    "mean_probability": 0.146529358827198,
+    "observed_frequency": 0.11145510835913312
+  },
+  {
+    "bin": 2,
+    "n": 262,
+    "mean_probability": 0.2495557193169023,
+    "observed_frequency": 0.1717557251908397
+  },
+  {
+    "bin": 3,
+    "n": 277,
+    "mean_probability": 0.34644423200174174,
+    "observed_frequency": 0.27075812274368233
+  },
+  {
+    "bin": 4,
+    "n": 317,
+    "mean_probability": 0.4543098226703047,
+    "observed_frequency": 0.35962145110410093
+  },
+  {
+    "bin": 5,
+    "n": 501,
+    "mean_probability": 0.5506131190496204,
+    "observed_frequency": 0.49101796407185627
+  },
+  {
+    "bin": 6,
+    "n": 431,
+    "mean_probability": 0.6475654256230793,
+    "observed_frequency": 0.4965197215777262
+  },
+  {
+    "bin": 7,
+    "n": 300,
+    "mean_probability": 0.7517085876635123,
+    "observed_frequency": 0.6166666666666667
+  },
+  {
+    "bin": 8,
+    "n": 325,
+    "mean_probability": 0.8515421309826566,
+    "observed_frequency": 0.7538461538461538
+  },
+  {
+    "bin": 9,
+    "n": 634,
+    "mean_probability": 0.9616473583623941,
+    "observed_frequency": 0.9053627760252366
+  }
+]

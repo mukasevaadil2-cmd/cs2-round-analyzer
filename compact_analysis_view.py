@@ -1,6 +1,7 @@
 """Compact current-model comparison with optional details and a lazy archive."""
 
 import json
+import math
 from pathlib import Path
 
 import altair as alt
@@ -8,6 +9,10 @@ import pandas as pd
 import streamlit as st
 
 from equipment_replay import HGB_POSITION_70, equipment_model_path
+from hgb_diagnostics_view import render_hgb_diagnostics
+from hgb_regularization_view import read_regularization_report, render_hgb_regularization
+from hgb_learning_height_view import read_learning_height_report, render_learning_height
+from deep_sets_view import ROUTE as DEEP_SETS_ROUTE, read_deep_sets_report, render_deep_sets
 
 
 MODEL_DEFINITIONS = [
@@ -22,6 +27,9 @@ MODEL_DEFINITIONS = [
 METRICS = {"Accuracy, %": "accuracy", "Brier ↓": "brier", "Brier (раунды) ↓": "round_weighted_brier"}
 CONTROL_NINE = "9 контрольных матчей"
 CONTROL_FIVE = "5 дополнительных контрольных матчей"
+TRAIN_OOF = "OOF · обучающие матчи"
+ABLATION_PATH = "data/position_dataset_70/interactions/hgb_ablation"
+ABLATION_ORDER = ["baseline", "interactions", "motion"]
 
 
 def _read(path):
@@ -50,9 +58,78 @@ def _current_results(root):
     return report, definitions
 
 
+def _ablation_results(root):
+    """Only expose a complete, frozen three-way experiment; never infer scores."""
+    report = _read(Path(root) / ABLATION_PATH / "comparison.json")
+    if not isinstance(report, dict):
+        return None
+    if (report.get("experiment") != "hgb_player_ablation"
+            or report.get("variant_order") != ABLATION_ORDER
+            or report.get("selected_variant") not in ABLATION_ORDER
+            or report.get("monitoring_used_for_selection") is not False
+            or report.get("fresh_holdout") is not False
+            or report.get("baseline_predictions_reused") is not True
+            or report.get("threshold") != .5):
+        return None
+    variants = report.get("variants", {})
+    if set(variants) != set(ABLATION_ORDER):
+        return None
+    for variant in variants.values():
+        if (not isinstance(variant.get("label"), str)
+                or not isinstance(variant.get("feature_count"), int)
+                or variant["feature_count"] < 136):
+            return None
+    for section in ("oof_models", "monitoring9_models", "models"):
+        records = report.get(section, {})
+        if set(records) != set(ABLATION_ORDER):
+            return None
+        for score in records.values():
+            for metric in METRICS.values():
+                value = score.get(metric)
+                if not isinstance(value, (int, float)) or not math.isfinite(value) or not 0 <= value <= 1:
+                    return None
+    counts = report.get("counts", {})
+    expected = {"dataset_demos": 70, "train_demos": 56, "train_states": 22808,
+                "test_demos": 9, "test_states": 3948, "holdout_demos": 5, "holdout_states": 2334}
+    if any(counts.get(key) != value for key, value in expected.items()):
+        return None
+    return report
+
+
 def render_compact_analysis(root):
     root = Path(root)
     st.subheader("Сравнение моделей")
+    ablation = _ablation_results(root)
+    regularization = read_regularization_report(root)
+    learning_height = read_learning_height_report(root)
+    deep_sets = read_deep_sets_report(root)
+    if any(report is not None for report in [ablation, regularization, learning_height, deep_sets]):
+        comparisons = ([DEEP_SETS_ROUTE] if deep_sets is not None else [])
+        comparisons += (["Объём данных и высота"] if learning_height is not None else [])
+        comparisons += (["Регуляризация HGB"] if regularization is not None else [])
+        comparisons += (["Взаимодействия и движение"] if ablation is not None else []) + ["Все модели"]
+        comparison = st.radio("Сравнение", comparisons,
+                              horizontal=True, key="compact_comparison")
+        if comparison == DEEP_SETS_ROUTE:
+            render_deep_sets(root, deep_sets)
+            render_hgb_diagnostics(root)
+            _render_archive(root)
+            return
+        if comparison == "Объём данных и высота":
+            render_learning_height(root, learning_height)
+            render_hgb_diagnostics(root)
+            _render_archive(root)
+            return
+        if comparison == "Регуляризация HGB":
+            render_hgb_regularization(root, regularization)
+            render_hgb_diagnostics(root)
+            _render_archive(root)
+            return
+        if comparison == "Взаимодействия и движение":
+            _render_ablation(root, ablation)
+            render_hgb_diagnostics(root)
+            _render_archive(root)
+            return
     report, definitions = _current_results(root)
     if report is None:
         st.info("Итоговые результаты моделей пока готовятся.")
@@ -116,7 +193,89 @@ def render_compact_analysis(root):
     if len(definitions) < 7:
         st.caption("HGB появится после завершения обучения и отдельной оценки.")
     _render_details(root, definitions, records, control)
+    render_hgb_diagnostics(root)
     _render_archive(root)
+
+
+def _render_ablation(root, report):
+    variants, counts = report["variants"], report["counts"]
+    a, b, c = st.columns(3)
+    a.metric("Демо в наборе", counts["dataset_demos"])
+    b.metric("Для обучения", counts["train_demos"])
+    c.metric("Признаков по этапам", " → ".join(str(variants[key]["feature_count"]) for key in ABLATION_ORDER))
+    st.caption("Один HistGradientBoosting, одинаковые параметры и пять разбиений по целым обучающим матчам. "
+               "Меняются только признаки: исходные → взаимодействия игроков → движение за прошлые 5–10 секунд.")
+    controls, metric_control = st.columns([1.9, 1])
+    with controls:
+        control = st.radio("Набор для сравнения", [CONTROL_NINE, CONTROL_FIVE, TRAIN_OOF],
+                           horizontal=True, key="ablation_control")
+    with metric_control:
+        metric = st.selectbox("Показатель графика", list(METRICS), key="ablation_chart_metric")
+    section, demos, states = {
+        CONTROL_NINE: ("monitoring9_models", counts["test_demos"], counts["test_states"]),
+        CONTROL_FIVE: ("models", counts["holdout_demos"], counts["holdout_states"]),
+        TRAIN_OOF: ("oof_models", counts["train_demos"], counts["train_states"]),
+    }[control]
+    records = report[section]
+    if section == "oof_models":
+        st.caption(f"{demos} обучающих матчей · {states:,} состояний. Каждый OOF-прогноз получен без обучения на его матче. "
+                   "Эти проверки использованы для выбора версии; это не независимый итоговый тест.")
+    else:
+        st.caption(f"{demos} контрольных матчей · {states:,} состояний. Оба контрольных набора уже использовались; "
+                   "это повторная оценка, а не новый независимый тест.")
+    frame = pd.DataFrame([{
+        "Версия HGB": variants[key]["label"], "Признаков": variants[key]["feature_count"],
+        "Accuracy, %": 100 * records[key]["accuracy"], "Brier ↓": records[key]["brier"],
+        "Brier (раунды) ↓": records[key]["round_weighted_brier"],
+        "Этап": key,
+    } for key in ABLATION_ORDER])
+    graph, table = st.columns([1.1, 1.2], gap="large")
+    with graph:
+        chart = alt.Chart(frame).mark_bar(cornerRadiusEnd=3).encode(
+            y=alt.Y("Версия HGB:N", sort=[variants[key]["label"] for key in ABLATION_ORDER],
+                    title=None, axis=alt.Axis(labelLimit=240)),
+            x=alt.X(f"{metric}:Q", scale=alt.Scale(domain=[0, 100]) if metric == "Accuracy, %" else alt.Scale(zero=True)),
+            color=alt.Color("Этап:N", legend=None, scale=alt.Scale(domain=ABLATION_ORDER,
+                            range=["#8395ab", "#55bfff", "#65dca8"])),
+            tooltip=["Версия HGB", "Признаков", alt.Tooltip("Accuracy, %:Q", format=".2f"),
+                     alt.Tooltip("Brier ↓:Q", format=".5f"), alt.Tooltip("Brier (раунды) ↓:Q", format=".5f")],
+        ).properties(height=210)
+        st.altair_chart(chart, width="stretch")
+    with table:
+        st.dataframe(frame.drop(columns="Этап"), hide_index=True, width="stretch", column_config={
+            "Accuracy, %": st.column_config.NumberColumn(format="%.2f"),
+            "Brier ↓": st.column_config.NumberColumn(format="%.5f"),
+            "Brier (раунды) ↓": st.column_config.NumberColumn(format="%.5f"),
+        })
+    st.caption(f"По OOF выбрана версия: {variants[report['selected_variant']]['label']}. "
+               "Критерий — accuracy при пороге 0.5, при равенстве — Brier с равным весом раундов. "
+               "Контрольные результаты не использованы для выбора. Старые модели и результаты сохранены.")
+    with st.expander("Что изменилось и подробные метрики", expanded=False):
+        st.markdown("**Взаимодействия:** связь позиции игрока с его HP, оружием и расстояниями до других игроков. "
+                    "**Движение:** изменение положения за предыдущие 5 и 10 секунд внутри того же раунда.")
+        st.caption("Расстояния по карте не означают видимость через стены или гарантированную поддержку союзника. "
+                   "Будущие события и позиции не используются.")
+        labels = [variants[key]["label"] for key in ABLATION_ORDER]
+        label = st.selectbox("Версия для подробностей", labels,
+                             index=ABLATION_ORDER.index(report["selected_variant"]), key="ablation_detail_model")
+        selected_key = ABLATION_ORDER[labels.index(label)]
+        score = records[selected_key]
+        if score.get("confusion_matrix"):
+            st.markdown("**Confusion matrix** · строки — факт, столбцы — прогноз")
+            st.dataframe(pd.DataFrame(score["confusion_matrix"], index=["Факт T", "Факт CT"],
+                                      columns=["Прогноз T", "Прогноз CT"]), width="stretch")
+        classification = {key: value for key, value in score.get("classification_report", {}).items()
+                          if isinstance(value, dict)}
+        if classification:
+            st.markdown("**Classification report**")
+            st.dataframe(pd.DataFrame(classification).T, width="stretch")
+        st.markdown("**Одинаковые параметры HGB для всех трёх версий**")
+        st.dataframe(pd.DataFrame([{"Параметр": key, "Значение": json.dumps(value, ensure_ascii=False)}
+                                   for key, value in report.get("parameters", {}).items()]), hide_index=True, width="stretch")
+        image = Path(root) / ABLATION_PATH / "comparison.png"
+        if image.is_file():
+            st.download_button("Скачать сравнение признаков (PNG)", image.read_bytes(),
+                               file_name="hgb_player_ablation.png", mime="image/png")
 
 
 def _render_details(root, definitions, records, control):

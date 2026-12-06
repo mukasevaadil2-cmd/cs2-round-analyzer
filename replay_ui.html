@@ -31,7 +31,7 @@ const outcomeTime=replay.outcome_time??duration;
 let t=0,playing=false,last=0;
 const fmt=s=>{let n=Math.floor(Math.max(0,s));return Math.floor(n/60)+':'+String(n%60).padStart(2,'0')};
 const safe=v=>String(v??'');
-$('modelQuality').textContent='ТЕСТ: '+(replay.model_metrics.test_accuracy*100).toFixed(1)+'% ВЕРНЫХ · '+replay.model_metrics.test_matches+' МАТЧЕЙ';
+$('modelQuality').textContent='КОНТРОЛЬ: '+(replay.model_metrics.test_accuracy*100).toFixed(1)+'% ВЕРНЫХ · '+replay.model_metrics.test_matches+' МАТЧЕЙ';
 $('mapName').textContent=replay.map.replace('de_','').toUpperCase();
 $('mapBadge').textContent=replay.map.replace('de_','').toUpperCase();
 $('roundLabel').textContent='ROUND '+replay.round;
@@ -41,7 +41,6 @@ $('impactText').textContent=impact?fmt(impact.time)+' · '+impact.text:'Нет �
 $('impactDelta').textContent=impact?(impact.delta_pp>0?'+':'')+impact.delta_pp+' п.п. CT':'';
 $('impactCard').style.cursor=impact?'pointer':'default';
 $('impactCard').onclick=()=>{if(impact){playing=false;$('play').textContent='▶ ИГРАТЬ';t=impact.after_time??impact.time;draw()}};
-$('impactCard').onclick=()=>{if(impact){t=impact.after_time;draw()}};
 $('seek').max=duration;
 for(const e of replay.events){const m=document.createElement('span');m.className='marker '+e.type;m.style.left=(e.time/duration*100)+'%';m.title=fmt(e.time)+' · '+e.text;$('markers').appendChild(m)}
 const resultMarker=document.createElement('span');resultMarker.className='marker result';resultMarker.style.left=(outcomeTime/duration*100)+'%';resultMarker.title='Раунд завершён';$('markers').appendChild(resultMarker);

@@ -22,6 +22,10 @@ def run_identity(run):
     keys = ("dataset_demos", "train_demos", "test_demos", "train_states", "test_states",
             "algorithm", "accuracy", "brier", "dataset_sha256")
     values = {key: run[key] for key in keys}
+    # Additive HGB variants share a parquet and may tie exactly on monitoring.
+    # Preserve both experiment identities without changing historical IDs.
+    if run.get("feature_set") in {"interactions", "motion", "height", "deep_sets"}:
+        values["feature_set"] = run["feature_set"]
     if run.get("tuning"):
         values.update(tuning=True, selected_candidate=run.get("selected_candidate"))
     return hashlib.sha256(json.dumps(values, sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:16]
@@ -114,8 +118,16 @@ def plot_long_history(report):
     runs = report["runs"]
     labels = []
     for i, run in enumerate(runs, 1):
-        algorithm = "HGB" if "HistGradientBoosting" in run["algorithm"] else "GRU" if "GRU" in run["algorithm"] else "MLP" if "MLP" in run["algorithm"] else "LR"
-        variant = "Зоны + C4: тюнинг" if run.get("tuning") else "Зоны + C4" if run.get("feature_set") == "tactical" else "Снаряжение" if run.get("feature_set") == "equipment" else "Исходные признаки"
+        algorithm = "Deep Sets" if "Deep Sets" in run["algorithm"] else "HGB" if "HistGradientBoosting" in run["algorithm"] else "GRU" if "GRU" in run["algorithm"] else "MLP" if "MLP" in run["algorithm"] else "LR"
+        feature_set = run.get("feature_set")
+        variant = ("Регуляризация HGB" if (run.get("selected_candidate") or "").startswith(("r_", "reg_")) else
+                   "Данные каждого игрока" if feature_set == "deep_sets" else
+                   "Высота игроков" if feature_set == "height" else
+                   "Взаимодействия + движение 5–10 с" if feature_set == "motion" else
+                   "Взаимодействия игроков" if feature_set == "interactions" else
+                   "Зоны + C4: тюнинг" if run.get("tuning") else
+                   "Зоны + C4" if feature_set == "tactical" else
+                   "Снаряжение" if feature_set == "equipment" else "Исходные признаки")
         labels.append(f"{i}. {algorithm} · {run['dataset_demos']} демо\n{variant}")
     fig, axes = plt.subplots(1, 2, figsize=(14, max(7, .52 * len(runs) + 2)), sharey=True)
     colors = ["#9AA8B6"] * (len(runs) - 1) + ["#336B87"]

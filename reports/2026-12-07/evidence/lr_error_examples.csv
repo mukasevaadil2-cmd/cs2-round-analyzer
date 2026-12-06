@@ -1,0 +1,4 @@
+﻿demo_filename,demo_sha256,round,tick,elapsed,ct_win,ct_probability,bomb_planted,ct_alive,t_alive,ct_hp,t_hp
+spirit-vs-furia-m3-mirage.dem,a97332744b47f84c2df2012bb51e5e61e24080b4f73bba014e551d1adac63e82,11,84815,40.0,0,0.9729962858885464,0,3,1,187,100
+2387411__falcons-vs-furia-m2-mirage.dem,103336a6551a4fea87763a4a2e5032e893f5e5e7d805f3dcea730b67bd012370,8,71421,60.0,1,0.025232162622836663,0,4,5,400,500
+aurora-vs-spirit-m1-mirage.dem,17accc02fe6ec2727063ba225593cab0efbf096033bb84e1f81c77173317eff7,7,51956,55.0,1,0.49978972917346143,0,4,4,373,400

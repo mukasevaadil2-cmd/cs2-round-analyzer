@@ -1,0 +1,491 @@
+{
+  "fold": 4,
+  "plan_sha256": "7e1fe2ab620d1783b6b3554112ec0c3a4cda10866feb304ad1068c4eb3a33434",
+  "parameters": {
+    "learning_rate": 0.1,
+    "max_leaf_nodes": 5,
+    "min_samples_leaf": 100,
+    "l2_regularization": 50.0,
+    "max_iter": 200,
+    "max_features": 1.0,
+    "max_bins": 255,
+    "random_state": 42,
+    "early_stopping": false
+  },
+  "train_demos": [
+    "2367848__mouz-vs-faze-m1-mirage.dem",
+    "2368525__faze-vs-mouz-m1-mirage.dem",
+    "2371545__natus-vincere-vs-faze-m2-mirage.dem",
+    "2372742__faze-vs-vitality-m3-mirage.dem",
+    "2373283__natus-vincere-vs-faze-m1-mirage.dem",
+    "2373288__mouz-vs-natus-vincere-m3-mirage.dem",
+    "2374309__g2-vs-spirit-m2-mirage.dem",
+    "2374324__natus-vincere-vs-mouz-m2-mirage.dem",
+    "2375021__spirit-vs-mouz-m2-mirage.dem",
+    "2375773__g2-vs-spirit-m2-mirage.dem",
+    "2375775__vitality-vs-g2-m3-mirage.dem",
+    "2376509__natus-vincere-vs-mouz-m3-mirage.dem",
+    "2376877__vitality-vs-spirit-m2-mirage.dem",
+    "2377012__natus-vincere-vs-mouz-m1-mirage.dem",
+    "2377047__g2-vs-spirit-m2-mirage.dem",
+    "2377712__natus-vincere-vs-spirit-m1-mirage.dem",
+    "2377733__mouz-vs-spirit-m3-mirage.dem",
+    "2378917__vitality-vs-spirit-m3-mirage.dem",
+    "2380067__g2-vs-natus-vincere-m1-mirage.dem",
+    "2380075__eternal-fire-vs-spirit-m3-mirage.dem",
+    "2381911__mouz-vs-vitality-m1-mirage.dem",
+    "2381917__vitality-vs-spirit-m1-mirage.dem",
+    "2382614__spirit-vs-mouz-m1-mirage.dem",
+    "2382618__mouz-vs-vitality-m1-mirage.dem",
+    "2383844__spirit-vs-mouz-m1-mirage.dem",
+    "2384154__mouz-vs-spirit-m2-mirage.dem",
+    "2384156__spirit-vs-the-mongolz-m2-mirage.dem",
+    "2384854__vitality-vs-mouz-m1-mirage.dem",
+    "2387409__furia-vs-the-mongolz-m1-mirage.dem",
+    "2387550__furia-vs-falcons-m4-mirage.dem",
+    "2388117__mouz-vs-falcons-m1-mirage.dem",
+    "2389279__vitality-vs-falcons-m3-mirage.dem",
+    "2389666__furia-vs-vitality-m1-mirage.dem",
+    "2389969__furia-vs-falcons-m1-mirage.dem",
+    "2393042__the-mongolz-vs-parivision-m2-mirage.dem",
+    "2393226__spirit-vs-falcons-m2-mirage.dem",
+    "2394148__the-mongolz-vs-aurora-m2-mirage.dem",
+    "2394222__the-mongolz-vs-parivision-m2-mirage.dem",
+    "2394991__natus-vincere-vs-falcons-m2-mirage.dem",
+    "2396003__nemiga-vs-g2-m2-mirage.dem",
+    "natus-vincere-vs-falcons-m2-mirage.dem",
+    "spirit-vs-mouz-m3-mirage.dem",
+    "the-mongolz-vs-mouz-m2-mirage.dem",
+    "vitality-vs-fut-m1-mirage.dem"
+  ],
+  "validation_demos": [
+    "2370722__spirit-vs-faze-m1-mirage.dem",
+    "2375424__natus-vincere-vs-spirit-m2-mirage.dem",
+    "2375777__g2-vs-natus-vincere-m3-mirage.dem",
+    "2376881__mouz-vs-vitality-m2-mirage.dem",
+    "2376883__g2-vs-vitality-m3-mirage.dem",
+    "2382689__mouz-vs-falcons-m2-mirage.dem",
+    "2383842__vitality-vs-mouz-m2-mirage.dem",
+    "2384385__the-mongolz-vs-vitality-m1-mirage.dem",
+    "2387413__mouz-vs-falcons-m3-mirage.dem",
+    "2395001__spirit-vs-falcons-m2-mirage.dem",
+    "2395002__furia-vs-falcons-m1-mirage.dem",
+    "vitality-vs-natus-vincere-m2-mirage.dem"
+  ],
+  "stages": {
+    "25": {
+      "train": {
+        "accuracy": 0.751935005763847,
+        "brier": 0.1596221001820103,
+        "round_weighted_accuracy": 0.7692748773414634,
+        "round_weighted_brier": 0.15171800527528084,
+        "log_loss": 0.4840497708718045,
+        "roc_auc": 0.8516052461620774,
+        "confusion_matrix": [
+          [
+            4798,
+            3568
+          ],
+          [
+            951,
+            8900
+          ]
+        ],
+        "class_order": [
+          "T",
+          "CT"
+        ],
+        "classification_report": {
+          "T": {
+            "precision": 0.8345799269438163,
+            "recall": 0.57351183361224,
+            "f1-score": 0.6798441374424371,
+            "support": 8366.0
+          },
+          "CT": {
+            "precision": 0.7138273981392365,
+            "recall": 0.9034615775048218,
+            "f1-score": 0.7975267709126753,
+            "support": 9851.0
+          },
+          "accuracy": 0.751935005763847,
+          "macro avg": {
+            "precision": 0.7742036625415264,
+            "recall": 0.7384867055585309,
+            "f1-score": 0.7386854541775563,
+            "support": 18217.0
+          },
+          "weighted avg": {
+            "precision": 0.7692819546512372,
+            "recall": 0.751935005763847,
+            "f1-score": 0.7434820373334903,
+            "support": 18217.0
+          }
+        },
+        "states": 18217
+      },
+      "validation": {
+        "accuracy": 0.7351339577434111,
+        "brier": 0.1711530279337169,
+        "round_weighted_accuracy": 0.7577107333944991,
+        "round_weighted_brier": 0.1615210767052777,
+        "log_loss": 0.5129523191656764,
+        "roc_auc": 0.8265330645371148,
+        "confusion_matrix": [
+          [
+            1163,
+            925
+          ],
+          [
+            291,
+            2212
+          ]
+        ],
+        "class_order": [
+          "T",
+          "CT"
+        ],
+        "classification_report": {
+          "T": {
+            "precision": 0.7998624484181568,
+            "recall": 0.5569923371647509,
+            "f1-score": 0.6566911349520045,
+            "support": 2088.0
+          },
+          "CT": {
+            "precision": 0.7051322919987248,
+            "recall": 0.8837395125848981,
+            "f1-score": 0.7843971631205674,
+            "support": 2503.0
+          },
+          "accuracy": 0.7351339577434111,
+          "macro avg": {
+            "precision": 0.7524973702084408,
+            "recall": 0.7203659248748245,
+            "f1-score": 0.7205441490362859,
+            "support": 4591.0
+          },
+          "weighted avg": {
+            "precision": 0.7482158395055368,
+            "recall": 0.7351339577434111,
+            "f1-score": 0.7263160943303345,
+            "support": 4591.0
+          }
+        },
+        "states": 4591
+      }
+    },
+    "50": {
+      "train": {
+        "accuracy": 0.7697205906570785,
+        "brier": 0.15048863730004333,
+        "round_weighted_accuracy": 0.7844124775418865,
+        "round_weighted_brier": 0.14251126453973298,
+        "log_loss": 0.45334936163227874,
+        "roc_auc": 0.8633819259585563,
+        "confusion_matrix": [
+          [
+            5252,
+            3114
+          ],
+          [
+            1081,
+            8770
+          ]
+        ],
+        "class_order": [
+          "T",
+          "CT"
+        ],
+        "classification_report": {
+          "T": {
+            "precision": 0.8293068056213485,
+            "recall": 0.627779105904853,
+            "f1-score": 0.71460643581196,
+            "support": 8366.0
+          },
+          "CT": {
+            "precision": 0.7379670144732413,
+            "recall": 0.8902649477210436,
+            "f1-score": 0.8069933287324592,
+            "support": 9851.0
+          },
+          "accuracy": 0.7697205906570785,
+          "macro avg": {
+            "precision": 0.7836369100472949,
+            "recall": 0.7590220268129483,
+            "f1-score": 0.7607998822722096,
+            "support": 18217.0
+          },
+          "weighted avg": {
+            "precision": 0.7799140251086404,
+            "recall": 0.7697205906570785,
+            "f1-score": 0.7645654456467209,
+            "support": 18217.0
+          }
+        },
+        "states": 18217
+      },
+      "validation": {
+        "accuracy": 0.7373121324330212,
+        "brier": 0.16431847074284464,
+        "round_weighted_accuracy": 0.7580034478728087,
+        "round_weighted_brier": 0.15461241256470826,
+        "log_loss": 0.4905589374112864,
+        "roc_auc": 0.835125148672168,
+        "confusion_matrix": [
+          [
+            1242,
+            846
+          ],
+          [
+            360,
+            2143
+          ]
+        ],
+        "class_order": [
+          "T",
+          "CT"
+        ],
+        "classification_report": {
+          "T": {
+            "precision": 0.7752808988764045,
+            "recall": 0.5948275862068966,
+            "f1-score": 0.6731707317073171,
+            "support": 2088.0
+          },
+          "CT": {
+            "precision": 0.7169621947139512,
+            "recall": 0.8561725928885338,
+            "f1-score": 0.78040786598689,
+            "support": 2503.0
+          },
+          "accuracy": 0.7373121324330212,
+          "macro avg": {
+            "precision": 0.7461215467951778,
+            "recall": 0.7255000895477152,
+            "f1-score": 0.7267892988471036,
+            "support": 4591.0
+          },
+          "weighted avg": {
+            "precision": 0.7434857090444245,
+            "recall": 0.7373121324330212,
+            "f1-score": 0.731636108989341,
+            "support": 4591.0
+          }
+        },
+        "states": 4591
+      }
+    },
+    "100": {
+      "train": {
+        "accuracy": 0.7853653181094582,
+        "brier": 0.14260496818094764,
+        "round_weighted_accuracy": 0.7978034382254349,
+        "round_weighted_brier": 0.13500319840000724,
+        "log_loss": 0.43065385496148345,
+        "roc_auc": 0.8779391646991281,
+        "confusion_matrix": [
+          [
+            5698,
+            2668
+          ],
+          [
+            1242,
+            8609
+          ]
+        ],
+        "class_order": [
+          "T",
+          "CT"
+        ],
+        "classification_report": {
+          "T": {
+            "precision": 0.8210374639769452,
+            "recall": 0.681090126703323,
+            "f1-score": 0.7445446230236509,
+            "support": 8366.0
+          },
+          "CT": {
+            "precision": 0.7634122550323668,
+            "recall": 0.8739214292965182,
+            "f1-score": 0.8149375236652783,
+            "support": 9851.0
+          },
+          "accuracy": 0.7853653181094582,
+          "macro avg": {
+            "precision": 0.7922248595046559,
+            "recall": 0.7775057779999206,
+            "f1-score": 0.7797410733444645,
+            "support": 18217.0
+          },
+          "weighted avg": {
+            "precision": 0.789876134816653,
+            "recall": 0.7853653181094582,
+            "f1-score": 0.7826101916804369,
+            "support": 18217.0
+          }
+        },
+        "states": 18217
+      },
+      "validation": {
+        "accuracy": 0.7425397516880854,
+        "brier": 0.16125880853672062,
+        "round_weighted_accuracy": 0.7610472795559702,
+        "round_weighted_brier": 0.15183014273648454,
+        "log_loss": 0.48066613442269934,
+        "roc_auc": 0.8418329039635196,
+        "confusion_matrix": [
+          [
+            1318,
+            770
+          ],
+          [
+            412,
+            2091
+          ]
+        ],
+        "class_order": [
+          "T",
+          "CT"
+        ],
+        "classification_report": {
+          "T": {
+            "precision": 0.761849710982659,
+            "recall": 0.6312260536398467,
+            "f1-score": 0.6904138292299633,
+            "support": 2088.0
+          },
+          "CT": {
+            "precision": 0.7308633344984271,
+            "recall": 0.8353975229724331,
+            "f1-score": 0.7796420581655481,
+            "support": 2503.0
+          },
+          "accuracy": 0.7425397516880854,
+          "macro avg": {
+            "precision": 0.7463565227405431,
+            "recall": 0.73331178830614,
+            "f1-score": 0.7350279436977557,
+            "support": 4591.0
+          },
+          "weighted avg": {
+            "precision": 0.744956027615194,
+            "recall": 0.7425397516880854,
+            "f1-score": 0.7390608030974799,
+            "support": 4591.0
+          }
+        },
+        "states": 4591
+      }
+    },
+    "200": {
+      "train": {
+        "accuracy": 0.8058406982488884,
+        "brier": 0.1324927111908116,
+        "round_weighted_accuracy": 0.8183175971491254,
+        "round_weighted_brier": 0.12522254038313038,
+        "log_loss": 0.4046304840448353,
+        "roc_auc": 0.8962832481769423,
+        "confusion_matrix": [
+          [
+            5981,
+            2385
+          ],
+          [
+            1152,
+            8699
+          ]
+        ],
+        "class_order": [
+          "T",
+          "CT"
+        ],
+        "classification_report": {
+          "T": {
+            "precision": 0.8384971260339268,
+            "recall": 0.7149175233086301,
+            "f1-score": 0.7717917284986128,
+            "support": 8366.0
+          },
+          "CT": {
+            "precision": 0.7848249729339588,
+            "recall": 0.8830575576083647,
+            "f1-score": 0.8310484834010031,
+            "support": 9851.0
+          },
+          "accuracy": 0.8058406982488884,
+          "macro avg": {
+            "precision": 0.8116610494839428,
+            "recall": 0.7989875404584974,
+            "f1-score": 0.801420105949808,
+            "support": 18217.0
+          },
+          "weighted avg": {
+            "precision": 0.8094734459445715,
+            "recall": 0.8058406982488884,
+            "f1-score": 0.8038353302191732,
+            "support": 18217.0
+          }
+        },
+        "states": 18217
+      },
+      "validation": {
+        "accuracy": 0.7407972119363972,
+        "brier": 0.16071253184273054,
+        "round_weighted_accuracy": 0.7559201340630248,
+        "round_weighted_brier": 0.15191920869944486,
+        "log_loss": 0.4777770595960073,
+        "roc_auc": 0.8438394042092018,
+        "confusion_matrix": [
+          [
+            1369,
+            719
+          ],
+          [
+            471,
+            2032
+          ]
+        ],
+        "class_order": [
+          "T",
+          "CT"
+        ],
+        "classification_report": {
+          "T": {
+            "precision": 0.7440217391304348,
+            "recall": 0.6556513409961686,
+            "f1-score": 0.6970468431771895,
+            "support": 2088.0
+          },
+          "CT": {
+            "precision": 0.7386404943656852,
+            "recall": 0.811825809029165,
+            "f1-score": 0.7735059002664636,
+            "support": 2503.0
+          },
+          "accuracy": 0.7407972119363972,
+          "macro avg": {
+            "precision": 0.7413311167480601,
+            "recall": 0.7337385750126668,
+            "f1-score": 0.7352763717218265,
+            "support": 4591.0
+          },
+          "weighted avg": {
+            "precision": 0.7410878999567977,
+            "recall": 0.7407972119363972,
+            "f1-score": 0.7387321012679003,
+            "support": 4591.0
+          }
+        },
+        "states": 4591
+      }
+    }
+  },
+  "elapsed_seconds": 4.921999999998661,
+  "native_early_stopping_used": false,
+  "artifacts": {
+    "model.joblib": "02ea82ace087bd0dc3ec5db0a3dc7e8759057a9685f6731080fcedeec55ac87e",
+    "validation_predictions.parquet": "3528dfdff0f3ee0bd60f05894fa39785291b63eb6c46e6c9f02f9385aa05e508"
+  }
+}

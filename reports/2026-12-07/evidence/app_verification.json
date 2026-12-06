@@ -1,0 +1,45 @@
+{
+  "date": "2026-12-07",
+  "scope": "Three-model defense application and portable source checkout",
+  "primary_models": ["tuned_position_70", "hgb_regularized_70", "tuned_mlp_70"],
+  "default_model": "tuned_position_70",
+  "default_sample": "Aurora versus Spirit, round 2",
+  "checks": {
+    "defense_acceptance_tests": {"passed": 6, "failed": 0},
+    "updated_legacy_replay_acceptance_test": {"passed": 1, "failed": 0},
+    "portable_checkout_acceptance_tests": {"passed": 6, "failed": 0, "elapsed_seconds": 22.996},
+    "portable_readiness_check": "passed, including MLP and saved model hashes",
+    "launcher_existing_server_no_browser": "passed",
+    "compile_changed_app_and_checker_files": "passed",
+    "missing_sample_round_negative_check": "passed, returns NOT READY without modifying files",
+    "release_source_hashes": {"checked": 21, "all_match": true},
+    "git_diff_whitespace_check": "passed"
+  },
+  "portable_snapshot": {
+    "selection": "git ls-files --cached --others --exclude-standard",
+    "files": 2015,
+    "bytes": 289075480,
+    "includes_venv": false,
+    "dem_files": 0,
+    "fresh_cwd_and_process": true,
+    "test_process_uses_original_project_modules": false
+  },
+  "behaviors_verified": [
+    "Exactly three models in the primary replay selector; LR selected by default",
+    "All three sample replay probabilities match direct predictions from their saved artifacts",
+    "Full original sample duration is retained past 90 seconds and forecasts freeze after the outcome",
+    "Largest event delta and initial round probability match the computed replay",
+    "The largest-change click handler is unique and pauses playback",
+    "OOF and both control-cohort metrics and confusion matrices match saved results",
+    "20 replay models and 22 experiments remain accessible in the archive",
+    "Missing TensorFlow produces an actionable warning without silently changing models",
+    "About page and README match the three-model defense flow"
+  ],
+  "limitations": [
+    "Portable tests used the existing Python environment; dependencies were not freshly installed",
+    "Launcher runtime check reused the already healthy local Streamlit server; a new cold server process was not started during this audit",
+    "No new training or full expensive ML audit was run",
+    "Streamlit emits a deprecation warning for the existing HTML iframe API; it works with the pinned installed version"
+  ],
+  "audit_fix": "Readiness check now validates the sample default round and each referenced round JSON, plus the two analysis comparison JSON files."
+}

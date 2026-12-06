@@ -1,0 +1,56 @@
+{
+  "status": "passed",
+  "source_columns_exact": true,
+  "source_hashes_unchanged": true,
+  "duplicate_state_keys": 0,
+  "duplicate_player_keys": 0,
+  "players_per_state": 10,
+  "finite_new_features": true,
+  "rounds": 1613,
+  "counts_by_split": {
+    "train": {
+      "demos": 56,
+      "rounds": 1268,
+      "states": 22808
+    },
+    "test": {
+      "demos": 9,
+      "rounds": 215,
+      "states": 3948
+    },
+    "holdout": {
+      "demos": 5,
+      "rounds": 130,
+      "states": 2334
+    }
+  },
+  "history_availability": {
+    "5s": {
+      "available": 27477,
+      "unavailable": 1613,
+      "actual_seconds_counts": {
+        "5.0": 27472,
+        "10.0": 5
+      }
+    },
+    "10s": {
+      "available": 25864,
+      "unavailable": 3226,
+      "actual_seconds_counts": {
+        "10.0": 25859,
+        "15.0": 5
+      }
+    }
+  },
+  "features": 224,
+  "states_sha256": "8683c8dd886e66e949eb3c95ab61ea3eb20572f8db73b07ae47cfc82e3b1b9ce",
+  "input_hashes": {
+    "tactical_states": "f59e7890bfa8a3d1f78446c441a63502d02b2870cf04731f6895f764a1b9b7e7",
+    "tactical_manifest": "58c99b4b603126e007946293f61e79f3fa0226835b45ccdea35b06884c183f3d",
+    "player_equipment": "07476bc2d0eafa8eb34c74327165714bf2aafbd8aec51f4ee1ad5c5afa1c2c45",
+    "equipment_manifest": "0e8cc3dca3b094ae11159d6ca9579fead0f28ad650be018f2b0cfeab11a940b8",
+    "zones": "494a64ecb05984636b4431f3e0023927ef1f767d5398ffa32133171a431a6bac",
+    "feature_code": "05a35d6652c111271c4d904660ba0fe64b268c52661d555e5d37a70aab7c8681",
+    "builder_code": "90512283f37f21fc54f4094145bac64cdd09587283856cf371802d1a459cbc09"
+  }
+}

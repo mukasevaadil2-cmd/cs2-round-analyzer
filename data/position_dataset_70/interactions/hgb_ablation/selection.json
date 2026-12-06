@@ -1,0 +1,1495 @@
+{
+  "selected_variant": "baseline",
+  "oof_models": {
+    "baseline": {
+      "algorithm": "HistGradientBoosting",
+      "accuracy": 0.7446071553840757,
+      "brier": 0.16336890016361805,
+      "round_weighted_accuracy": 0.7590320101143162,
+      "round_weighted_brier": 0.1555418882496793,
+      "log_loss": 0.48242264166113374,
+      "roc_auc": 0.8377982325430166,
+      "confusion_matrix": [
+        [
+          6888,
+          3566
+        ],
+        [
+          2259,
+          10095
+        ]
+      ],
+      "class_order": [
+        "T",
+        "CT"
+      ],
+      "classification_report": {
+        "T": {
+          "precision": 0.7530337815677272,
+          "recall": 0.6588865506026401,
+          "f1-score": 0.7028212846283353,
+          "support": 10454.0
+        },
+        "CT": {
+          "precision": 0.7389649366810629,
+          "recall": 0.8171442447790189,
+          "f1-score": 0.7760907168940996,
+          "support": 12354.0
+        },
+        "accuracy": 0.7446071553840757,
+        "macro avg": {
+          "precision": 0.745999359124395,
+          "recall": 0.7380153976908295,
+          "f1-score": 0.7394560007612174,
+          "support": 22808.0
+        },
+        "weighted avg": {
+          "precision": 0.7454133628668393,
+          "recall": 0.7446071553840757,
+          "f1-score": 0.7425078229574853,
+          "support": 22808.0
+        }
+      },
+      "states": 22808
+    },
+    "interactions": {
+      "algorithm": "HistGradientBoosting",
+      "accuracy": 0.7432479831638021,
+      "brier": 0.1629998330255994,
+      "round_weighted_accuracy": 0.7571558092224707,
+      "round_weighted_brier": 0.15507462132184802,
+      "log_loss": 0.4808014924425935,
+      "roc_auc": 0.8385901800216117,
+      "confusion_matrix": [
+        [
+          6912,
+          3542
+        ],
+        [
+          2314,
+          10040
+        ]
+      ],
+      "class_order": [
+        "T",
+        "CT"
+      ],
+      "classification_report": {
+        "T": {
+          "precision": 0.7491870799913288,
+          "recall": 0.6611823225559594,
+          "f1-score": 0.7024390243902439,
+          "support": 10454.0
+        },
+        "CT": {
+          "precision": 0.7392136651450449,
+          "recall": 0.8126922454265825,
+          "f1-score": 0.7742134484885873,
+          "support": 12354.0
+        },
+        "accuracy": 0.7432479831638021,
+        "macro avg": {
+          "precision": 0.7442003725681869,
+          "recall": 0.7369372839912709,
+          "f1-score": 0.7383262364394156,
+          "support": 22808.0
+        },
+        "weighted avg": {
+          "precision": 0.7437849593752734,
+          "recall": 0.7432479831638021,
+          "f1-score": 0.7413157884778857,
+          "support": 22808.0
+        }
+      },
+      "states": 22808,
+      "folds": [
+        {
+          "fold": 1,
+          "train_demos": [
+            "2367848__mouz-vs-faze-m1-mirage.dem",
+            "2370722__spirit-vs-faze-m1-mirage.dem",
+            "2372742__faze-vs-vitality-m3-mirage.dem",
+            "2373283__natus-vincere-vs-faze-m1-mirage.dem",
+            "2373288__mouz-vs-natus-vincere-m3-mirage.dem",
+            "2374309__g2-vs-spirit-m2-mirage.dem",
+            "2374324__natus-vincere-vs-mouz-m2-mirage.dem",
+            "2375424__natus-vincere-vs-spirit-m2-mirage.dem",
+            "2375777__g2-vs-natus-vincere-m3-mirage.dem",
+            "2376509__natus-vincere-vs-mouz-m3-mirage.dem",
+            "2376877__vitality-vs-spirit-m2-mirage.dem",
+            "2376881__mouz-vs-vitality-m2-mirage.dem",
+            "2376883__g2-vs-vitality-m3-mirage.dem",
+            "2377012__natus-vincere-vs-mouz-m1-mirage.dem",
+            "2377047__g2-vs-spirit-m2-mirage.dem",
+            "2377712__natus-vincere-vs-spirit-m1-mirage.dem",
+            "2378917__vitality-vs-spirit-m3-mirage.dem",
+            "2380067__g2-vs-natus-vincere-m1-mirage.dem",
+            "2380075__eternal-fire-vs-spirit-m3-mirage.dem",
+            "2381911__mouz-vs-vitality-m1-mirage.dem",
+            "2382614__spirit-vs-mouz-m1-mirage.dem",
+            "2382618__mouz-vs-vitality-m1-mirage.dem",
+            "2382689__mouz-vs-falcons-m2-mirage.dem",
+            "2383842__vitality-vs-mouz-m2-mirage.dem",
+            "2383844__spirit-vs-mouz-m1-mirage.dem",
+            "2384156__spirit-vs-the-mongolz-m2-mirage.dem",
+            "2384385__the-mongolz-vs-vitality-m1-mirage.dem",
+            "2387413__mouz-vs-falcons-m3-mirage.dem",
+            "2387550__furia-vs-falcons-m4-mirage.dem",
+            "2388117__mouz-vs-falcons-m1-mirage.dem",
+            "2389279__vitality-vs-falcons-m3-mirage.dem",
+            "2389666__furia-vs-vitality-m1-mirage.dem",
+            "2389969__furia-vs-falcons-m1-mirage.dem",
+            "2393042__the-mongolz-vs-parivision-m2-mirage.dem",
+            "2393226__spirit-vs-falcons-m2-mirage.dem",
+            "2394148__the-mongolz-vs-aurora-m2-mirage.dem",
+            "2394222__the-mongolz-vs-parivision-m2-mirage.dem",
+            "2394991__natus-vincere-vs-falcons-m2-mirage.dem",
+            "2395001__spirit-vs-falcons-m2-mirage.dem",
+            "2395002__furia-vs-falcons-m1-mirage.dem",
+            "natus-vincere-vs-falcons-m2-mirage.dem",
+            "spirit-vs-mouz-m3-mirage.dem",
+            "the-mongolz-vs-mouz-m2-mirage.dem",
+            "vitality-vs-fut-m1-mirage.dem",
+            "vitality-vs-natus-vincere-m2-mirage.dem"
+          ],
+          "validation_demos": [
+            "2368525__faze-vs-mouz-m1-mirage.dem",
+            "2371545__natus-vincere-vs-faze-m2-mirage.dem",
+            "2375021__spirit-vs-mouz-m2-mirage.dem",
+            "2375773__g2-vs-spirit-m2-mirage.dem",
+            "2375775__vitality-vs-g2-m3-mirage.dem",
+            "2377733__mouz-vs-spirit-m3-mirage.dem",
+            "2381917__vitality-vs-spirit-m1-mirage.dem",
+            "2384154__mouz-vs-spirit-m2-mirage.dem",
+            "2384854__vitality-vs-mouz-m1-mirage.dem",
+            "2387409__furia-vs-the-mongolz-m1-mirage.dem",
+            "2396003__nemiga-vs-g2-m2-mirage.dem"
+          ],
+          "train_rows": 18139,
+          "validation_rows": 4669,
+          "validation_keys_sha256": "1baf870faa15c220238d2b9269420db1d57bc6aae926b02388152f02ddf267df",
+          "parameters": {
+            "learning_rate": 0.1,
+            "max_leaf_nodes": 7,
+            "l2_regularization": 0.0,
+            "max_iter": 200,
+            "min_samples_leaf": 40,
+            "early_stopping": false,
+            "max_bins": 255,
+            "random_state": 42
+          },
+          "feature_count": 180,
+          "elapsed_seconds": 6.39100000000326,
+          "iterations": 200,
+          "early_stopping_used": false,
+          "accuracy": 0.7485542942814307,
+          "brier": 0.15584337241119775,
+          "round_weighted_accuracy": 0.7582488257052479,
+          "round_weighted_brier": 0.15094521588675844,
+          "log_loss": 0.4572277212198059,
+          "roc_auc": 0.8498404734289134,
+          "confusion_matrix": [
+            [
+              1442,
+              663
+            ],
+            [
+              511,
+              2053
+            ]
+          ],
+          "class_order": [
+            "T",
+            "CT"
+          ],
+          "classification_report": {
+            "T": {
+              "precision": 0.7383512544802867,
+              "recall": 0.6850356294536817,
+              "f1-score": 0.7106949236076885,
+              "support": 2105.0
+            },
+            "CT": {
+              "precision": 0.7558910162002945,
+              "recall": 0.8007020280811232,
+              "f1-score": 0.7776515151515152,
+              "support": 2564.0
+            },
+            "accuracy": 0.7485542942814307,
+            "macro avg": {
+              "precision": 0.7471211353402907,
+              "recall": 0.7428688287674025,
+              "f1-score": 0.7441732193796018,
+              "support": 4669.0
+            },
+            "weighted avg": {
+              "precision": 0.7479832846902031,
+              "recall": 0.7485542942814307,
+              "f1-score": 0.7474644033074896,
+              "support": 4669.0
+            }
+          },
+          "states": 4669,
+          "artifacts": {
+            "model.joblib": "d7fb24a6697b4905eddff30e401d2f5c4995a39a620173349bbca29ea256330a",
+            "validation_predictions.parquet": "7383b8f8f676eaa064d27cd05f3fefeb3b8fe1a5dc79497973704ecb91735b89"
+          }
+        },
+        {
+          "fold": 2,
+          "train_demos": [
+            "2367848__mouz-vs-faze-m1-mirage.dem",
+            "2368525__faze-vs-mouz-m1-mirage.dem",
+            "2370722__spirit-vs-faze-m1-mirage.dem",
+            "2371545__natus-vincere-vs-faze-m2-mirage.dem",
+            "2372742__faze-vs-vitality-m3-mirage.dem",
+            "2373288__mouz-vs-natus-vincere-m3-mirage.dem",
+            "2374309__g2-vs-spirit-m2-mirage.dem",
+            "2375021__spirit-vs-mouz-m2-mirage.dem",
+            "2375424__natus-vincere-vs-spirit-m2-mirage.dem",
+            "2375773__g2-vs-spirit-m2-mirage.dem",
+            "2375775__vitality-vs-g2-m3-mirage.dem",
+            "2375777__g2-vs-natus-vincere-m3-mirage.dem",
+            "2376509__natus-vincere-vs-mouz-m3-mirage.dem",
+            "2376881__mouz-vs-vitality-m2-mirage.dem",
+            "2376883__g2-vs-vitality-m3-mirage.dem",
+            "2377012__natus-vincere-vs-mouz-m1-mirage.dem",
+            "2377712__natus-vincere-vs-spirit-m1-mirage.dem",
+            "2377733__mouz-vs-spirit-m3-mirage.dem",
+            "2378917__vitality-vs-spirit-m3-mirage.dem",
+            "2380075__eternal-fire-vs-spirit-m3-mirage.dem",
+            "2381911__mouz-vs-vitality-m1-mirage.dem",
+            "2381917__vitality-vs-spirit-m1-mirage.dem",
+            "2382618__mouz-vs-vitality-m1-mirage.dem",
+            "2382689__mouz-vs-falcons-m2-mirage.dem",
+            "2383842__vitality-vs-mouz-m2-mirage.dem",
+            "2383844__spirit-vs-mouz-m1-mirage.dem",
+            "2384154__mouz-vs-spirit-m2-mirage.dem",
+            "2384156__spirit-vs-the-mongolz-m2-mirage.dem",
+            "2384385__the-mongolz-vs-vitality-m1-mirage.dem",
+            "2384854__vitality-vs-mouz-m1-mirage.dem",
+            "2387409__furia-vs-the-mongolz-m1-mirage.dem",
+            "2387413__mouz-vs-falcons-m3-mirage.dem",
+            "2387550__furia-vs-falcons-m4-mirage.dem",
+            "2388117__mouz-vs-falcons-m1-mirage.dem",
+            "2389666__furia-vs-vitality-m1-mirage.dem",
+            "2393226__spirit-vs-falcons-m2-mirage.dem",
+            "2394148__the-mongolz-vs-aurora-m2-mirage.dem",
+            "2394222__the-mongolz-vs-parivision-m2-mirage.dem",
+            "2395001__spirit-vs-falcons-m2-mirage.dem",
+            "2395002__furia-vs-falcons-m1-mirage.dem",
+            "2396003__nemiga-vs-g2-m2-mirage.dem",
+            "natus-vincere-vs-falcons-m2-mirage.dem",
+            "spirit-vs-mouz-m3-mirage.dem",
+            "the-mongolz-vs-mouz-m2-mirage.dem",
+            "vitality-vs-fut-m1-mirage.dem",
+            "vitality-vs-natus-vincere-m2-mirage.dem"
+          ],
+          "validation_demos": [
+            "2373283__natus-vincere-vs-faze-m1-mirage.dem",
+            "2374324__natus-vincere-vs-mouz-m2-mirage.dem",
+            "2376877__vitality-vs-spirit-m2-mirage.dem",
+            "2377047__g2-vs-spirit-m2-mirage.dem",
+            "2380067__g2-vs-natus-vincere-m1-mirage.dem",
+            "2382614__spirit-vs-mouz-m1-mirage.dem",
+            "2389279__vitality-vs-falcons-m3-mirage.dem",
+            "2389969__furia-vs-falcons-m1-mirage.dem",
+            "2393042__the-mongolz-vs-parivision-m2-mirage.dem",
+            "2394991__natus-vincere-vs-falcons-m2-mirage.dem"
+          ],
+          "train_rows": 18176,
+          "validation_rows": 4632,
+          "validation_keys_sha256": "4e8f533a30663058d842382bdb47013c54d3eab3b90c3939065a8fa78cc2ebd8",
+          "parameters": {
+            "learning_rate": 0.1,
+            "max_leaf_nodes": 7,
+            "l2_regularization": 0.0,
+            "max_iter": 200,
+            "min_samples_leaf": 40,
+            "early_stopping": false,
+            "max_bins": 255,
+            "random_state": 42
+          },
+          "feature_count": 180,
+          "elapsed_seconds": 6.75,
+          "iterations": 200,
+          "early_stopping_used": false,
+          "accuracy": 0.7549654576856649,
+          "brier": 0.15526352795521725,
+          "round_weighted_accuracy": 0.7764850299937177,
+          "round_weighted_brier": 0.1444392053982302,
+          "log_loss": 0.46420137691874747,
+          "roc_auc": 0.853085040807735,
+          "confusion_matrix": [
+            [
+              1447,
+              722
+            ],
+            [
+              413,
+              2050
+            ]
+          ],
+          "class_order": [
+            "T",
+            "CT"
+          ],
+          "classification_report": {
+            "T": {
+              "precision": 0.7779569892473118,
+              "recall": 0.6671277086214845,
+              "f1-score": 0.7182923802432365,
+              "support": 2169.0
+            },
+            "CT": {
+              "precision": 0.7395382395382395,
+              "recall": 0.832318311002842,
+              "f1-score": 0.7831900668576887,
+              "support": 2463.0
+            },
+            "accuracy": 0.7549654576856649,
+            "macro avg": {
+              "precision": 0.7587476143927756,
+              "recall": 0.7497230098121632,
+              "f1-score": 0.7507412235504626,
+              "support": 4632.0
+            },
+            "weighted avg": {
+              "precision": 0.7575283665069308,
+              "recall": 0.7549654576856649,
+              "f1-score": 0.7528008003925015,
+              "support": 4632.0
+            }
+          },
+          "states": 4632,
+          "artifacts": {
+            "model.joblib": "1a88fa03d8d6f879e642b22a99c846cff81f18ce2855d5f772b8e08c6de43a09",
+            "validation_predictions.parquet": "1bfb49d2494f52c4dfabea418ada3dc697951776cebec13b5657531b06ef1b2a"
+          }
+        },
+        {
+          "fold": 3,
+          "train_demos": [
+            "2367848__mouz-vs-faze-m1-mirage.dem",
+            "2368525__faze-vs-mouz-m1-mirage.dem",
+            "2370722__spirit-vs-faze-m1-mirage.dem",
+            "2371545__natus-vincere-vs-faze-m2-mirage.dem",
+            "2372742__faze-vs-vitality-m3-mirage.dem",
+            "2373283__natus-vincere-vs-faze-m1-mirage.dem",
+            "2373288__mouz-vs-natus-vincere-m3-mirage.dem",
+            "2374324__natus-vincere-vs-mouz-m2-mirage.dem",
+            "2375021__spirit-vs-mouz-m2-mirage.dem",
+            "2375424__natus-vincere-vs-spirit-m2-mirage.dem",
+            "2375773__g2-vs-spirit-m2-mirage.dem",
+            "2375775__vitality-vs-g2-m3-mirage.dem",
+            "2375777__g2-vs-natus-vincere-m3-mirage.dem",
+            "2376877__vitality-vs-spirit-m2-mirage.dem",
+            "2376881__mouz-vs-vitality-m2-mirage.dem",
+            "2376883__g2-vs-vitality-m3-mirage.dem",
+            "2377047__g2-vs-spirit-m2-mirage.dem",
+            "2377733__mouz-vs-spirit-m3-mirage.dem",
+            "2378917__vitality-vs-spirit-m3-mirage.dem",
+            "2380067__g2-vs-natus-vincere-m1-mirage.dem",
+            "2381917__vitality-vs-spirit-m1-mirage.dem",
+            "2382614__spirit-vs-mouz-m1-mirage.dem",
+            "2382689__mouz-vs-falcons-m2-mirage.dem",
+            "2383842__vitality-vs-mouz-m2-mirage.dem",
+            "2384154__mouz-vs-spirit-m2-mirage.dem",
+            "2384385__the-mongolz-vs-vitality-m1-mirage.dem",
+            "2384854__vitality-vs-mouz-m1-mirage.dem",
+            "2387409__furia-vs-the-mongolz-m1-mirage.dem",
+            "2387413__mouz-vs-falcons-m3-mirage.dem",
+            "2387550__furia-vs-falcons-m4-mirage.dem",
+            "2388117__mouz-vs-falcons-m1-mirage.dem",
+            "2389279__vitality-vs-falcons-m3-mirage.dem",
+            "2389969__furia-vs-falcons-m1-mirage.dem",
+            "2393042__the-mongolz-vs-parivision-m2-mirage.dem",
+            "2393226__spirit-vs-falcons-m2-mirage.dem",
+            "2394148__the-mongolz-vs-aurora-m2-mirage.dem",
+            "2394222__the-mongolz-vs-parivision-m2-mirage.dem",
+            "2394991__natus-vincere-vs-falcons-m2-mirage.dem",
+            "2395001__spirit-vs-falcons-m2-mirage.dem",
+            "2395002__furia-vs-falcons-m1-mirage.dem",
+            "2396003__nemiga-vs-g2-m2-mirage.dem",
+            "natus-vincere-vs-falcons-m2-mirage.dem",
+            "spirit-vs-mouz-m3-mirage.dem",
+            "vitality-vs-natus-vincere-m2-mirage.dem"
+          ],
+          "validation_demos": [
+            "2374309__g2-vs-spirit-m2-mirage.dem",
+            "2376509__natus-vincere-vs-mouz-m3-mirage.dem",
+            "2377012__natus-vincere-vs-mouz-m1-mirage.dem",
+            "2377712__natus-vincere-vs-spirit-m1-mirage.dem",
+            "2380075__eternal-fire-vs-spirit-m3-mirage.dem",
+            "2381911__mouz-vs-vitality-m1-mirage.dem",
+            "2382618__mouz-vs-vitality-m1-mirage.dem",
+            "2383844__spirit-vs-mouz-m1-mirage.dem",
+            "2384156__spirit-vs-the-mongolz-m2-mirage.dem",
+            "2389666__furia-vs-vitality-m1-mirage.dem",
+            "the-mongolz-vs-mouz-m2-mirage.dem",
+            "vitality-vs-fut-m1-mirage.dem"
+          ],
+          "train_rows": 18418,
+          "validation_rows": 4390,
+          "validation_keys_sha256": "effc6757dfab1e8ecf8d3c4c7cec62160cfb41ce0b3a16ef944e2806df3a3909",
+          "parameters": {
+            "learning_rate": 0.1,
+            "max_leaf_nodes": 7,
+            "l2_regularization": 0.0,
+            "max_iter": 200,
+            "min_samples_leaf": 40,
+            "early_stopping": false,
+            "max_bins": 255,
+            "random_state": 42
+          },
+          "feature_count": 180,
+          "elapsed_seconds": 6.389999999999418,
+          "iterations": 200,
+          "early_stopping_used": false,
+          "accuracy": 0.7332574031890661,
+          "brier": 0.16704201943581978,
+          "round_weighted_accuracy": 0.7510248453902694,
+          "round_weighted_brier": 0.15722449829403887,
+          "log_loss": 0.4844605893076959,
+          "roc_auc": 0.8315021006235904,
+          "confusion_matrix": [
+            [
+              1293,
+              760
+            ],
+            [
+              411,
+              1926
+            ]
+          ],
+          "class_order": [
+            "T",
+            "CT"
+          ],
+          "classification_report": {
+            "T": {
+              "precision": 0.7588028169014085,
+              "recall": 0.6298100340964442,
+              "f1-score": 0.6883151450625499,
+              "support": 2053.0
+            },
+            "CT": {
+              "precision": 0.7170513775130305,
+              "recall": 0.8241335044929397,
+              "f1-score": 0.7668723870197094,
+              "support": 2337.0
+            },
+            "accuracy": 0.7332574031890661,
+            "macro avg": {
+              "precision": 0.7379270972072195,
+              "recall": 0.726971769294692,
+              "f1-score": 0.7275937660411296,
+              "support": 4390.0
+            },
+            "weighted avg": {
+              "precision": 0.7365765950675499,
+              "recall": 0.7332574031890661,
+              "f1-score": 0.7301347975577394,
+              "support": 4390.0
+            }
+          },
+          "states": 4390,
+          "artifacts": {
+            "model.joblib": "38e86f20d82f7fb747742f42a3469c28b591fa60267534f8f8dcee018fb15cd5",
+            "validation_predictions.parquet": "5ec08ecc5d7e6bf04393a9069d1a54b2385ea58d8a6548ba009a2e3a0dc33691"
+          }
+        },
+        {
+          "fold": 4,
+          "train_demos": [
+            "2367848__mouz-vs-faze-m1-mirage.dem",
+            "2368525__faze-vs-mouz-m1-mirage.dem",
+            "2371545__natus-vincere-vs-faze-m2-mirage.dem",
+            "2372742__faze-vs-vitality-m3-mirage.dem",
+            "2373283__natus-vincere-vs-faze-m1-mirage.dem",
+            "2373288__mouz-vs-natus-vincere-m3-mirage.dem",
+            "2374309__g2-vs-spirit-m2-mirage.dem",
+            "2374324__natus-vincere-vs-mouz-m2-mirage.dem",
+            "2375021__spirit-vs-mouz-m2-mirage.dem",
+            "2375773__g2-vs-spirit-m2-mirage.dem",
+            "2375775__vitality-vs-g2-m3-mirage.dem",
+            "2376509__natus-vincere-vs-mouz-m3-mirage.dem",
+            "2376877__vitality-vs-spirit-m2-mirage.dem",
+            "2377012__natus-vincere-vs-mouz-m1-mirage.dem",
+            "2377047__g2-vs-spirit-m2-mirage.dem",
+            "2377712__natus-vincere-vs-spirit-m1-mirage.dem",
+            "2377733__mouz-vs-spirit-m3-mirage.dem",
+            "2378917__vitality-vs-spirit-m3-mirage.dem",
+            "2380067__g2-vs-natus-vincere-m1-mirage.dem",
+            "2380075__eternal-fire-vs-spirit-m3-mirage.dem",
+            "2381911__mouz-vs-vitality-m1-mirage.dem",
+            "2381917__vitality-vs-spirit-m1-mirage.dem",
+            "2382614__spirit-vs-mouz-m1-mirage.dem",
+            "2382618__mouz-vs-vitality-m1-mirage.dem",
+            "2383844__spirit-vs-mouz-m1-mirage.dem",
+            "2384154__mouz-vs-spirit-m2-mirage.dem",
+            "2384156__spirit-vs-the-mongolz-m2-mirage.dem",
+            "2384854__vitality-vs-mouz-m1-mirage.dem",
+            "2387409__furia-vs-the-mongolz-m1-mirage.dem",
+            "2387550__furia-vs-falcons-m4-mirage.dem",
+            "2388117__mouz-vs-falcons-m1-mirage.dem",
+            "2389279__vitality-vs-falcons-m3-mirage.dem",
+            "2389666__furia-vs-vitality-m1-mirage.dem",
+            "2389969__furia-vs-falcons-m1-mirage.dem",
+            "2393042__the-mongolz-vs-parivision-m2-mirage.dem",
+            "2393226__spirit-vs-falcons-m2-mirage.dem",
+            "2394148__the-mongolz-vs-aurora-m2-mirage.dem",
+            "2394222__the-mongolz-vs-parivision-m2-mirage.dem",
+            "2394991__natus-vincere-vs-falcons-m2-mirage.dem",
+            "2396003__nemiga-vs-g2-m2-mirage.dem",
+            "natus-vincere-vs-falcons-m2-mirage.dem",
+            "spirit-vs-mouz-m3-mirage.dem",
+            "the-mongolz-vs-mouz-m2-mirage.dem",
+            "vitality-vs-fut-m1-mirage.dem"
+          ],
+          "validation_demos": [
+            "2370722__spirit-vs-faze-m1-mirage.dem",
+            "2375424__natus-vincere-vs-spirit-m2-mirage.dem",
+            "2375777__g2-vs-natus-vincere-m3-mirage.dem",
+            "2376881__mouz-vs-vitality-m2-mirage.dem",
+            "2376883__g2-vs-vitality-m3-mirage.dem",
+            "2382689__mouz-vs-falcons-m2-mirage.dem",
+            "2383842__vitality-vs-mouz-m2-mirage.dem",
+            "2384385__the-mongolz-vs-vitality-m1-mirage.dem",
+            "2387413__mouz-vs-falcons-m3-mirage.dem",
+            "2395001__spirit-vs-falcons-m2-mirage.dem",
+            "2395002__furia-vs-falcons-m1-mirage.dem",
+            "vitality-vs-natus-vincere-m2-mirage.dem"
+          ],
+          "train_rows": 18217,
+          "validation_rows": 4591,
+          "validation_keys_sha256": "0e4384ce7a974a96e4ee8197968e77dd6ec837f795c2434838652c30fd48b37f",
+          "parameters": {
+            "learning_rate": 0.1,
+            "max_leaf_nodes": 7,
+            "l2_regularization": 0.0,
+            "max_iter": 200,
+            "min_samples_leaf": 40,
+            "early_stopping": false,
+            "max_bins": 255,
+            "random_state": 42
+          },
+          "feature_count": 180,
+          "elapsed_seconds": 6.484000000004016,
+          "iterations": 200,
+          "early_stopping_used": false,
+          "accuracy": 0.7460248311914616,
+          "brier": 0.16327434101922098,
+          "round_weighted_accuracy": 0.7592686028962681,
+          "round_weighted_brier": 0.15451912796325973,
+          "log_loss": 0.4836715011117514,
+          "roc_auc": 0.8410072663761341,
+          "confusion_matrix": [
+            [
+              1416,
+              672
+            ],
+            [
+              494,
+              2009
+            ]
+          ],
+          "class_order": [
+            "T",
+            "CT"
+          ],
+          "classification_report": {
+            "T": {
+              "precision": 0.7413612565445026,
+              "recall": 0.6781609195402298,
+              "f1-score": 0.7083541770885443,
+              "support": 2088.0
+            },
+            "CT": {
+              "precision": 0.7493472584856397,
+              "recall": 0.8026368357970436,
+              "f1-score": 0.7750771604938271,
+              "support": 2503.0
+            },
+            "accuracy": 0.7460248311914616,
+            "macro avg": {
+              "precision": 0.7453542575150711,
+              "recall": 0.7403988776686368,
+              "f1-score": 0.7417156687911857,
+              "support": 4591.0
+            },
+            "weighted avg": {
+              "precision": 0.7457152018415328,
+              "recall": 0.7460248311914616,
+              "f1-score": 0.7447313557998105,
+              "support": 4591.0
+            }
+          },
+          "states": 4591,
+          "artifacts": {
+            "model.joblib": "27928bac3c22c975d70b52664a732639005ad40b8b19d1513f7bb0b5d54c2222",
+            "validation_predictions.parquet": "394f9ff07ae64429e1eeb6b97296fb4dc3169381d89bd949a5ab8b955ced3ae3"
+          }
+        },
+        {
+          "fold": 5,
+          "train_demos": [
+            "2368525__faze-vs-mouz-m1-mirage.dem",
+            "2370722__spirit-vs-faze-m1-mirage.dem",
+            "2371545__natus-vincere-vs-faze-m2-mirage.dem",
+            "2373283__natus-vincere-vs-faze-m1-mirage.dem",
+            "2374309__g2-vs-spirit-m2-mirage.dem",
+            "2374324__natus-vincere-vs-mouz-m2-mirage.dem",
+            "2375021__spirit-vs-mouz-m2-mirage.dem",
+            "2375424__natus-vincere-vs-spirit-m2-mirage.dem",
+            "2375773__g2-vs-spirit-m2-mirage.dem",
+            "2375775__vitality-vs-g2-m3-mirage.dem",
+            "2375777__g2-vs-natus-vincere-m3-mirage.dem",
+            "2376509__natus-vincere-vs-mouz-m3-mirage.dem",
+            "2376877__vitality-vs-spirit-m2-mirage.dem",
+            "2376881__mouz-vs-vitality-m2-mirage.dem",
+            "2376883__g2-vs-vitality-m3-mirage.dem",
+            "2377012__natus-vincere-vs-mouz-m1-mirage.dem",
+            "2377047__g2-vs-spirit-m2-mirage.dem",
+            "2377712__natus-vincere-vs-spirit-m1-mirage.dem",
+            "2377733__mouz-vs-spirit-m3-mirage.dem",
+            "2380067__g2-vs-natus-vincere-m1-mirage.dem",
+            "2380075__eternal-fire-vs-spirit-m3-mirage.dem",
+            "2381911__mouz-vs-vitality-m1-mirage.dem",
+            "2381917__vitality-vs-spirit-m1-mirage.dem",
+            "2382614__spirit-vs-mouz-m1-mirage.dem",
+            "2382618__mouz-vs-vitality-m1-mirage.dem",
+            "2382689__mouz-vs-falcons-m2-mirage.dem",
+            "2383842__vitality-vs-mouz-m2-mirage.dem",
+            "2383844__spirit-vs-mouz-m1-mirage.dem",
+            "2384154__mouz-vs-spirit-m2-mirage.dem",
+            "2384156__spirit-vs-the-mongolz-m2-mirage.dem",
+            "2384385__the-mongolz-vs-vitality-m1-mirage.dem",
+            "2384854__vitality-vs-mouz-m1-mirage.dem",
+            "2387409__furia-vs-the-mongolz-m1-mirage.dem",
+            "2387413__mouz-vs-falcons-m3-mirage.dem",
+            "2389279__vitality-vs-falcons-m3-mirage.dem",
+            "2389666__furia-vs-vitality-m1-mirage.dem",
+            "2389969__furia-vs-falcons-m1-mirage.dem",
+            "2393042__the-mongolz-vs-parivision-m2-mirage.dem",
+            "2394991__natus-vincere-vs-falcons-m2-mirage.dem",
+            "2395001__spirit-vs-falcons-m2-mirage.dem",
+            "2395002__furia-vs-falcons-m1-mirage.dem",
+            "2396003__nemiga-vs-g2-m2-mirage.dem",
+            "the-mongolz-vs-mouz-m2-mirage.dem",
+            "vitality-vs-fut-m1-mirage.dem",
+            "vitality-vs-natus-vincere-m2-mirage.dem"
+          ],
+          "validation_demos": [
+            "2367848__mouz-vs-faze-m1-mirage.dem",
+            "2372742__faze-vs-vitality-m3-mirage.dem",
+            "2373288__mouz-vs-natus-vincere-m3-mirage.dem",
+            "2378917__vitality-vs-spirit-m3-mirage.dem",
+            "2387550__furia-vs-falcons-m4-mirage.dem",
+            "2388117__mouz-vs-falcons-m1-mirage.dem",
+            "2393226__spirit-vs-falcons-m2-mirage.dem",
+            "2394148__the-mongolz-vs-aurora-m2-mirage.dem",
+            "2394222__the-mongolz-vs-parivision-m2-mirage.dem",
+            "natus-vincere-vs-falcons-m2-mirage.dem",
+            "spirit-vs-mouz-m3-mirage.dem"
+          ],
+          "train_rows": 18282,
+          "validation_rows": 4526,
+          "validation_keys_sha256": "cbdb96a3f2c446fdb117c2d058b7618c8e1871bbf68821cda1d8d15907888a8d",
+          "parameters": {
+            "learning_rate": 0.1,
+            "max_leaf_nodes": 7,
+            "l2_regularization": 0.0,
+            "max_iter": 200,
+            "min_samples_leaf": 40,
+            "early_stopping": false,
+            "max_bins": 255,
+            "random_state": 42
+          },
+          "feature_count": 180,
+          "elapsed_seconds": 6.85899999999674,
+          "iterations": 200,
+          "early_stopping_used": false,
+          "accuracy": 0.7326557666813964,
+          "brier": 0.17410072015663505,
+          "round_weighted_accuracy": 0.7413279958970013,
+          "round_weighted_brier": 0.16788016217600768,
+          "log_loss": 0.5156486042207082,
+          "roc_auc": 0.8167286959378568,
+          "confusion_matrix": [
+            [
+              1314,
+              725
+            ],
+            [
+              485,
+              2002
+            ]
+          ],
+          "class_order": [
+            "T",
+            "CT"
+          ],
+          "classification_report": {
+            "T": {
+              "precision": 0.7304057809894385,
+              "recall": 0.6444335458558117,
+              "f1-score": 0.6847316310578426,
+              "support": 2039.0
+            },
+            "CT": {
+              "precision": 0.7341400806747341,
+              "recall": 0.8049859268194612,
+              "f1-score": 0.7679324894514767,
+              "support": 2487.0
+            },
+            "accuracy": 0.7326557666813964,
+            "macro avg": {
+              "precision": 0.7322729308320863,
+              "recall": 0.7247097363376365,
+              "f1-score": 0.7263320602546597,
+              "support": 4526.0
+            },
+            "weighted avg": {
+              "precision": 0.7324577481386498,
+              "recall": 0.7326557666813964,
+              "f1-score": 0.7304498225790463,
+              "support": 4526.0
+            }
+          },
+          "states": 4526,
+          "artifacts": {
+            "model.joblib": "f0fb0eb3e9a94741cebc22862041c342c1524cdc810a533bd39cc4250595977c",
+            "validation_predictions.parquet": "b693b1ddec2ff6b38c20a98d6c9d761d6d4943c5887b6b26ea24fe0a038f4fa1"
+          }
+        }
+      ]
+    },
+    "motion": {
+      "algorithm": "HistGradientBoosting",
+      "accuracy": 0.7434233602244826,
+      "brier": 0.1627246495934746,
+      "round_weighted_accuracy": 0.7576640728456577,
+      "round_weighted_brier": 0.15477951092783257,
+      "log_loss": 0.47982741187411904,
+      "roc_auc": 0.8388741085122364,
+      "confusion_matrix": [
+        [
+          6854,
+          3600
+        ],
+        [
+          2252,
+          10102
+        ]
+      ],
+      "class_order": [
+        "T",
+        "CT"
+      ],
+      "classification_report": {
+        "T": {
+          "precision": 0.7526905337140347,
+          "recall": 0.6556342070021045,
+          "f1-score": 0.7008179959100205,
+          "support": 10454.0
+        },
+        "CT": {
+          "precision": 0.7372646329003065,
+          "recall": 0.81771086287842,
+          "f1-score": 0.7754068160884249,
+          "support": 12354.0
+        },
+        "accuracy": 0.7434233602244826,
+        "macro avg": {
+          "precision": 0.7449775833071706,
+          "recall": 0.7366725349402623,
+          "f1-score": 0.7381124059992227,
+          "support": 22808.0
+        },
+        "weighted avg": {
+          "precision": 0.744335062885694,
+          "recall": 0.7434233602244826,
+          "f1-score": 0.7412191834093194,
+          "support": 22808.0
+        }
+      },
+      "states": 22808,
+      "folds": [
+        {
+          "fold": 1,
+          "train_demos": [
+            "2367848__mouz-vs-faze-m1-mirage.dem",
+            "2370722__spirit-vs-faze-m1-mirage.dem",
+            "2372742__faze-vs-vitality-m3-mirage.dem",
+            "2373283__natus-vincere-vs-faze-m1-mirage.dem",
+            "2373288__mouz-vs-natus-vincere-m3-mirage.dem",
+            "2374309__g2-vs-spirit-m2-mirage.dem",
+            "2374324__natus-vincere-vs-mouz-m2-mirage.dem",
+            "2375424__natus-vincere-vs-spirit-m2-mirage.dem",
+            "2375777__g2-vs-natus-vincere-m3-mirage.dem",
+            "2376509__natus-vincere-vs-mouz-m3-mirage.dem",
+            "2376877__vitality-vs-spirit-m2-mirage.dem",
+            "2376881__mouz-vs-vitality-m2-mirage.dem",
+            "2376883__g2-vs-vitality-m3-mirage.dem",
+            "2377012__natus-vincere-vs-mouz-m1-mirage.dem",
+            "2377047__g2-vs-spirit-m2-mirage.dem",
+            "2377712__natus-vincere-vs-spirit-m1-mirage.dem",
+            "2378917__vitality-vs-spirit-m3-mirage.dem",
+            "2380067__g2-vs-natus-vincere-m1-mirage.dem",
+            "2380075__eternal-fire-vs-spirit-m3-mirage.dem",
+            "2381911__mouz-vs-vitality-m1-mirage.dem",
+            "2382614__spirit-vs-mouz-m1-mirage.dem",
+            "2382618__mouz-vs-vitality-m1-mirage.dem",
+            "2382689__mouz-vs-falcons-m2-mirage.dem",
+            "2383842__vitality-vs-mouz-m2-mirage.dem",
+            "2383844__spirit-vs-mouz-m1-mirage.dem",
+            "2384156__spirit-vs-the-mongolz-m2-mirage.dem",
+            "2384385__the-mongolz-vs-vitality-m1-mirage.dem",
+            "2387413__mouz-vs-falcons-m3-mirage.dem",
+            "2387550__furia-vs-falcons-m4-mirage.dem",
+            "2388117__mouz-vs-falcons-m1-mirage.dem",
+            "2389279__vitality-vs-falcons-m3-mirage.dem",
+            "2389666__furia-vs-vitality-m1-mirage.dem",
+            "2389969__furia-vs-falcons-m1-mirage.dem",
+            "2393042__the-mongolz-vs-parivision-m2-mirage.dem",
+            "2393226__spirit-vs-falcons-m2-mirage.dem",
+            "2394148__the-mongolz-vs-aurora-m2-mirage.dem",
+            "2394222__the-mongolz-vs-parivision-m2-mirage.dem",
+            "2394991__natus-vincere-vs-falcons-m2-mirage.dem",
+            "2395001__spirit-vs-falcons-m2-mirage.dem",
+            "2395002__furia-vs-falcons-m1-mirage.dem",
+            "natus-vincere-vs-falcons-m2-mirage.dem",
+            "spirit-vs-mouz-m3-mirage.dem",
+            "the-mongolz-vs-mouz-m2-mirage.dem",
+            "vitality-vs-fut-m1-mirage.dem",
+            "vitality-vs-natus-vincere-m2-mirage.dem"
+          ],
+          "validation_demos": [
+            "2368525__faze-vs-mouz-m1-mirage.dem",
+            "2371545__natus-vincere-vs-faze-m2-mirage.dem",
+            "2375021__spirit-vs-mouz-m2-mirage.dem",
+            "2375773__g2-vs-spirit-m2-mirage.dem",
+            "2375775__vitality-vs-g2-m3-mirage.dem",
+            "2377733__mouz-vs-spirit-m3-mirage.dem",
+            "2381917__vitality-vs-spirit-m1-mirage.dem",
+            "2384154__mouz-vs-spirit-m2-mirage.dem",
+            "2384854__vitality-vs-mouz-m1-mirage.dem",
+            "2387409__furia-vs-the-mongolz-m1-mirage.dem",
+            "2396003__nemiga-vs-g2-m2-mirage.dem"
+          ],
+          "train_rows": 18139,
+          "validation_rows": 4669,
+          "validation_keys_sha256": "1baf870faa15c220238d2b9269420db1d57bc6aae926b02388152f02ddf267df",
+          "parameters": {
+            "learning_rate": 0.1,
+            "max_leaf_nodes": 7,
+            "l2_regularization": 0.0,
+            "max_iter": 200,
+            "min_samples_leaf": 40,
+            "early_stopping": false,
+            "max_bins": 255,
+            "random_state": 42
+          },
+          "feature_count": 224,
+          "elapsed_seconds": 10.562999999994645,
+          "iterations": 200,
+          "early_stopping_used": false,
+          "accuracy": 0.7536945812807881,
+          "brier": 0.15595861717825946,
+          "round_weighted_accuracy": 0.7649237125903614,
+          "round_weighted_brier": 0.15057351050419826,
+          "log_loss": 0.4572915082925396,
+          "roc_auc": 0.8493173337384801,
+          "confusion_matrix": [
+            [
+              1441,
+              664
+            ],
+            [
+              486,
+              2078
+            ]
+          ],
+          "class_order": [
+            "T",
+            "CT"
+          ],
+          "classification_report": {
+            "T": {
+              "precision": 0.7477944992215879,
+              "recall": 0.6845605700712589,
+              "f1-score": 0.714781746031746,
+              "support": 2105.0
+            },
+            "CT": {
+              "precision": 0.7578409919766593,
+              "recall": 0.8104524180967239,
+              "f1-score": 0.7832642291745194,
+              "support": 2564.0
+            },
+            "accuracy": 0.7536945812807881,
+            "macro avg": {
+              "precision": 0.7528177455991236,
+              "recall": 0.7475064940839914,
+              "f1-score": 0.7490229876031327,
+              "support": 4669.0
+            },
+            "weighted avg": {
+              "precision": 0.753311570848061,
+              "recall": 0.7536945812807881,
+              "f1-score": 0.752389175198178,
+              "support": 4669.0
+            }
+          },
+          "states": 4669,
+          "artifacts": {
+            "model.joblib": "695a337f616e2f3b452edc8d1f61a047988e3df8b9cc34fe58c9741d804aecd2",
+            "validation_predictions.parquet": "2551a5752ff79f94b5b16286b2ad83b6679be18e6da4a09800da72bfc133a952"
+          }
+        },
+        {
+          "fold": 2,
+          "train_demos": [
+            "2367848__mouz-vs-faze-m1-mirage.dem",
+            "2368525__faze-vs-mouz-m1-mirage.dem",
+            "2370722__spirit-vs-faze-m1-mirage.dem",
+            "2371545__natus-vincere-vs-faze-m2-mirage.dem",
+            "2372742__faze-vs-vitality-m3-mirage.dem",
+            "2373288__mouz-vs-natus-vincere-m3-mirage.dem",
+            "2374309__g2-vs-spirit-m2-mirage.dem",
+            "2375021__spirit-vs-mouz-m2-mirage.dem",
+            "2375424__natus-vincere-vs-spirit-m2-mirage.dem",
+            "2375773__g2-vs-spirit-m2-mirage.dem",
+            "2375775__vitality-vs-g2-m3-mirage.dem",
+            "2375777__g2-vs-natus-vincere-m3-mirage.dem",
+            "2376509__natus-vincere-vs-mouz-m3-mirage.dem",
+            "2376881__mouz-vs-vitality-m2-mirage.dem",
+            "2376883__g2-vs-vitality-m3-mirage.dem",
+            "2377012__natus-vincere-vs-mouz-m1-mirage.dem",
+            "2377712__natus-vincere-vs-spirit-m1-mirage.dem",
+            "2377733__mouz-vs-spirit-m3-mirage.dem",
+            "2378917__vitality-vs-spirit-m3-mirage.dem",
+            "2380075__eternal-fire-vs-spirit-m3-mirage.dem",
+            "2381911__mouz-vs-vitality-m1-mirage.dem",
+            "2381917__vitality-vs-spirit-m1-mirage.dem",
+            "2382618__mouz-vs-vitality-m1-mirage.dem",
+            "2382689__mouz-vs-falcons-m2-mirage.dem",
+            "2383842__vitality-vs-mouz-m2-mirage.dem",
+            "2383844__spirit-vs-mouz-m1-mirage.dem",
+            "2384154__mouz-vs-spirit-m2-mirage.dem",
+            "2384156__spirit-vs-the-mongolz-m2-mirage.dem",
+            "2384385__the-mongolz-vs-vitality-m1-mirage.dem",
+            "2384854__vitality-vs-mouz-m1-mirage.dem",
+            "2387409__furia-vs-the-mongolz-m1-mirage.dem",
+            "2387413__mouz-vs-falcons-m3-mirage.dem",
+            "2387550__furia-vs-falcons-m4-mirage.dem",
+            "2388117__mouz-vs-falcons-m1-mirage.dem",
+            "2389666__furia-vs-vitality-m1-mirage.dem",
+            "2393226__spirit-vs-falcons-m2-mirage.dem",
+            "2394148__the-mongolz-vs-aurora-m2-mirage.dem",
+            "2394222__the-mongolz-vs-parivision-m2-mirage.dem",
+            "2395001__spirit-vs-falcons-m2-mirage.dem",
+            "2395002__furia-vs-falcons-m1-mirage.dem",
+            "2396003__nemiga-vs-g2-m2-mirage.dem",
+            "natus-vincere-vs-falcons-m2-mirage.dem",
+            "spirit-vs-mouz-m3-mirage.dem",
+            "the-mongolz-vs-mouz-m2-mirage.dem",
+            "vitality-vs-fut-m1-mirage.dem",
+            "vitality-vs-natus-vincere-m2-mirage.dem"
+          ],
+          "validation_demos": [
+            "2373283__natus-vincere-vs-faze-m1-mirage.dem",
+            "2374324__natus-vincere-vs-mouz-m2-mirage.dem",
+            "2376877__vitality-vs-spirit-m2-mirage.dem",
+            "2377047__g2-vs-spirit-m2-mirage.dem",
+            "2380067__g2-vs-natus-vincere-m1-mirage.dem",
+            "2382614__spirit-vs-mouz-m1-mirage.dem",
+            "2389279__vitality-vs-falcons-m3-mirage.dem",
+            "2389969__furia-vs-falcons-m1-mirage.dem",
+            "2393042__the-mongolz-vs-parivision-m2-mirage.dem",
+            "2394991__natus-vincere-vs-falcons-m2-mirage.dem"
+          ],
+          "train_rows": 18176,
+          "validation_rows": 4632,
+          "validation_keys_sha256": "4e8f533a30663058d842382bdb47013c54d3eab3b90c3939065a8fa78cc2ebd8",
+          "parameters": {
+            "learning_rate": 0.1,
+            "max_leaf_nodes": 7,
+            "l2_regularization": 0.0,
+            "max_iter": 200,
+            "min_samples_leaf": 40,
+            "early_stopping": false,
+            "max_bins": 255,
+            "random_state": 42
+          },
+          "feature_count": 224,
+          "elapsed_seconds": 10.421999999998661,
+          "iterations": 200,
+          "early_stopping_used": false,
+          "accuracy": 0.7556131260794473,
+          "brier": 0.15480417852768139,
+          "round_weighted_accuracy": 0.7761040101279345,
+          "round_weighted_brier": 0.14450900962710572,
+          "log_loss": 0.4631996906236689,
+          "roc_auc": 0.8530732480171732,
+          "confusion_matrix": [
+            [
+              1431,
+              738
+            ],
+            [
+              394,
+              2069
+            ]
+          ],
+          "class_order": [
+            "T",
+            "CT"
+          ],
+          "classification_report": {
+            "T": {
+              "precision": 0.7841095890410958,
+              "recall": 0.6597510373443983,
+              "f1-score": 0.7165748622934401,
+              "support": 2169.0
+            },
+            "CT": {
+              "precision": 0.7370858567866049,
+              "recall": 0.8400324807145757,
+              "f1-score": 0.7851992409867172,
+              "support": 2463.0
+            },
+            "accuracy": 0.7556131260794473,
+            "macro avg": {
+              "precision": 0.7605977229138503,
+              "recall": 0.749891759029487,
+              "f1-score": 0.7508870516400787,
+              "support": 4632.0
+            },
+            "weighted avg": {
+              "precision": 0.7591053894420434,
+              "recall": 0.7556131260794473,
+              "f1-score": 0.7530648978550856,
+              "support": 4632.0
+            }
+          },
+          "states": 4632,
+          "artifacts": {
+            "model.joblib": "58c5728a3aeb38e278c821495413ff8874533b369990706b84610372928561ab",
+            "validation_predictions.parquet": "0ffa4041c93e41dd43dd9fe89cccdb8b74e3a1fedc83cf04bd8c0b0c72340ecc"
+          }
+        },
+        {
+          "fold": 3,
+          "train_demos": [
+            "2367848__mouz-vs-faze-m1-mirage.dem",
+            "2368525__faze-vs-mouz-m1-mirage.dem",
+            "2370722__spirit-vs-faze-m1-mirage.dem",
+            "2371545__natus-vincere-vs-faze-m2-mirage.dem",
+            "2372742__faze-vs-vitality-m3-mirage.dem",
+            "2373283__natus-vincere-vs-faze-m1-mirage.dem",
+            "2373288__mouz-vs-natus-vincere-m3-mirage.dem",
+            "2374324__natus-vincere-vs-mouz-m2-mirage.dem",
+            "2375021__spirit-vs-mouz-m2-mirage.dem",
+            "2375424__natus-vincere-vs-spirit-m2-mirage.dem",
+            "2375773__g2-vs-spirit-m2-mirage.dem",
+            "2375775__vitality-vs-g2-m3-mirage.dem",
+            "2375777__g2-vs-natus-vincere-m3-mirage.dem",
+            "2376877__vitality-vs-spirit-m2-mirage.dem",
+            "2376881__mouz-vs-vitality-m2-mirage.dem",
+            "2376883__g2-vs-vitality-m3-mirage.dem",
+            "2377047__g2-vs-spirit-m2-mirage.dem",
+            "2377733__mouz-vs-spirit-m3-mirage.dem",
+            "2378917__vitality-vs-spirit-m3-mirage.dem",
+            "2380067__g2-vs-natus-vincere-m1-mirage.dem",
+            "2381917__vitality-vs-spirit-m1-mirage.dem",
+            "2382614__spirit-vs-mouz-m1-mirage.dem",
+            "2382689__mouz-vs-falcons-m2-mirage.dem",
+            "2383842__vitality-vs-mouz-m2-mirage.dem",
+            "2384154__mouz-vs-spirit-m2-mirage.dem",
+            "2384385__the-mongolz-vs-vitality-m1-mirage.dem",
+            "2384854__vitality-vs-mouz-m1-mirage.dem",
+            "2387409__furia-vs-the-mongolz-m1-mirage.dem",
+            "2387413__mouz-vs-falcons-m3-mirage.dem",
+            "2387550__furia-vs-falcons-m4-mirage.dem",
+            "2388117__mouz-vs-falcons-m1-mirage.dem",
+            "2389279__vitality-vs-falcons-m3-mirage.dem",
+            "2389969__furia-vs-falcons-m1-mirage.dem",
+            "2393042__the-mongolz-vs-parivision-m2-mirage.dem",
+            "2393226__spirit-vs-falcons-m2-mirage.dem",
+            "2394148__the-mongolz-vs-aurora-m2-mirage.dem",
+            "2394222__the-mongolz-vs-parivision-m2-mirage.dem",
+            "2394991__natus-vincere-vs-falcons-m2-mirage.dem",
+            "2395001__spirit-vs-falcons-m2-mirage.dem",
+            "2395002__furia-vs-falcons-m1-mirage.dem",
+            "2396003__nemiga-vs-g2-m2-mirage.dem",
+            "natus-vincere-vs-falcons-m2-mirage.dem",
+            "spirit-vs-mouz-m3-mirage.dem",
+            "vitality-vs-natus-vincere-m2-mirage.dem"
+          ],
+          "validation_demos": [
+            "2374309__g2-vs-spirit-m2-mirage.dem",
+            "2376509__natus-vincere-vs-mouz-m3-mirage.dem",
+            "2377012__natus-vincere-vs-mouz-m1-mirage.dem",
+            "2377712__natus-vincere-vs-spirit-m1-mirage.dem",
+            "2380075__eternal-fire-vs-spirit-m3-mirage.dem",
+            "2381911__mouz-vs-vitality-m1-mirage.dem",
+            "2382618__mouz-vs-vitality-m1-mirage.dem",
+            "2383844__spirit-vs-mouz-m1-mirage.dem",
+            "2384156__spirit-vs-the-mongolz-m2-mirage.dem",
+            "2389666__furia-vs-vitality-m1-mirage.dem",
+            "the-mongolz-vs-mouz-m2-mirage.dem",
+            "vitality-vs-fut-m1-mirage.dem"
+          ],
+          "train_rows": 18418,
+          "validation_rows": 4390,
+          "validation_keys_sha256": "effc6757dfab1e8ecf8d3c4c7cec62160cfb41ce0b3a16ef944e2806df3a3909",
+          "parameters": {
+            "learning_rate": 0.1,
+            "max_leaf_nodes": 7,
+            "l2_regularization": 0.0,
+            "max_iter": 200,
+            "min_samples_leaf": 40,
+            "early_stopping": false,
+            "max_bins": 255,
+            "random_state": 42
+          },
+          "feature_count": 224,
+          "elapsed_seconds": 11.343999999997322,
+          "iterations": 200,
+          "early_stopping_used": false,
+          "accuracy": 0.7316628701594533,
+          "brier": 0.1662440455005015,
+          "round_weighted_accuracy": 0.749781946827259,
+          "round_weighted_brier": 0.15645826188740064,
+          "log_loss": 0.48239704152285895,
+          "roc_auc": 0.8340151996900286,
+          "confusion_matrix": [
+            [
+              1282,
+              771
+            ],
+            [
+              407,
+              1930
+            ]
+          ],
+          "class_order": [
+            "T",
+            "CT"
+          ],
+          "classification_report": {
+            "T": {
+              "precision": 0.7590290112492599,
+              "recall": 0.6244520214320507,
+              "f1-score": 0.6851950828433993,
+              "support": 2053.0
+            },
+            "CT": {
+              "precision": 0.7145501666049612,
+              "recall": 0.8258451005562687,
+              "f1-score": 0.7661770543866614,
+              "support": 2337.0
+            },
+            "accuracy": 0.7316628701594533,
+            "macro avg": {
+              "precision": 0.7367895889271106,
+              "recall": 0.7251485609941597,
+              "f1-score": 0.7256860686150304,
+              "support": 4390.0
+            },
+            "weighted avg": {
+              "precision": 0.7353508654784795,
+              "recall": 0.7316628701594533,
+              "f1-score": 0.7283055310203022,
+              "support": 4390.0
+            }
+          },
+          "states": 4390,
+          "artifacts": {
+            "model.joblib": "66cd16a1383b75c7f25879e699595166b457f9d25fc100598db4ddabca327512",
+            "validation_predictions.parquet": "622fb276b6af536191579b7e2800888488833aab32dddf5cb6ac0e77e30fc994"
+          }
+        },
+        {
+          "fold": 4,
+          "train_demos": [
+            "2367848__mouz-vs-faze-m1-mirage.dem",
+            "2368525__faze-vs-mouz-m1-mirage.dem",
+            "2371545__natus-vincere-vs-faze-m2-mirage.dem",
+            "2372742__faze-vs-vitality-m3-mirage.dem",
+            "2373283__natus-vincere-vs-faze-m1-mirage.dem",
+            "2373288__mouz-vs-natus-vincere-m3-mirage.dem",
+            "2374309__g2-vs-spirit-m2-mirage.dem",
+            "2374324__natus-vincere-vs-mouz-m2-mirage.dem",
+            "2375021__spirit-vs-mouz-m2-mirage.dem",
+            "2375773__g2-vs-spirit-m2-mirage.dem",
+            "2375775__vitality-vs-g2-m3-mirage.dem",
+            "2376509__natus-vincere-vs-mouz-m3-mirage.dem",
+            "2376877__vitality-vs-spirit-m2-mirage.dem",
+            "2377012__natus-vincere-vs-mouz-m1-mirage.dem",
+            "2377047__g2-vs-spirit-m2-mirage.dem",
+            "2377712__natus-vincere-vs-spirit-m1-mirage.dem",
+            "2377733__mouz-vs-spirit-m3-mirage.dem",
+            "2378917__vitality-vs-spirit-m3-mirage.dem",
+            "2380067__g2-vs-natus-vincere-m1-mirage.dem",
+            "2380075__eternal-fire-vs-spirit-m3-mirage.dem",
+            "2381911__mouz-vs-vitality-m1-mirage.dem",
+            "2381917__vitality-vs-spirit-m1-mirage.dem",
+            "2382614__spirit-vs-mouz-m1-mirage.dem",
+            "2382618__mouz-vs-vitality-m1-mirage.dem",
+            "2383844__spirit-vs-mouz-m1-mirage.dem",
+            "2384154__mouz-vs-spirit-m2-mirage.dem",
+            "2384156__spirit-vs-the-mongolz-m2-mirage.dem",
+            "2384854__vitality-vs-mouz-m1-mirage.dem",
+            "2387409__furia-vs-the-mongolz-m1-mirage.dem",
+            "2387550__furia-vs-falcons-m4-mirage.dem",
+            "2388117__mouz-vs-falcons-m1-mirage.dem",
+            "2389279__vitality-vs-falcons-m3-mirage.dem",
+            "2389666__furia-vs-vitality-m1-mirage.dem",
+            "2389969__furia-vs-falcons-m1-mirage.dem",
+            "2393042__the-mongolz-vs-parivision-m2-mirage.dem",
+            "2393226__spirit-vs-falcons-m2-mirage.dem",
+            "2394148__the-mongolz-vs-aurora-m2-mirage.dem",
+            "2394222__the-mongolz-vs-parivision-m2-mirage.dem",
+            "2394991__natus-vincere-vs-falcons-m2-mirage.dem",
+            "2396003__nemiga-vs-g2-m2-mirage.dem",
+            "natus-vincere-vs-falcons-m2-mirage.dem",
+            "spirit-vs-mouz-m3-mirage.dem",
+            "the-mongolz-vs-mouz-m2-mirage.dem",
+            "vitality-vs-fut-m1-mirage.dem"
+          ],
+          "validation_demos": [
+            "2370722__spirit-vs-faze-m1-mirage.dem",
+            "2375424__natus-vincere-vs-spirit-m2-mirage.dem",
+            "2375777__g2-vs-natus-vincere-m3-mirage.dem",
+            "2376881__mouz-vs-vitality-m2-mirage.dem",
+            "2376883__g2-vs-vitality-m3-mirage.dem",
+            "2382689__mouz-vs-falcons-m2-mirage.dem",
+            "2383842__vitality-vs-mouz-m2-mirage.dem",
+            "2384385__the-mongolz-vs-vitality-m1-mirage.dem",
+            "2387413__mouz-vs-falcons-m3-mirage.dem",
+            "2395001__spirit-vs-falcons-m2-mirage.dem",
+            "2395002__furia-vs-falcons-m1-mirage.dem",
+            "vitality-vs-natus-vincere-m2-mirage.dem"
+          ],
+          "train_rows": 18217,
+          "validation_rows": 4591,
+          "validation_keys_sha256": "0e4384ce7a974a96e4ee8197968e77dd6ec837f795c2434838652c30fd48b37f",
+          "parameters": {
+            "learning_rate": 0.1,
+            "max_leaf_nodes": 7,
+            "l2_regularization": 0.0,
+            "max_iter": 200,
+            "min_samples_leaf": 40,
+            "early_stopping": false,
+            "max_bins": 255,
+            "random_state": 42
+          },
+          "feature_count": 224,
+          "elapsed_seconds": 11.921999999998661,
+          "iterations": 200,
+          "early_stopping_used": false,
+          "accuracy": 0.7431932040949684,
+          "brier": 0.16377166784371713,
+          "round_weighted_accuracy": 0.7585385537766806,
+          "round_weighted_brier": 0.15442489752453048,
+          "log_loss": 0.4839621837840982,
+          "roc_auc": 0.8400877758949796,
+          "confusion_matrix": [
+            [
+              1391,
+              697
+            ],
+            [
+              482,
+              2021
+            ]
+          ],
+          "class_order": [
+            "T",
+            "CT"
+          ],
+          "classification_report": {
+            "T": {
+              "precision": 0.7426588360918313,
+              "recall": 0.6661877394636015,
+              "f1-score": 0.7023478919464782,
+              "support": 2088.0
+            },
+            "CT": {
+              "precision": 0.7435614422369389,
+              "recall": 0.8074310827007591,
+              "f1-score": 0.7741811913426546,
+              "support": 2503.0
+            },
+            "accuracy": 0.7431932040949684,
+            "macro avg": {
+              "precision": 0.7431101391643851,
+              "recall": 0.7368094110821803,
+              "f1-score": 0.7382645416445663,
+              "support": 4591.0
+            },
+            "weighted avg": {
+              "precision": 0.7431509343669791,
+              "recall": 0.7431932040949684,
+              "f1-score": 0.7415112002428471,
+              "support": 4591.0
+            }
+          },
+          "states": 4591,
+          "artifacts": {
+            "model.joblib": "22a9242e563fe57f6713c7a0eb275567884939b296362035d4ea19bc27fc3088",
+            "validation_predictions.parquet": "f95bcb6285d9bf2dab2dece1c229ea4ca84598893126611b93cb6019b00fd4a3"
+          }
+        },
+        {
+          "fold": 5,
+          "train_demos": [
+            "2368525__faze-vs-mouz-m1-mirage.dem",
+            "2370722__spirit-vs-faze-m1-mirage.dem",
+            "2371545__natus-vincere-vs-faze-m2-mirage.dem",
+            "2373283__natus-vincere-vs-faze-m1-mirage.dem",
+            "2374309__g2-vs-spirit-m2-mirage.dem",
+            "2374324__natus-vincere-vs-mouz-m2-mirage.dem",
+            "2375021__spirit-vs-mouz-m2-mirage.dem",
+            "2375424__natus-vincere-vs-spirit-m2-mirage.dem",
+            "2375773__g2-vs-spirit-m2-mirage.dem",
+            "2375775__vitality-vs-g2-m3-mirage.dem",
+            "2375777__g2-vs-natus-vincere-m3-mirage.dem",
+            "2376509__natus-vincere-vs-mouz-m3-mirage.dem",
+            "2376877__vitality-vs-spirit-m2-mirage.dem",
+            "2376881__mouz-vs-vitality-m2-mirage.dem",
+            "2376883__g2-vs-vitality-m3-mirage.dem",
+            "2377012__natus-vincere-vs-mouz-m1-mirage.dem",
+            "2377047__g2-vs-spirit-m2-mirage.dem",
+            "2377712__natus-vincere-vs-spirit-m1-mirage.dem",
+            "2377733__mouz-vs-spirit-m3-mirage.dem",
+            "2380067__g2-vs-natus-vincere-m1-mirage.dem",
+            "2380075__eternal-fire-vs-spirit-m3-mirage.dem",
+            "2381911__mouz-vs-vitality-m1-mirage.dem",
+            "2381917__vitality-vs-spirit-m1-mirage.dem",
+            "2382614__spirit-vs-mouz-m1-mirage.dem",
+            "2382618__mouz-vs-vitality-m1-mirage.dem",
+            "2382689__mouz-vs-falcons-m2-mirage.dem",
+            "2383842__vitality-vs-mouz-m2-mirage.dem",
+            "2383844__spirit-vs-mouz-m1-mirage.dem",
+            "2384154__mouz-vs-spirit-m2-mirage.dem",
+            "2384156__spirit-vs-the-mongolz-m2-mirage.dem",
+            "2384385__the-mongolz-vs-vitality-m1-mirage.dem",
+            "2384854__vitality-vs-mouz-m1-mirage.dem",
+            "2387409__furia-vs-the-mongolz-m1-mirage.dem",
+            "2387413__mouz-vs-falcons-m3-mirage.dem",
+            "2389279__vitality-vs-falcons-m3-mirage.dem",
+            "2389666__furia-vs-vitality-m1-mirage.dem",
+            "2389969__furia-vs-falcons-m1-mirage.dem",
+            "2393042__the-mongolz-vs-parivision-m2-mirage.dem",
+            "2394991__natus-vincere-vs-falcons-m2-mirage.dem",
+            "2395001__spirit-vs-falcons-m2-mirage.dem",
+            "2395002__furia-vs-falcons-m1-mirage.dem",
+            "2396003__nemiga-vs-g2-m2-mirage.dem",
+            "the-mongolz-vs-mouz-m2-mirage.dem",
+            "vitality-vs-fut-m1-mirage.dem",
+            "vitality-vs-natus-vincere-m2-mirage.dem"
+          ],
+          "validation_demos": [
+            "2367848__mouz-vs-faze-m1-mirage.dem",
+            "2372742__faze-vs-vitality-m3-mirage.dem",
+            "2373288__mouz-vs-natus-vincere-m3-mirage.dem",
+            "2378917__vitality-vs-spirit-m3-mirage.dem",
+            "2387550__furia-vs-falcons-m4-mirage.dem",
+            "2388117__mouz-vs-falcons-m1-mirage.dem",
+            "2393226__spirit-vs-falcons-m2-mirage.dem",
+            "2394148__the-mongolz-vs-aurora-m2-mirage.dem",
+            "2394222__the-mongolz-vs-parivision-m2-mirage.dem",
+            "natus-vincere-vs-falcons-m2-mirage.dem",
+            "spirit-vs-mouz-m3-mirage.dem"
+          ],
+          "train_rows": 18282,
+          "validation_rows": 4526,
+          "validation_keys_sha256": "cbdb96a3f2c446fdb117c2d058b7618c8e1871bbf68821cda1d8d15907888a8d",
+          "parameters": {
+            "learning_rate": 0.1,
+            "max_leaf_nodes": 7,
+            "l2_regularization": 0.0,
+            "max_iter": 200,
+            "min_samples_leaf": 40,
+            "early_stopping": false,
+            "max_bins": 255,
+            "random_state": 42
+          },
+          "feature_count": 224,
+          "elapsed_seconds": 10.39100000000326,
+          "iterations": 200,
+          "early_stopping_used": false,
+          "accuracy": 0.7319929297392841,
+          "brier": 0.17333472880352363,
+          "round_weighted_accuracy": 0.7393791633201346,
+          "round_weighted_brier": 0.16756026610535732,
+          "log_loss": 0.5134059197525542,
+          "roc_auc": 0.8181127443875391,
+          "confusion_matrix": [
+            [
+              1309,
+              730
+            ],
+            [
+              483,
+              2004
+            ]
+          ],
+          "class_order": [
+            "T",
+            "CT"
+          ],
+          "classification_report": {
+            "T": {
+              "precision": 0.73046875,
+              "recall": 0.6419813634134379,
+              "f1-score": 0.6833724876011485,
+              "support": 2039.0
+            },
+            "CT": {
+              "precision": 0.7329919531821507,
+              "recall": 0.8057901085645356,
+              "f1-score": 0.7676690289216626,
+              "support": 2487.0
+            },
+            "accuracy": 0.7319929297392841,
+            "macro avg": {
+              "precision": 0.7317303515910754,
+              "recall": 0.7238857359889868,
+              "f1-score": 0.7255207582614056,
+              "support": 4526.0
+            },
+            "weighted avg": {
+              "precision": 0.7318552295214337,
+              "recall": 0.7319929297392841,
+              "f1-score": 0.7296927479334769,
+              "support": 4526.0
+            }
+          },
+          "states": 4526,
+          "artifacts": {
+            "model.joblib": "c8f470075970498dfa63a83fc149c1d3b579fc9a1da137d31290814137074351",
+            "validation_predictions.parquet": "77d8e79385ab7ea3b97cdb0a2aaa506f9634b0b1f818e655d0c3bd8a8ad97585"
+          }
+        }
+      ]
+    }
+  },
+  "parameters": {
+    "learning_rate": 0.1,
+    "max_leaf_nodes": 7,
+    "l2_regularization": 0.0,
+    "max_iter": 200,
+    "min_samples_leaf": 40,
+    "early_stopping": false,
+    "max_bins": 255,
+    "random_state": 42
+  },
+  "plan_sha256": "8da88190eddd0e693ffa275aed95d5b5d57ede0bbafb20fc6d913232db3a4d69",
+  "monitoring_used_for_selection": false,
+  "selection_policy": "pooled training OOF accuracy@0.5; then round-weighted Brier; then order"
+}

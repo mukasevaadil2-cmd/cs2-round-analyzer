@@ -168,8 +168,8 @@ def _render_history(folder, runs):
             "accuracy_label": accuracy, "brier_label": brier,
         })
         if len(runs) > 13:
-            name = "HGB" if "HistGradientBoosting" in run["algorithm"] else "GRU" if "GRU" in run["algorithm"] else "MLP" if "MLP" in run["algorithm"] else "LR"
-            variant = "Тюнинг · зоны + C4" if run.get("tuning") else "Зоны + C4" if run.get("feature_set") == "tactical" else "Снаряжение" if run.get("feature_set") == "equipment" else "Исходные признаки"
+            name = "Deep Sets" if "Deep Sets" in run["algorithm"] else "HGB" if "HistGradientBoosting" in run["algorithm"] else "GRU" if "GRU" in run["algorithm"] else "MLP" if "MLP" in run["algorithm"] else "LR"
+            variant = "Данные каждого игрока" if run.get("feature_set") == "deep_sets" else "Тюнинг · зоны + C4" if run.get("tuning") else "Зоны + C4" if run.get("feature_set") == "tactical" else "Снаряжение" if run.get("feature_set") == "equipment" else "Исходные признаки"
             rows[-1]["Этап"] = f"{index}. {name} · {run['dataset_demos']} демо\n{variant}"
     data = pd.DataFrame(rows)
     labels = data["Этап"].tolist()
@@ -209,7 +209,7 @@ def _render_history(folder, runs):
     with st.expander("Подробности запусков"):
         st.dataframe(pd.DataFrame([{
             "Запуск": run["label"], "Алгоритм": run["algorithm"],
-            "Признаки": "Зоны и C4 · тюнинг" if run.get("tuning") else "Зоны и C4" if run.get("feature_set") == "tactical" else
+            "Признаки": "Данные каждого игрока + 136 признаков" if run.get("feature_set") == "deep_sets" else "Зоны и C4 · тюнинг" if run.get("tuning") else "Зоны и C4" if run.get("feature_set") == "tactical" else
                        "Со снаряжением" if run.get("feature_set") == "equipment" else "Исходные",
             "Обучающих состояний": run["train_states"],
             "Тестовых состояний": run["test_states"],

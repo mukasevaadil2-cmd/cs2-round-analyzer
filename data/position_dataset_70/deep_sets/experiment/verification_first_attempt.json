@@ -1,0 +1,1128 @@
+{
+  "passed": false,
+  "experiment": "deep_sets",
+  "plan_sha256": "a43d10ed09f85d9f9bb4a841bb3638e44ea40d7dcc4b677b0c66a4f8bf9fac83",
+  "comparison_sha256": "43c21935348d5791b8f9ce6fc9720e49582214002a270e77accdae47cc298f17",
+  "training_manifest_sha256": "302ac18549b467c54778990f954b435a732b081a506cd956bf42b5a41f4a6677",
+  "verifier_sha256": "e703fb5fc7130929be3ab076d0de1802f05ae55cf15d0912998c7139872f706f",
+  "error": "ValueError: fold1_inner_train_metrics",
+  "checks": 279,
+  "conditions": [
+    {
+      "name": "same_frozen_plan",
+      "passed": true
+    },
+    {
+      "name": "input_data/position_dataset_70/tactical/position_states.parquet",
+      "passed": true
+    },
+    {
+      "name": "input_tuning_plan.json",
+      "passed": true
+    },
+    {
+      "name": "input_data/position_dataset_70/tactical/feature_manifest.json",
+      "passed": true
+    },
+    {
+      "name": "input_data/position_dataset_70/deep_sets/player_data.npz",
+      "passed": true
+    },
+    {
+      "name": "input_data/position_dataset_70/deep_sets/metadata.parquet",
+      "passed": true
+    },
+    {
+      "name": "input_data/position_dataset_70/deep_sets/feature_manifest.json",
+      "passed": true
+    },
+    {
+      "name": "input_data/position_dataset_70/deep_sets/data_validation.json",
+      "passed": true
+    },
+    {
+      "name": "input_deep_sets.py",
+      "passed": true
+    },
+    {
+      "name": "input_build_deep_sets_dataset.py",
+      "passed": true
+    },
+    {
+      "name": "input_train_deep_sets.py",
+      "passed": true
+    },
+    {
+      "name": "input_tuning_common.py",
+      "passed": true
+    },
+    {
+      "name": "input_train_position_model.py",
+      "passed": true
+    },
+    {
+      "name": "input_data/position_dataset_70/equipment/player_equipment.parquet",
+      "passed": true
+    },
+    {
+      "name": "input_data/position_dataset_70/tactical/hgb/selection.json",
+      "passed": true
+    },
+    {
+      "name": "input_data/position_dataset_70/tactical/hgb/position_model.joblib",
+      "passed": true
+    },
+    {
+      "name": "input_data/position_dataset_70/tactical/hgb/validation_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "input_data/position_dataset_70/tactical/hgb/test_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "input_data/position_dataset_70/tactical/hgb/reused5_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "input_data/position_dataset_70/tactical/tuning/classic/selection.json",
+      "passed": true
+    },
+    {
+      "name": "input_data/position_dataset_70/tactical/tuning/classic/position_model.joblib",
+      "passed": true
+    },
+    {
+      "name": "input_data/position_dataset_70/tactical/tuning/classic/validation_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "input_data/position_dataset_70/tactical/tuning/classic/test_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "input_data/position_dataset_70/tactical/tuning/classic/reused5_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "input_data/position_dataset_70/tactical/hgb/candidates/hgb_lr_0_1_leaf_7_l2_0/fold_1/history.json",
+      "passed": true
+    },
+    {
+      "name": "input_data/position_dataset_70/tactical/hgb/candidates/hgb_lr_0_1_leaf_7_l2_0/fold_1/validation_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "input_data/position_dataset_70/tactical/tuning/classic/candidates/lr_c_0_01_none/fold_1/history.json",
+      "passed": true
+    },
+    {
+      "name": "input_data/position_dataset_70/tactical/tuning/classic/candidates/lr_c_0_01_none/fold_1/validation_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "input_data/position_dataset_70/tactical/hgb/candidates/hgb_lr_0_1_leaf_7_l2_0/fold_2/history.json",
+      "passed": true
+    },
+    {
+      "name": "input_data/position_dataset_70/tactical/hgb/candidates/hgb_lr_0_1_leaf_7_l2_0/fold_2/validation_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "input_data/position_dataset_70/tactical/tuning/classic/candidates/lr_c_0_01_none/fold_2/history.json",
+      "passed": true
+    },
+    {
+      "name": "input_data/position_dataset_70/tactical/tuning/classic/candidates/lr_c_0_01_none/fold_2/validation_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "input_data/position_dataset_70/tactical/hgb/candidates/hgb_lr_0_1_leaf_7_l2_0/fold_3/history.json",
+      "passed": true
+    },
+    {
+      "name": "input_data/position_dataset_70/tactical/hgb/candidates/hgb_lr_0_1_leaf_7_l2_0/fold_3/validation_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "input_data/position_dataset_70/tactical/tuning/classic/candidates/lr_c_0_01_none/fold_3/history.json",
+      "passed": true
+    },
+    {
+      "name": "input_data/position_dataset_70/tactical/tuning/classic/candidates/lr_c_0_01_none/fold_3/validation_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "input_data/position_dataset_70/tactical/hgb/candidates/hgb_lr_0_1_leaf_7_l2_0/fold_4/history.json",
+      "passed": true
+    },
+    {
+      "name": "input_data/position_dataset_70/tactical/hgb/candidates/hgb_lr_0_1_leaf_7_l2_0/fold_4/validation_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "input_data/position_dataset_70/tactical/tuning/classic/candidates/lr_c_0_01_none/fold_4/history.json",
+      "passed": true
+    },
+    {
+      "name": "input_data/position_dataset_70/tactical/tuning/classic/candidates/lr_c_0_01_none/fold_4/validation_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "input_data/position_dataset_70/tactical/hgb/candidates/hgb_lr_0_1_leaf_7_l2_0/fold_5/history.json",
+      "passed": true
+    },
+    {
+      "name": "input_data/position_dataset_70/tactical/hgb/candidates/hgb_lr_0_1_leaf_7_l2_0/fold_5/validation_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "input_data/position_dataset_70/tactical/tuning/classic/candidates/lr_c_0_01_none/fold_5/history.json",
+      "passed": true
+    },
+    {
+      "name": "input_data/position_dataset_70/tactical/tuning/classic/candidates/lr_c_0_01_none/fold_5/validation_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "completed_training_data/position_dataset_70/deep_sets/experiment/plan.json",
+      "passed": true
+    },
+    {
+      "name": "completed_training_data/position_dataset_70/deep_sets/experiment/selection.json",
+      "passed": true
+    },
+    {
+      "name": "completed_training_data/position_dataset_70/deep_sets/experiment/validation_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "completed_training_data/position_dataset_70/deep_sets/experiment/deep_sets/feature_schema.json",
+      "passed": true
+    },
+    {
+      "name": "completed_training_data/position_dataset_70/deep_sets/experiment/deep_sets/model.keras",
+      "passed": true
+    },
+    {
+      "name": "completed_training_data/position_dataset_70/deep_sets/experiment/deep_sets/preprocessing.npz",
+      "passed": true
+    },
+    {
+      "name": "completed_training_data/position_dataset_70/deep_sets/experiment/deep_sets/training.json",
+      "passed": true
+    },
+    {
+      "name": "completed_training_data/position_dataset_70/deep_sets/experiment/deep_sets/train_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "completed_training_data/position_dataset_70/deep_sets/experiment/fold_1/feature_schema.json",
+      "passed": true
+    },
+    {
+      "name": "completed_training_data/position_dataset_70/deep_sets/experiment/fold_1/history.json",
+      "passed": true
+    },
+    {
+      "name": "completed_training_data/position_dataset_70/deep_sets/experiment/fold_1/model.keras",
+      "passed": true
+    },
+    {
+      "name": "completed_training_data/position_dataset_70/deep_sets/experiment/fold_1/preprocessing.npz",
+      "passed": true
+    },
+    {
+      "name": "completed_training_data/position_dataset_70/deep_sets/experiment/fold_1/train_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "completed_training_data/position_dataset_70/deep_sets/experiment/fold_1/validation_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "completed_training_data/position_dataset_70/deep_sets/experiment/fold_2/feature_schema.json",
+      "passed": true
+    },
+    {
+      "name": "completed_training_data/position_dataset_70/deep_sets/experiment/fold_2/history.json",
+      "passed": true
+    },
+    {
+      "name": "completed_training_data/position_dataset_70/deep_sets/experiment/fold_2/model.keras",
+      "passed": true
+    },
+    {
+      "name": "completed_training_data/position_dataset_70/deep_sets/experiment/fold_2/preprocessing.npz",
+      "passed": true
+    },
+    {
+      "name": "completed_training_data/position_dataset_70/deep_sets/experiment/fold_2/train_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "completed_training_data/position_dataset_70/deep_sets/experiment/fold_2/validation_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "completed_training_data/position_dataset_70/deep_sets/experiment/fold_3/feature_schema.json",
+      "passed": true
+    },
+    {
+      "name": "completed_training_data/position_dataset_70/deep_sets/experiment/fold_3/history.json",
+      "passed": true
+    },
+    {
+      "name": "completed_training_data/position_dataset_70/deep_sets/experiment/fold_3/model.keras",
+      "passed": true
+    },
+    {
+      "name": "completed_training_data/position_dataset_70/deep_sets/experiment/fold_3/preprocessing.npz",
+      "passed": true
+    },
+    {
+      "name": "completed_training_data/position_dataset_70/deep_sets/experiment/fold_3/train_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "completed_training_data/position_dataset_70/deep_sets/experiment/fold_3/validation_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "completed_training_data/position_dataset_70/deep_sets/experiment/fold_4/feature_schema.json",
+      "passed": true
+    },
+    {
+      "name": "completed_training_data/position_dataset_70/deep_sets/experiment/fold_4/history.json",
+      "passed": true
+    },
+    {
+      "name": "completed_training_data/position_dataset_70/deep_sets/experiment/fold_4/model.keras",
+      "passed": true
+    },
+    {
+      "name": "completed_training_data/position_dataset_70/deep_sets/experiment/fold_4/preprocessing.npz",
+      "passed": true
+    },
+    {
+      "name": "completed_training_data/position_dataset_70/deep_sets/experiment/fold_4/train_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "completed_training_data/position_dataset_70/deep_sets/experiment/fold_4/validation_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "completed_training_data/position_dataset_70/deep_sets/experiment/fold_5/feature_schema.json",
+      "passed": true
+    },
+    {
+      "name": "completed_training_data/position_dataset_70/deep_sets/experiment/fold_5/history.json",
+      "passed": true
+    },
+    {
+      "name": "completed_training_data/position_dataset_70/deep_sets/experiment/fold_5/model.keras",
+      "passed": true
+    },
+    {
+      "name": "completed_training_data/position_dataset_70/deep_sets/experiment/fold_5/preprocessing.npz",
+      "passed": true
+    },
+    {
+      "name": "completed_training_data/position_dataset_70/deep_sets/experiment/fold_5/train_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "completed_training_data/position_dataset_70/deep_sets/experiment/fold_5/validation_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "completed_training_data/position_dataset_70/deep_sets/experiment/baselines/hgb/train_metrics.json",
+      "passed": true
+    },
+    {
+      "name": "completed_training_data/position_dataset_70/deep_sets/experiment/baselines/hgb/train_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "completed_training_data/position_dataset_70/deep_sets/experiment/baselines/lr/train_metrics.json",
+      "passed": true
+    },
+    {
+      "name": "completed_training_data/position_dataset_70/deep_sets/experiment/baselines/lr/train_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "completed_training_data/position_dataset_70/deep_sets/experiment/fold_1/inner/feature_schema.json",
+      "passed": true
+    },
+    {
+      "name": "completed_training_data/position_dataset_70/deep_sets/experiment/fold_1/inner/history.json",
+      "passed": true
+    },
+    {
+      "name": "completed_training_data/position_dataset_70/deep_sets/experiment/fold_1/inner/model.keras",
+      "passed": true
+    },
+    {
+      "name": "completed_training_data/position_dataset_70/deep_sets/experiment/fold_1/inner/preprocessing.npz",
+      "passed": true
+    },
+    {
+      "name": "completed_training_data/position_dataset_70/deep_sets/experiment/fold_1/inner/train_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "completed_training_data/position_dataset_70/deep_sets/experiment/fold_1/inner/validation_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "completed_training_data/position_dataset_70/deep_sets/experiment/fold_2/inner/feature_schema.json",
+      "passed": true
+    },
+    {
+      "name": "completed_training_data/position_dataset_70/deep_sets/experiment/fold_2/inner/history.json",
+      "passed": true
+    },
+    {
+      "name": "completed_training_data/position_dataset_70/deep_sets/experiment/fold_2/inner/model.keras",
+      "passed": true
+    },
+    {
+      "name": "completed_training_data/position_dataset_70/deep_sets/experiment/fold_2/inner/preprocessing.npz",
+      "passed": true
+    },
+    {
+      "name": "completed_training_data/position_dataset_70/deep_sets/experiment/fold_2/inner/train_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "completed_training_data/position_dataset_70/deep_sets/experiment/fold_2/inner/validation_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "completed_training_data/position_dataset_70/deep_sets/experiment/fold_3/inner/feature_schema.json",
+      "passed": true
+    },
+    {
+      "name": "completed_training_data/position_dataset_70/deep_sets/experiment/fold_3/inner/history.json",
+      "passed": true
+    },
+    {
+      "name": "completed_training_data/position_dataset_70/deep_sets/experiment/fold_3/inner/model.keras",
+      "passed": true
+    },
+    {
+      "name": "completed_training_data/position_dataset_70/deep_sets/experiment/fold_3/inner/preprocessing.npz",
+      "passed": true
+    },
+    {
+      "name": "completed_training_data/position_dataset_70/deep_sets/experiment/fold_3/inner/train_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "completed_training_data/position_dataset_70/deep_sets/experiment/fold_3/inner/validation_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "completed_training_data/position_dataset_70/deep_sets/experiment/fold_4/inner/feature_schema.json",
+      "passed": true
+    },
+    {
+      "name": "completed_training_data/position_dataset_70/deep_sets/experiment/fold_4/inner/history.json",
+      "passed": true
+    },
+    {
+      "name": "completed_training_data/position_dataset_70/deep_sets/experiment/fold_4/inner/model.keras",
+      "passed": true
+    },
+    {
+      "name": "completed_training_data/position_dataset_70/deep_sets/experiment/fold_4/inner/preprocessing.npz",
+      "passed": true
+    },
+    {
+      "name": "completed_training_data/position_dataset_70/deep_sets/experiment/fold_4/inner/train_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "completed_training_data/position_dataset_70/deep_sets/experiment/fold_4/inner/validation_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "completed_training_data/position_dataset_70/deep_sets/experiment/fold_5/inner/feature_schema.json",
+      "passed": true
+    },
+    {
+      "name": "completed_training_data/position_dataset_70/deep_sets/experiment/fold_5/inner/history.json",
+      "passed": true
+    },
+    {
+      "name": "completed_training_data/position_dataset_70/deep_sets/experiment/fold_5/inner/model.keras",
+      "passed": true
+    },
+    {
+      "name": "completed_training_data/position_dataset_70/deep_sets/experiment/fold_5/inner/preprocessing.npz",
+      "passed": true
+    },
+    {
+      "name": "completed_training_data/position_dataset_70/deep_sets/experiment/fold_5/inner/train_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "completed_training_data/position_dataset_70/deep_sets/experiment/fold_5/inner/validation_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "fixed_small_architecture",
+      "passed": true
+    },
+    {
+      "name": "fixed_training_budget",
+      "passed": true
+    },
+    {
+      "name": "fixed_settings",
+      "passed": true
+    },
+    {
+      "name": "all_states_fixed_threshold_no_new_parameter_search",
+      "passed": true
+    },
+    {
+      "name": "controls_not_used_for_training_or_selection",
+      "passed": true
+    },
+    {
+      "name": "same_three_models_and_selected_version",
+      "passed": true
+    },
+    {
+      "name": "raw_source_manifest_fields",
+      "passed": true
+    },
+    {
+      "name": "raw_source_data/position_dataset_70/tactical/position_states.parquet",
+      "passed": true
+    },
+    {
+      "name": "raw_source_data/position_dataset_70/equipment/player_equipment.parquet",
+      "passed": true
+    },
+    {
+      "name": "raw_source_data/position_dataset_70/tactical/feature_manifest.json",
+      "passed": true
+    },
+    {
+      "name": "raw_source_data/position_dataset_70/equipment/dataset_manifest.json",
+      "passed": true
+    },
+    {
+      "name": "raw_source_deep_sets.py",
+      "passed": true
+    },
+    {
+      "name": "raw_source_build_deep_sets_dataset.py",
+      "passed": true
+    },
+    {
+      "name": "raw_source_test_deep_sets.py",
+      "passed": true
+    },
+    {
+      "name": "raw_archive_hash",
+      "passed": true
+    },
+    {
+      "name": "raw_metadata_hash",
+      "passed": true
+    },
+    {
+      "name": "raw_metadata_all29090_unchanged",
+      "passed": true
+    },
+    {
+      "name": "raw_keys_no_labels_names_ids",
+      "passed": true
+    },
+    {
+      "name": "exact_population_and_unique_current_keys",
+      "passed": true
+    },
+    {
+      "name": "no_extra_or_missing_player_keys",
+      "passed": true
+    },
+    {
+      "name": "raw_side_exact_original5CT5T",
+      "passed": true
+    },
+    {
+      "name": "raw_live_mask_exact_HP",
+      "passed": true
+    },
+    {
+      "name": "raw_current_player_world_x",
+      "passed": true
+    },
+    {
+      "name": "raw_current_player_world_y",
+      "passed": true
+    },
+    {
+      "name": "raw_current_player_world_z",
+      "passed": true
+    },
+    {
+      "name": "raw_current_player_hp",
+      "passed": true
+    },
+    {
+      "name": "raw_current_player_armor",
+      "passed": true
+    },
+    {
+      "name": "raw_current_player_helmet",
+      "passed": true
+    },
+    {
+      "name": "raw_current_player_equipment_value",
+      "passed": true
+    },
+    {
+      "name": "raw_current_player_defuse_kit",
+      "passed": true
+    },
+    {
+      "name": "raw_current_player_inventory_known",
+      "passed": true
+    },
+    {
+      "name": "raw_current_player_rifles",
+      "passed": true
+    },
+    {
+      "name": "raw_current_player_smgs",
+      "passed": true
+    },
+    {
+      "name": "raw_current_player_awps",
+      "passed": true
+    },
+    {
+      "name": "raw_current_player_other_snipers",
+      "passed": true
+    },
+    {
+      "name": "raw_current_player_shotguns",
+      "passed": true
+    },
+    {
+      "name": "raw_current_player_machineguns",
+      "passed": true
+    },
+    {
+      "name": "raw_current_player_pistols",
+      "passed": true
+    },
+    {
+      "name": "raw_current_player_tasers",
+      "passed": true
+    },
+    {
+      "name": "raw_current_player_weapon_unknown",
+      "passed": true
+    },
+    {
+      "name": "raw_current_player_fire_grenades",
+      "passed": true
+    },
+    {
+      "name": "raw_current_player_smoke_grenades",
+      "passed": true
+    },
+    {
+      "name": "raw_current_player_he_grenades",
+      "passed": true
+    },
+    {
+      "name": "raw_current_player_flashbangs",
+      "passed": true
+    },
+    {
+      "name": "raw_current_player_decoy_grenades",
+      "passed": true
+    },
+    {
+      "name": "raw_current_weapon_primary_weapon",
+      "passed": true
+    },
+    {
+      "name": "raw_current_weapon_secondary_weapon",
+      "passed": true
+    },
+    {
+      "name": "raw136_global_features_exact_float32",
+      "passed": true
+    },
+    {
+      "name": "raw_shapes_and_no_object_arrays",
+      "passed": true
+    },
+    {
+      "name": "ct_alive_counts_match_original",
+      "passed": true
+    },
+    {
+      "name": "t_alive_counts_match_original",
+      "passed": true
+    },
+    {
+      "name": "raw_finite_living_values",
+      "passed": true
+    },
+    {
+      "name": "dead_players_zero_numeric",
+      "passed": true
+    },
+    {
+      "name": "split_membership_no_demo_leakage",
+      "passed": true
+    },
+    {
+      "name": "population_train",
+      "passed": true
+    },
+    {
+      "name": "population_test",
+      "passed": true
+    },
+    {
+      "name": "population_holdout",
+      "passed": true
+    },
+    {
+      "name": "hgb_same_historical_selected_candidate",
+      "passed": true
+    },
+    {
+      "name": "hgb_pooled_OOF_exact_order",
+      "passed": true
+    },
+    {
+      "name": "hgb_pooled_indices",
+      "passed": true
+    },
+    {
+      "name": "hgb_pooled_valid_probability",
+      "passed": true
+    },
+    {
+      "name": "hgb_same_fold1_metadata",
+      "passed": true
+    },
+    {
+      "name": "hgb_same_fold1_exact_rows_and_demos",
+      "passed": true
+    },
+    {
+      "name": "hgb_same_fold1_same_original_file",
+      "passed": true
+    },
+    {
+      "name": "hgb_same_fold1_pooled_placement",
+      "passed": true
+    },
+    {
+      "name": "hgb_same_fold2_metadata",
+      "passed": true
+    },
+    {
+      "name": "hgb_same_fold2_exact_rows_and_demos",
+      "passed": true
+    },
+    {
+      "name": "hgb_same_fold2_same_original_file",
+      "passed": true
+    },
+    {
+      "name": "hgb_same_fold2_pooled_placement",
+      "passed": true
+    },
+    {
+      "name": "hgb_same_fold3_metadata",
+      "passed": true
+    },
+    {
+      "name": "hgb_same_fold3_exact_rows_and_demos",
+      "passed": true
+    },
+    {
+      "name": "hgb_same_fold3_same_original_file",
+      "passed": true
+    },
+    {
+      "name": "hgb_same_fold3_pooled_placement",
+      "passed": true
+    },
+    {
+      "name": "hgb_same_fold4_metadata",
+      "passed": true
+    },
+    {
+      "name": "hgb_same_fold4_exact_rows_and_demos",
+      "passed": true
+    },
+    {
+      "name": "hgb_same_fold4_same_original_file",
+      "passed": true
+    },
+    {
+      "name": "hgb_same_fold4_pooled_placement",
+      "passed": true
+    },
+    {
+      "name": "hgb_same_fold5_metadata",
+      "passed": true
+    },
+    {
+      "name": "hgb_same_fold5_exact_rows_and_demos",
+      "passed": true
+    },
+    {
+      "name": "hgb_same_fold5_same_original_file",
+      "passed": true
+    },
+    {
+      "name": "hgb_same_fold5_pooled_placement",
+      "passed": true
+    },
+    {
+      "name": "hgb_all_rows_once_OOF",
+      "passed": true
+    },
+    {
+      "name": "lr_same_historical_selected_candidate",
+      "passed": true
+    },
+    {
+      "name": "lr_pooled_OOF_exact_order",
+      "passed": true
+    },
+    {
+      "name": "lr_pooled_indices",
+      "passed": true
+    },
+    {
+      "name": "lr_pooled_valid_probability",
+      "passed": true
+    },
+    {
+      "name": "lr_same_fold1_metadata",
+      "passed": true
+    },
+    {
+      "name": "lr_same_fold1_exact_rows_and_demos",
+      "passed": true
+    },
+    {
+      "name": "lr_same_fold1_same_original_file",
+      "passed": true
+    },
+    {
+      "name": "lr_same_fold1_pooled_placement",
+      "passed": true
+    },
+    {
+      "name": "lr_same_fold2_metadata",
+      "passed": true
+    },
+    {
+      "name": "lr_same_fold2_exact_rows_and_demos",
+      "passed": true
+    },
+    {
+      "name": "lr_same_fold2_same_original_file",
+      "passed": true
+    },
+    {
+      "name": "lr_same_fold2_pooled_placement",
+      "passed": true
+    },
+    {
+      "name": "lr_same_fold3_metadata",
+      "passed": true
+    },
+    {
+      "name": "lr_same_fold3_exact_rows_and_demos",
+      "passed": true
+    },
+    {
+      "name": "lr_same_fold3_same_original_file",
+      "passed": true
+    },
+    {
+      "name": "lr_same_fold3_pooled_placement",
+      "passed": true
+    },
+    {
+      "name": "lr_same_fold4_metadata",
+      "passed": true
+    },
+    {
+      "name": "lr_same_fold4_exact_rows_and_demos",
+      "passed": true
+    },
+    {
+      "name": "lr_same_fold4_same_original_file",
+      "passed": true
+    },
+    {
+      "name": "lr_same_fold4_pooled_placement",
+      "passed": true
+    },
+    {
+      "name": "lr_same_fold5_metadata",
+      "passed": true
+    },
+    {
+      "name": "lr_same_fold5_exact_rows_and_demos",
+      "passed": true
+    },
+    {
+      "name": "lr_same_fold5_same_original_file",
+      "passed": true
+    },
+    {
+      "name": "lr_same_fold5_pooled_placement",
+      "passed": true
+    },
+    {
+      "name": "lr_all_rows_once_OOF",
+      "passed": true
+    },
+    {
+      "name": "deep_sets_pooled_OOF_order",
+      "passed": true
+    },
+    {
+      "name": "deep_sets_pooled_OOF_indices",
+      "passed": true
+    },
+    {
+      "name": "deep_sets_pooled_OOF_probability",
+      "passed": true
+    },
+    {
+      "name": "fold1_outer_frozen_group_split",
+      "passed": true
+    },
+    {
+      "name": "fold1_inner_split_reconstructed",
+      "passed": true
+    },
+    {
+      "name": "fold1_inner_outer_no_leakage",
+      "passed": true
+    },
+    {
+      "name": "fold1_inner_training_history_contract",
+      "passed": true
+    },
+    {
+      "name": "fold1_inner_checkpoint_feature_schema.json",
+      "passed": true
+    },
+    {
+      "name": "fold1_inner_checkpoint_model.keras",
+      "passed": true
+    },
+    {
+      "name": "fold1_inner_checkpoint_preprocessing.npz",
+      "passed": true
+    },
+    {
+      "name": "fold1_inner_checkpoint_train_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "fold1_inner_checkpoint_validation_predictions.parquet",
+      "passed": true
+    },
+    {
+      "name": "fold1_inner_consecutive_finite_epochs",
+      "passed": true
+    },
+    {
+      "name": "fold1_inner_finite_inner_metrics_1",
+      "passed": true
+    },
+    {
+      "name": "fold1_inner_finite_inner_metrics_2",
+      "passed": true
+    },
+    {
+      "name": "fold1_inner_finite_inner_metrics_3",
+      "passed": true
+    },
+    {
+      "name": "fold1_inner_finite_inner_metrics_4",
+      "passed": true
+    },
+    {
+      "name": "fold1_inner_finite_inner_metrics_5",
+      "passed": true
+    },
+    {
+      "name": "fold1_inner_finite_inner_metrics_6",
+      "passed": true
+    },
+    {
+      "name": "fold1_inner_finite_inner_metrics_7",
+      "passed": true
+    },
+    {
+      "name": "fold1_inner_finite_inner_metrics_8",
+      "passed": true
+    },
+    {
+      "name": "fold1_inner_finite_inner_metrics_9",
+      "passed": true
+    },
+    {
+      "name": "fold1_inner_inner_best_epoch_reconstructed",
+      "passed": true
+    },
+    {
+      "name": "fold1_inner_inner_patience_or_cap",
+      "passed": true
+    },
+    {
+      "name": "fold1_inner_saved_inner_best_metrics",
+      "passed": true
+    },
+    {
+      "name": "fold1_inner_schema_no_identity_or_target",
+      "passed": true
+    },
+    {
+      "name": "fold1_inner_fit_population",
+      "passed": true
+    },
+    {
+      "name": "fold1_inner_four_scaler_arrays_only",
+      "passed": true
+    },
+    {
+      "name": "fold1_inner_player_mean_fit_only",
+      "passed": true
+    },
+    {
+      "name": "fold1_inner_player_scale_fit_only",
+      "passed": true
+    },
+    {
+      "name": "fold1_inner_state_mean_fit_only",
+      "passed": true
+    },
+    {
+      "name": "fold1_inner_state_scale_fit_only",
+      "passed": true
+    },
+    {
+      "name": "fold1_inner_primary_weapon_vocabulary_live_fit_only",
+      "passed": true
+    },
+    {
+      "name": "fold1_inner_secondary_weapon_vocabulary_live_fit_only",
+      "passed": true
+    },
+    {
+      "name": "fold1_inner_player_width",
+      "passed": true
+    },
+    {
+      "name": "fold1_inner_input_output_contract",
+      "passed": true
+    },
+    {
+      "name": "fold1_inner_shared_small_dense_architecture",
+      "passed": true
+    },
+    {
+      "name": "fold1_inner_activation_shared_player_1",
+      "passed": true
+    },
+    {
+      "name": "fold1_inner_regularizer_shared_player_1",
+      "passed": true
+    },
+    {
+      "name": "fold1_inner_activation_shared_player_2",
+      "passed": true
+    },
+    {
+      "name": "fold1_inner_regularizer_shared_player_2",
+      "passed": true
+    },
+    {
+      "name": "fold1_inner_activation_global_state",
+      "passed": true
+    },
+    {
+      "name": "fold1_inner_regularizer_global_state",
+      "passed": true
+    },
+    {
+      "name": "fold1_inner_activation_combined_hidden",
+      "passed": true
+    },
+    {
+      "name": "fold1_inner_regularizer_combined_hidden",
+      "passed": true
+    },
+    {
+      "name": "fold1_inner_activation_ct_probability",
+      "passed": true
+    },
+    {
+      "name": "fold1_inner_no_lambda_custom_layers",
+      "passed": true
+    },
+    {
+      "name": "fold1_inner_dropout",
+      "passed": true
+    },
+    {
+      "name": "fold1_inner_ct_mask_and_sum",
+      "passed": true
+    },
+    {
+      "name": "fold1_inner_t_mask_and_sum",
+      "passed": true
+    },
+    {
+      "name": "fold1_inner_actual_parameter_and_width_counts",
+      "passed": true
+    },
+    {
+      "name": "fold1_inner_train_exact_ordered_metadata",
+      "passed": true
+    },
+    {
+      "name": "fold1_inner_train_exact_indices_and_unique_rows",
+      "passed": true
+    },
+    {
+      "name": "fold1_inner_train_valid_saved_probability",
+      "passed": true
+    },
+    {
+      "name": "fold1_inner_train_independent_input_model_prediction",
+      "passed": true
+    },
+    {
+      "name": "fold1_inner_train_metrics",
+      "passed": false
+    }
+  ]
+}

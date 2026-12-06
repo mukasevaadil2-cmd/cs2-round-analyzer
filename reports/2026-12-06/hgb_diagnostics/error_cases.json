@@ -1,0 +1,1715 @@
+{
+  "schema_version": 1,
+  "experiment": "confident_hgb_error_maps",
+  "selection_policy": "Among wrong HGB136 predictions on reused9+5: highest-confidence CT error, highest-confidence T error, highest-confidence error at elapsed<=20s, then next highest-confidence errors until6; at most1perdemo. Ties:filename,round,tick.",
+  "selection_warning": "Deliberately selected errors, not a representative sample; no causal proof or statistical calibration estimate from these six cases.",
+  "source_hashes": {
+    "data/position_dataset_70/tactical/position_states.parquet": "f59e7890bfa8a3d1f78446c441a63502d02b2870cf04731f6895f764a1b9b7e7",
+    "data/position_dataset_70/equipment/player_equipment.parquet": "07476bc2d0eafa8eb34c74327165714bf2aafbd8aec51f4ee1ad5c5afa1c2c45",
+    "data/position_dataset_70/events/events.parquet": "36a29ac9e4632248c9b69a7266c57d24545f27d227961fa05aac3786a23dccc0",
+    "data/position_dataset_70/position_demos.json": "494122e87b12eff73af1e75a58ed1b3047b7648eb8c2ad011fb6ef925d982852",
+    "data/sample_replay/radar.png": "c8032f6c83ffca63c0a20ebdcc598a0e1aa618efd746e381e2db26f33a4a964f",
+    "data/position_dataset_70/tactical/hgb/test_predictions.parquet": "e61ded1f5aa5669aa5cae3eb51d8171f3756023131d6f4e081aa09e8ab2ce036",
+    "data/position_dataset_70/tactical/hgb/reused5_predictions.parquet": "ef97ff0ab7b401213843fb727e99bbae626a95eaf4be189c334cbf959e68352d",
+    "data/position_dataset_70/interactions/hgb_ablation/interactions/test_predictions.parquet": "14fa484f78ba24f925b004779323c924514f28ae783dd9722fc3a640cbd7f4c6",
+    "data/position_dataset_70/interactions/hgb_ablation/interactions/reused5_predictions.parquet": "4ebd35ea8b5191f49888c8064d904c02f7128cfd5b9d9cb50b202d4131bf6eb2",
+    "data/position_dataset_70/interactions/hgb_ablation/motion/test_predictions.parquet": "643b87c85438f0dcc80c278d3d93cf1090f4dc63d0c6b59ef577bb7a6d8f6b3b",
+    "data/position_dataset_70/interactions/hgb_ablation/motion/reused5_predictions.parquet": "15870d6bc6e88816cdcfdb04aee8a4ba207454282030ba279d749072e949af13"
+  },
+  "code_sha256": "31ccfcd41bd8a68a1628a29a5d8e2ecc11817ec091bb4c5b2f41860865a7c405",
+  "radar_coordinates": "1024x1024 image; x=(world_x-pos_x)/scale, y=(pos_y-world_y)/scale; same pinned Mirage asset2000950 as extract_replay.py",
+  "map_asset_version": 2000950,
+  "fit_performed": false,
+  "models_changed": false,
+  "all_six_after_first_kill": true,
+  "all_six_wrong_in_all_three_models": true,
+  "cases": [
+    {
+      "case_id": "case_01",
+      "title": "Spirit — Furia · раунд 11 · 75 с",
+      "demo_filename": "spirit-vs-furia-m3-mirage.dem",
+      "demo_sha256": "a97332744b47f84c2df2012bb51e5e61e24080b4f73bba014e551d1adac63e82",
+      "split": "test",
+      "round": 11,
+      "tick": 87055,
+      "elapsed": 75.0,
+      "predicted_side": "CT",
+      "actual_winner": "T",
+      "ct_probability": 0.9755641791370337,
+      "predicted_confidence": 0.9755641791370337,
+      "probabilities": {
+        "baseline": 0.9755641791370337,
+        "interactions": 0.9688011582684668,
+        "motion": 0.9666408268122724
+      },
+      "map_file": "reports/2026-12-06/hgb_diagnostics/maps/case_01.png",
+      "observed_facts": [
+        "На момент прогноза: CT 2 против T 1; суммарное HP 166 против 48.",
+        "C4 у живого игрока T.",
+        "До прогноза уже наблюдалось 7 убийств. Ожидание первого убийства этот кадр не исключает.",
+        "Все три версии HGB ошибаются на этом же кадре: 136 признаков — P(CT) 97.6%, 180 признаков — P(CT) 96.9%, 224 признаков — P(CT) 96.7%.",
+        "Два CT разделены на радаре расстоянием 351.6 пикселя; у обоих есть комплект разминирования."
+      ],
+      "hypotheses": [
+        "Численное преимущество 2v1 не означает одновременный бой двух CT: проверить локальные пары и геометрию доступных маршрутов. Само расстояние не доказывает причину поражения."
+      ],
+      "limitations": [
+        "Это специально выбранная уверенная ошибка, а не случайный пример и не оценка частоты ошибок.",
+        "Карта двухмерная; видимость, стены, направления взгляда и реальная доступность размена не вычислялись.",
+        "Последующие события показаны только для разбора; они не были входом модели. Терминальные события в журнал не включены."
+      ],
+      "players": [
+        {
+          "name": "KSCERATO",
+          "side": "CT",
+          "x": 732.1216186523437,
+          "y": 182.311572265625,
+          "world_z": -135.96875,
+          "hp": 100,
+          "armor": 97,
+          "primary_weapon": "m4a1",
+          "secondary_weapon": "deagle",
+          "defuse_kit": true,
+          "helmet": true,
+          "inventory": "knife_karambit,flashbang,incendiary,deagle,m4a1,smokegrenade",
+          "fire_grenades": 1,
+          "smoke_grenades": 1,
+          "he_grenades": 0,
+          "flashbangs": 1,
+          "steamid": "76561198058500492",
+          "slot": 2,
+          "label": "CT2",
+          "past": [
+            {
+              "tick": 86415,
+              "seconds_ago": 10.0,
+              "x": 721.5331420898438,
+              "y": 206.81192626953126
+            },
+            {
+              "tick": 86735,
+              "seconds_ago": 5.0,
+              "x": 733.7345275878906,
+              "y": 217.22418212890625
+            }
+          ]
+        },
+        {
+          "name": "yuurih",
+          "side": "CT",
+          "x": 393.1423583984375,
+          "y": 275.70798950195314,
+          "world_z": -165.9625244140625,
+          "hp": 66,
+          "armor": 97,
+          "primary_weapon": "m4a1_silencer",
+          "secondary_weapon": "hkp2000",
+          "defuse_kit": true,
+          "helmet": true,
+          "inventory": "knife_karambit,hkp2000,m4a1_silencer",
+          "fire_grenades": 0,
+          "smoke_grenades": 0,
+          "he_grenades": 0,
+          "flashbangs": 0,
+          "steamid": "76561198164970560",
+          "slot": 4,
+          "label": "CT4",
+          "past": [
+            {
+              "tick": 86415,
+              "seconds_ago": 10.0,
+              "x": 634.0536376953125,
+              "y": 491.4238525390625
+            },
+            {
+              "tick": 86735,
+              "seconds_ago": 5.0,
+              "x": 543.0161865234375,
+              "y": 419.9444091796875
+            }
+          ]
+        },
+        {
+          "name": "sh1ro",
+          "side": "T",
+          "x": 418.5804931640625,
+          "y": 189.29158935546874,
+          "world_z": -79.96875,
+          "hp": 48,
+          "armor": 91,
+          "primary_weapon": "m4a1",
+          "secondary_weapon": "glock",
+          "defuse_kit": false,
+          "helmet": true,
+          "inventory": "knife_butterfly,glock,flashbang,incendiary,c4,m4a1,hegrenade",
+          "fire_grenades": 1,
+          "smoke_grenades": 0,
+          "he_grenades": 1,
+          "flashbangs": 2,
+          "steamid": "76561198081484775",
+          "slot": 6,
+          "label": "T1",
+          "past": [
+            {
+              "tick": 86415,
+              "seconds_ago": 10.0,
+              "x": 779.0751831054688,
+              "y": 212.44779052734376
+            },
+            {
+              "tick": 86735,
+              "seconds_ago": 5.0,
+              "x": 606.7837036132812,
+              "y": 192.6803466796875
+            }
+          ]
+        }
+      ],
+      "c4": {
+        "status": "carried",
+        "label": "C4 у живого игрока T",
+        "position_known": true,
+        "x": 418.6,
+        "y": 189.3
+      },
+      "after_prediction_events": [
+        {
+          "elapsed": 84.578125,
+          "event_type": "KILL",
+          "actor": "sh1ro",
+          "target": "yuurih",
+          "weapon": "m4a1",
+          "tick": 87668,
+          "text": "sh1ro → yuurih (m4a1)"
+        },
+        {
+          "elapsed": 112.21875,
+          "event_type": "BOMB_PLANT",
+          "actor": "sh1ro",
+          "target": "окружение",
+          "weapon": "c4",
+          "tick": 89437,
+          "text": "sh1ro: установка C4"
+        }
+      ],
+      "first_kill_elapsed": 11.921875,
+      "first_combat_elapsed": 9.21875,
+      "after_first_kill": true,
+      "state_summary": {
+        "ct_alive": 2.0,
+        "t_alive": 1.0,
+        "ct_hp": 166.0,
+        "t_hp": 48.0,
+        "ct_equipment": 10700.0,
+        "t_equipment": 5300.0,
+        "ct_defuse_kits": 2.0,
+        "ct_awps": 0.0,
+        "t_awps": 0.0,
+        "c4_seconds_since_plant": 0.0
+      },
+      "map_sha256": "c9300d9cc1bff4b7a1819556fdcd41aecfed5f68f1f7afa09a75933c112acc10"
+    },
+    {
+      "case_id": "case_02",
+      "title": "Vitality — Natus Vincere · раунд 39 · 75 с",
+      "demo_filename": "2374326__vitality-vs-natus-vincere-m3-mirage.dem",
+      "demo_sha256": "7923dc6d7ea2b774ec1f1bdce7f4ba8be25d5b14aa0427eed7a591d8475c365b",
+      "split": "holdout",
+      "round": 39,
+      "tick": 323428,
+      "elapsed": 75.0,
+      "predicted_side": "T",
+      "actual_winner": "CT",
+      "ct_probability": 0.03264842609574158,
+      "predicted_confidence": 0.9673515739042584,
+      "probabilities": {
+        "baseline": 0.03264842609574158,
+        "interactions": 0.03459816060277529,
+        "motion": 0.02289585169997667
+      },
+      "map_file": "reports/2026-12-06/hgb_diagnostics/maps/case_02.png",
+      "observed_facts": [
+        "На момент прогноза: CT 2 против T 3; суммарное HP 145 против 218.",
+        "C4 установлена 5.9 с назад.",
+        "До прогноза уже наблюдалось 5 убийств. Ожидание первого убийства этот кадр не исключает.",
+        "Все три версии HGB ошибаются на этом же кадре: 136 признаков — P(CT) 3.3%, 180 признаков — P(CT) 3.5%, 224 признаков — P(CT) 2.3%.",
+        "Оба оставшихся CT имеют комплект разминирования; T уже установили бомбу. Журнал затем фиксирует три убийства со стороны CT и одно со стороны T."
+      ],
+      "hypotheses": [
+        "Проверить раздельные ошибки после установки C4: время до возможного разминирования, доступный маршрут и локальные столкновения. Это кандидаты на проверку, а не доказанная причина ошибки."
+      ],
+      "limitations": [
+        "Это специально выбранная уверенная ошибка, а не случайный пример и не оценка частоты ошибок.",
+        "Карта двухмерная; видимость, стены, направления взгляда и реальная доступность размена не вычислялись.",
+        "Последующие события показаны только для разбора; они не были входом модели. Терминальные события в журнал не включены."
+      ],
+      "players": [
+        {
+          "name": "iM",
+          "side": "CT",
+          "x": 515.50517578125,
+          "y": 493.13819580078126,
+          "world_z": -261.96875,
+          "hp": 45,
+          "armor": 92,
+          "primary_weapon": "m4a1_silencer",
+          "secondary_weapon": "fiveseven",
+          "defuse_kit": true,
+          "helmet": true,
+          "inventory": "knife_widowmaker,m4a1_silencer,flashbang,fiveseven",
+          "fire_grenades": 0,
+          "smoke_grenades": 0,
+          "he_grenades": 0,
+          "flashbangs": 1,
+          "steamid": "76561198050250233",
+          "slot": 2,
+          "label": "CT2",
+          "past": [
+            {
+              "tick": 322788,
+              "seconds_ago": 10.0,
+              "x": 446.628857421875,
+              "y": 616.260498046875
+            },
+            {
+              "tick": 323108,
+              "seconds_ago": 5.0,
+              "x": 514.24541015625,
+              "y": 639.9965576171875
+            }
+          ]
+        },
+        {
+          "name": "b1t",
+          "side": "CT",
+          "x": 604.1437866210938,
+          "y": 427.6177978515625,
+          "world_z": -167.31988525390625,
+          "hp": 100,
+          "armor": 100,
+          "primary_weapon": "m4a1",
+          "secondary_weapon": "usp_silencer",
+          "defuse_kit": true,
+          "helmet": true,
+          "inventory": "knife_butterfly,usp_silencer,m4a1,hegrenade",
+          "fire_grenades": 0,
+          "smoke_grenades": 0,
+          "he_grenades": 1,
+          "flashbangs": 0,
+          "steamid": "76561198246607476",
+          "slot": 4,
+          "label": "CT4",
+          "past": [
+            {
+              "tick": 322788,
+              "seconds_ago": 10.0,
+              "x": 409.998291015625,
+              "y": 520.665625
+            },
+            {
+              "tick": 323108,
+              "seconds_ago": 5.0,
+              "x": 475.99876708984374,
+              "y": 476.0803955078125
+            }
+          ]
+        },
+        {
+          "name": "mezii",
+          "side": "T",
+          "x": 234.42216796875,
+          "y": 229.08802490234376,
+          "world_z": -168.4697265625,
+          "hp": 51,
+          "armor": 97,
+          "primary_weapon": "ak47",
+          "secondary_weapon": "glock",
+          "defuse_kit": false,
+          "helmet": true,
+          "inventory": "knife_stiletto,glock,ak47,hegrenade",
+          "fire_grenades": 0,
+          "smoke_grenades": 0,
+          "he_grenades": 1,
+          "flashbangs": 0,
+          "steamid": "76561197973140692",
+          "slot": 6,
+          "label": "T1",
+          "past": [
+            {
+              "tick": 322788,
+              "seconds_ago": 10.0,
+              "x": 293.83837890625,
+              "y": 291.0616516113281
+            },
+            {
+              "tick": 323108,
+              "seconds_ago": 5.0,
+              "x": 246.1411865234375,
+              "y": 276.54132690429685
+            }
+          ]
+        },
+        {
+          "name": "apEX",
+          "side": "T",
+          "x": 327.836669921875,
+          "y": 193.229052734375,
+          "world_z": -13.2677001953125,
+          "hp": 67,
+          "armor": 94,
+          "primary_weapon": "ak47",
+          "secondary_weapon": "tec9",
+          "defuse_kit": false,
+          "helmet": true,
+          "inventory": "knife_canis,ak47,molotov,tec9,hegrenade",
+          "fire_grenades": 1,
+          "smoke_grenades": 0,
+          "he_grenades": 1,
+          "flashbangs": 0,
+          "steamid": "76561197989744167",
+          "slot": 8,
+          "label": "T3",
+          "past": [
+            {
+              "tick": 322788,
+              "seconds_ago": 10.0,
+              "x": 441.8567626953125,
+              "y": 344.2775634765625
+            },
+            {
+              "tick": 323108,
+              "seconds_ago": 5.0,
+              "x": 552.4751220703125,
+              "y": 235.36640625
+            }
+          ]
+        },
+        {
+          "name": "Spinx",
+          "side": "T",
+          "x": 163.60625,
+          "y": 392.19375,
+          "world_z": -164.99420166015625,
+          "hp": 100,
+          "armor": 100,
+          "primary_weapon": "ak47",
+          "secondary_weapon": "tec9",
+          "defuse_kit": false,
+          "helmet": true,
+          "inventory": "knife_karambit,ak47,hegrenade,tec9",
+          "fire_grenades": 0,
+          "smoke_grenades": 0,
+          "he_grenades": 1,
+          "flashbangs": 0,
+          "steamid": "76561198063336407",
+          "slot": 9,
+          "label": "T4",
+          "past": [
+            {
+              "tick": 322788,
+              "seconds_ago": 10.0,
+              "x": 240.515625,
+              "y": 381.2988647460937
+            },
+            {
+              "tick": 323108,
+              "seconds_ago": 5.0,
+              "x": 187.73515625,
+              "y": 403.899951171875
+            }
+          ]
+        }
+      ],
+      "c4": {
+        "status": "planted",
+        "label": "C4 установлена 5.9 с назад",
+        "position_known": true,
+        "x": 261.7,
+        "y": 294.2,
+        "age_seconds": 5.90625
+      },
+      "after_prediction_events": [
+        {
+          "elapsed": 81.828125,
+          "event_type": "KILL",
+          "actor": "b1t",
+          "target": "mezii",
+          "weapon": "m4a1",
+          "tick": 323865,
+          "text": "b1t → mezii (m4a1)"
+        },
+        {
+          "elapsed": 90.6875,
+          "event_type": "KILL",
+          "actor": "iM",
+          "target": "apEX",
+          "weapon": "m4a1_silencer",
+          "tick": 324432,
+          "text": "iM → apEX (m4a1_silencer)"
+        },
+        {
+          "elapsed": 97.5625,
+          "event_type": "KILL",
+          "actor": "Spinx",
+          "target": "b1t",
+          "weapon": "hegrenade",
+          "tick": 324872,
+          "text": "Spinx → b1t (hegrenade)"
+        },
+        {
+          "elapsed": 102.921875,
+          "event_type": "KILL",
+          "actor": "iM",
+          "target": "Spinx",
+          "weapon": "m4a1_silencer",
+          "tick": 325215,
+          "text": "iM → Spinx (m4a1_silencer)"
+        }
+      ],
+      "first_kill_elapsed": 24.421875,
+      "first_combat_elapsed": 24.03125,
+      "after_first_kill": true,
+      "state_summary": {
+        "ct_alive": 2.0,
+        "t_alive": 3.0,
+        "ct_hp": 145.0,
+        "t_hp": 218.0,
+        "ct_equipment": 12000.0,
+        "t_equipment": 14900.0,
+        "ct_defuse_kits": 2.0,
+        "ct_awps": 0.0,
+        "t_awps": 0.0,
+        "c4_seconds_since_plant": 5.90625
+      },
+      "map_sha256": "8b6c8b8a93a77c9893c3f4fe95e5f21b3b2e3ffc58ff85a49fd69746b154c9a3"
+    },
+    {
+      "case_id": "case_03",
+      "title": "Falcons — Furia · раунд 11 · 20 с",
+      "demo_filename": "2387411__falcons-vs-furia-m2-mirage.dem",
+      "demo_sha256": "103336a6551a4fea87763a4a2e5032e893f5e5e7d805f3dcea730b67bd012370",
+      "split": "test",
+      "round": 11,
+      "tick": 92248,
+      "elapsed": 20.0,
+      "predicted_side": "CT",
+      "actual_winner": "T",
+      "ct_probability": 0.9399382361990068,
+      "predicted_confidence": 0.9399382361990068,
+      "probabilities": {
+        "baseline": 0.9399382361990068,
+        "interactions": 0.9279760674533175,
+        "motion": 0.9341008610610213
+      },
+      "map_file": "reports/2026-12-06/hgb_diagnostics/maps/case_03.png",
+      "observed_facts": [
+        "На момент прогноза: CT 4 против T 2; суммарное HP 359 против 178.",
+        "C4: последнее наблюдение сброса 14.7 с назад.",
+        "До прогноза уже наблюдалось 4 убийств. Ожидание первого убийства этот кадр не исключает.",
+        "Все три версии HGB ошибаются на этом же кадре: 136 признаков — P(CT) 94.0%, 180 признаков — P(CT) 92.8%, 224 признаков — P(CT) 93.4%.",
+        "После этого кадра один T, kyousuke, делает три убийства между 22,80 и 31,94 секунды."
+      ],
+      "hypotheses": [
+        "Будущая серия выигранных дуэлей меняет исход несмотря на преимущество CT 4v2. Стоит проверить ошибки в локальных столкновениях и калибровку уверенности; общее число игроков не гарантирует победу."
+      ],
+      "limitations": [
+        "Это специально выбранная уверенная ошибка, а не случайный пример и не оценка частоты ошибок.",
+        "Карта двухмерная; видимость, стены, направления взгляда и реальная доступность размена не вычислялись.",
+        "Последующие события показаны только для разбора; они не были входом модели. Терминальные события в журнал не включены."
+      ],
+      "players": [
+        {
+          "name": "FalleN",
+          "side": "CT",
+          "x": 263.3582275390625,
+          "y": 279.79791259765625,
+          "world_z": -159.96875,
+          "hp": 100,
+          "armor": 100,
+          "primary_weapon": "m4a1",
+          "secondary_weapon": "usp_silencer",
+          "defuse_kit": false,
+          "helmet": true,
+          "inventory": "knife_butterfly,usp_silencer,m4a1,hegrenade",
+          "fire_grenades": 0,
+          "smoke_grenades": 0,
+          "he_grenades": 1,
+          "flashbangs": 0,
+          "steamid": "76561197960690195",
+          "slot": 1,
+          "label": "CT1",
+          "past": [
+            {
+              "tick": 91608,
+              "seconds_ago": 10.0,
+              "x": 227.0125,
+              "y": 263.47368774414065
+            },
+            {
+              "tick": 91928,
+              "seconds_ago": 5.0,
+              "x": 200.84560546875,
+              "y": 281.6046569824219
+            }
+          ]
+        },
+        {
+          "name": "YEKINDAR",
+          "side": "CT",
+          "x": 408.2356201171875,
+          "y": 451.43927001953125,
+          "world_z": -167.96875,
+          "hp": 59,
+          "armor": 83,
+          "primary_weapon": "ak47",
+          "secondary_weapon": "tec9",
+          "defuse_kit": true,
+          "helmet": true,
+          "inventory": "knife_m9_bayonet,ak47,tec9,smokegrenade,flashbang",
+          "fire_grenades": 0,
+          "smoke_grenades": 1,
+          "he_grenades": 0,
+          "flashbangs": 1,
+          "steamid": "76561198134401925",
+          "slot": 3,
+          "label": "CT3",
+          "past": [
+            {
+              "tick": 91608,
+              "seconds_ago": 10.0,
+              "x": 400.74833984375,
+              "y": 488.3807373046875
+            },
+            {
+              "tick": 91928,
+              "seconds_ago": 5.0,
+              "x": 399.500732421875,
+              "y": 528.9074951171875
+            }
+          ]
+        },
+        {
+          "name": "yuurih",
+          "side": "CT",
+          "x": 582.14033203125,
+          "y": 776.2732421875,
+          "world_z": -174.571533203125,
+          "hp": 100,
+          "armor": 100,
+          "primary_weapon": "ak47",
+          "secondary_weapon": "usp_silencer",
+          "defuse_kit": true,
+          "helmet": true,
+          "inventory": "knife_butterfly,usp_silencer,ak47,incendiary",
+          "fire_grenades": 1,
+          "smoke_grenades": 0,
+          "he_grenades": 0,
+          "flashbangs": 0,
+          "steamid": "76561198164970560",
+          "slot": 4,
+          "label": "CT4",
+          "past": [
+            {
+              "tick": 91608,
+              "seconds_ago": 10.0,
+              "x": 611.8562255859375,
+              "y": 760.37001953125
+            },
+            {
+              "tick": 91928,
+              "seconds_ago": 5.0,
+              "x": 583.6056762695313,
+              "y": 775.907763671875
+            }
+          ]
+        },
+        {
+          "name": "molodoy",
+          "side": "CT",
+          "x": 540.0559326171875,
+          "y": 608.844873046875,
+          "world_z": -159.96875,
+          "hp": 100,
+          "armor": 100,
+          "primary_weapon": "awp",
+          "secondary_weapon": "usp_silencer",
+          "defuse_kit": false,
+          "helmet": true,
+          "inventory": "knife_butterfly,usp_silencer,awp,hegrenade,flashbang",
+          "fire_grenades": 0,
+          "smoke_grenades": 0,
+          "he_grenades": 1,
+          "flashbangs": 1,
+          "steamid": "76561198200982290",
+          "slot": 5,
+          "label": "CT5",
+          "past": [
+            {
+              "tick": 91608,
+              "seconds_ago": 10.0,
+              "x": 490.1676513671875,
+              "y": 534.8623657226562
+            },
+            {
+              "tick": 91928,
+              "seconds_ago": 5.0,
+              "x": 541.6466064453125,
+              "y": 643.8125
+            }
+          ]
+        },
+        {
+          "name": "TeSeS",
+          "side": "T",
+          "x": 482.76414794921874,
+          "y": 230.132470703125,
+          "world_z": -82.144287109375,
+          "hp": 100,
+          "armor": 100,
+          "primary_weapon": "ak47",
+          "secondary_weapon": "glock",
+          "defuse_kit": false,
+          "helmet": true,
+          "inventory": "knife_karambit,glock,ak47,flashbang,molotov,smokegrenade",
+          "fire_grenades": 1,
+          "smoke_grenades": 1,
+          "he_grenades": 0,
+          "flashbangs": 2,
+          "steamid": "76561197996678278",
+          "slot": 6,
+          "label": "T1",
+          "past": [
+            {
+              "tick": 91608,
+              "seconds_ago": 10.0,
+              "x": 736.5624816894531,
+              "y": 183.20706787109376
+            },
+            {
+              "tick": 91928,
+              "seconds_ago": 5.0,
+              "x": 596.7634887695312,
+              "y": 238.8095703125
+            }
+          ]
+        },
+        {
+          "name": "kyousuke",
+          "side": "T",
+          "x": 465.9536865234375,
+          "y": 385.4937377929688,
+          "world_z": -167.9251708984375,
+          "hp": 78,
+          "armor": 100,
+          "primary_weapon": "ak47",
+          "secondary_weapon": "glock",
+          "defuse_kit": false,
+          "helmet": true,
+          "inventory": "knife_butterfly,glock,ak47,molotov",
+          "fire_grenades": 1,
+          "smoke_grenades": 0,
+          "he_grenades": 0,
+          "flashbangs": 0,
+          "steamid": "76561199032006224",
+          "slot": 10,
+          "label": "T5",
+          "past": [
+            {
+              "tick": 91608,
+              "seconds_ago": 10.0,
+              "x": 664.3577835083008,
+              "y": 418.5313720703125
+            },
+            {
+              "tick": 91928,
+              "seconds_ago": 5.0,
+              "x": 573.84638671875,
+              "y": 415.03037109375
+            }
+          ]
+        }
+      ],
+      "c4": {
+        "status": "last_drop",
+        "label": "C4: последнее наблюдение сброса 14.7 с назад",
+        "position_known": true,
+        "x": 730.3,
+        "y": 258.5,
+        "age_seconds": 14.71875,
+        "position_is_current": false
+      },
+      "after_prediction_events": [
+        {
+          "elapsed": 22.796875,
+          "event_type": "KILL",
+          "actor": "kyousuke",
+          "target": "molodoy",
+          "weapon": "ak47",
+          "tick": 92427,
+          "text": "kyousuke → molodoy (ak47)"
+        },
+        {
+          "elapsed": 29.0625,
+          "event_type": "KILL",
+          "actor": "kyousuke",
+          "target": "FalleN",
+          "weapon": "ak47",
+          "tick": 92828,
+          "text": "kyousuke → FalleN (ak47)"
+        },
+        {
+          "elapsed": 31.9375,
+          "event_type": "KILL",
+          "actor": "kyousuke",
+          "target": "YEKINDAR",
+          "weapon": "ak47",
+          "tick": 93012,
+          "text": "kyousuke → YEKINDAR (ak47)"
+        },
+        {
+          "elapsed": 80.5,
+          "event_type": "BOMB_PLANT",
+          "actor": "TeSeS",
+          "target": "окружение",
+          "weapon": "c4",
+          "tick": 96120,
+          "text": "TeSeS: установка C4"
+        }
+      ],
+      "first_kill_elapsed": 10.5625,
+      "first_combat_elapsed": 8.921875,
+      "after_first_kill": true,
+      "state_summary": {
+        "ct_alive": 4.0,
+        "t_alive": 2.0,
+        "ct_hp": 359.0,
+        "t_hp": 178.0,
+        "ct_equipment": 24150.0,
+        "t_equipment": 9600.0,
+        "ct_defuse_kits": 2.0,
+        "ct_awps": 1.0,
+        "t_awps": 0.0,
+        "c4_seconds_since_plant": 0.0
+      },
+      "map_sha256": "9e87a0e383ac1bb2152b4058b05d1956ac348dbb03b19e97c804840c9359025f"
+    },
+    {
+      "case_id": "case_04",
+      "title": "The Mongolz — Aurora · раунд 5 · 35 с",
+      "demo_filename": "2391109__the-mongolz-vs-aurora-m2-mirage.dem",
+      "demo_sha256": "33895cc7d3d9d8fc26037c2faa3d489332699bf6e831dfe9e9d4409687d8b9ab",
+      "split": "test",
+      "round": 5,
+      "tick": 46054,
+      "elapsed": 35.0,
+      "predicted_side": "T",
+      "actual_winner": "CT",
+      "ct_probability": 0.03719176244907659,
+      "predicted_confidence": 0.9628082375509234,
+      "probabilities": {
+        "baseline": 0.03719176244907659,
+        "interactions": 0.05947730555435136,
+        "motion": 0.08976247845365691
+      },
+      "map_file": "reports/2026-12-06/hgb_diagnostics/maps/case_04.png",
+      "observed_facts": [
+        "На момент прогноза: CT 2 против T 4; суммарное HP 200 против 278.",
+        "C4: последнее наблюдение сброса 29.5 с назад.",
+        "До прогноза уже наблюдалось 4 убийств. Ожидание первого убийства этот кадр не исключает.",
+        "Все три версии HGB ошибаются на этом же кадре: 136 признаков — P(CT) 3.7%, 180 признаков — P(CT) 5.9%, 224 признаков — P(CT) 9.0%.",
+        "Два CT близки на 2D-радаре (41.3 пикселя), но их высоты отличаются на 128.0 игровых единиц. Высота не входит в 136/180/224 признака."
+      ],
+      "hypotheses": [
+        "Проверить признак уровня/высоты и расстояния по доступным маршрутам. Совпадение 2D-позиций может скрывать разную геометрию; этот пример не доказывает, что именно высота решила раунд."
+      ],
+      "limitations": [
+        "Это специально выбранная уверенная ошибка, а не случайный пример и не оценка частоты ошибок.",
+        "Карта двухмерная; видимость, стены, направления взгляда и реальная доступность размена не вычислялись.",
+        "Последующие события показаны только для разбора; они не были входом модели. Терминальные события в журнал не включены."
+      ],
+      "players": [
+        {
+          "name": "soulfly",
+          "side": "CT",
+          "x": 675.2971282958985,
+          "y": 725.6646484375,
+          "world_z": -39.96875,
+          "hp": 100,
+          "armor": 100,
+          "primary_weapon": "mp9",
+          "secondary_weapon": "usp_silencer",
+          "defuse_kit": false,
+          "helmet": false,
+          "inventory": "knife_karambit,usp_silencer,mp9",
+          "fire_grenades": 0,
+          "smoke_grenades": 0,
+          "he_grenades": 0,
+          "flashbangs": 0,
+          "steamid": "76561198327068178",
+          "slot": 4,
+          "label": "CT4",
+          "past": [
+            {
+              "tick": 45414,
+              "seconds_ago": 10.0,
+              "x": 676.1622863769531,
+              "y": 756.045068359375
+            },
+            {
+              "tick": 45734,
+              "seconds_ago": 5.0,
+              "x": 676.2646392822265,
+              "y": 725.4142822265625
+            }
+          ]
+        },
+        {
+          "name": "Wicadia",
+          "side": "CT",
+          "x": 642.5598266601562,
+          "y": 750.8265869140625,
+          "world_z": -167.96875,
+          "hp": 100,
+          "armor": 100,
+          "primary_weapon": "m4a1_silencer",
+          "secondary_weapon": "usp_silencer",
+          "defuse_kit": false,
+          "helmet": false,
+          "inventory": "knife_m9_bayonet,usp_silencer,m4a1_silencer",
+          "fire_grenades": 0,
+          "smoke_grenades": 0,
+          "he_grenades": 0,
+          "flashbangs": 0,
+          "steamid": "76561198812513923",
+          "slot": 5,
+          "label": "CT5",
+          "past": [
+            {
+              "tick": 45414,
+              "seconds_ago": 10.0,
+              "x": 656.1842811584472,
+              "y": 741.3463623046875
+            },
+            {
+              "tick": 45734,
+              "seconds_ago": 5.0,
+              "x": 662.7969177246093,
+              "y": 740.6677001953125
+            }
+          ]
+        },
+        {
+          "name": "Mzinho",
+          "side": "T",
+          "x": 731.0265319824218,
+          "y": 812.977490234375,
+          "world_z": -39.96875,
+          "hp": 100,
+          "armor": 100,
+          "primary_weapon": "ak47",
+          "secondary_weapon": "glock",
+          "defuse_kit": false,
+          "helmet": true,
+          "inventory": "knife_butterfly,glock,ak47,molotov,flashbang",
+          "fire_grenades": 1,
+          "smoke_grenades": 0,
+          "he_grenades": 0,
+          "flashbangs": 2,
+          "steamid": "76561198838822582",
+          "slot": 6,
+          "label": "T1",
+          "past": [
+            {
+              "tick": 45414,
+              "seconds_ago": 10.0,
+              "x": 715.2893127441406,
+              "y": 807.499609375
+            },
+            {
+              "tick": 45734,
+              "seconds_ago": 5.0,
+              "x": 654.800447845459,
+              "y": 802.976708984375
+            }
+          ]
+        },
+        {
+          "name": "Techno4K",
+          "side": "T",
+          "x": 570.4080322265625,
+          "y": 495.06353759765625,
+          "world_z": -263.59619140625,
+          "hp": 100,
+          "armor": 100,
+          "primary_weapon": "ak47",
+          "secondary_weapon": "glock",
+          "defuse_kit": false,
+          "helmet": true,
+          "inventory": "knife_butterfly,glock,smokegrenade,flashbang,ak47",
+          "fire_grenades": 0,
+          "smoke_grenades": 1,
+          "he_grenades": 0,
+          "flashbangs": 1,
+          "steamid": "76561198966340160",
+          "slot": 8,
+          "label": "T3",
+          "past": [
+            {
+              "tick": 45414,
+              "seconds_ago": 10.0,
+              "x": 448.0471557617187,
+              "y": 403.15040283203126
+            },
+            {
+              "tick": 45734,
+              "seconds_ago": 5.0,
+              "x": 520.9040405273438,
+              "y": 527.6006225585937
+            }
+          ]
+        },
+        {
+          "name": "910-",
+          "side": "T",
+          "x": 495.0481323242187,
+          "y": 366.135205078125,
+          "world_z": -161.61761474609375,
+          "hp": 69,
+          "armor": 91,
+          "primary_weapon": "ak47",
+          "secondary_weapon": "glock",
+          "defuse_kit": false,
+          "helmet": true,
+          "inventory": "knife_butterfly,glock,flashbang,ak47,smokegrenade",
+          "fire_grenades": 0,
+          "smoke_grenades": 1,
+          "he_grenades": 0,
+          "flashbangs": 2,
+          "steamid": "76561199203563345",
+          "slot": 9,
+          "label": "T4",
+          "past": [
+            {
+              "tick": 45414,
+              "seconds_ago": 10.0,
+              "x": 558.824169921875,
+              "y": 428.2537841796875
+            },
+            {
+              "tick": 45734,
+              "seconds_ago": 5.0,
+              "x": 492.17113037109374,
+              "y": 382.16810302734376
+            }
+          ]
+        },
+        {
+          "name": "cobrazera",
+          "side": "T",
+          "x": 517.6419067382812,
+          "y": 533.3682861328125,
+          "world_z": -215.96875,
+          "hp": 9,
+          "armor": 96,
+          "primary_weapon": "ak47",
+          "secondary_weapon": "glock",
+          "defuse_kit": false,
+          "helmet": true,
+          "inventory": "knife_karambit,glock,ak47,flashbang,hegrenade,molotov",
+          "fire_grenades": 1,
+          "smoke_grenades": 0,
+          "he_grenades": 1,
+          "flashbangs": 1,
+          "steamid": "76561199430871803",
+          "slot": 10,
+          "label": "T5",
+          "past": [
+            {
+              "tick": 45414,
+              "seconds_ago": 10.0,
+              "x": 491.9219970703125,
+              "y": 551.7947265625
+            },
+            {
+              "tick": 45734,
+              "seconds_ago": 5.0,
+              "x": 484.40704345703125,
+              "y": 553.7923583984375
+            }
+          ]
+        }
+      ],
+      "c4": {
+        "status": "last_drop",
+        "label": "C4: последнее наблюдение сброса 29.5 с назад",
+        "position_known": true,
+        "x": 731.2,
+        "y": 262.7,
+        "age_seconds": 29.46875,
+        "position_is_current": false
+      },
+      "after_prediction_events": [
+        {
+          "elapsed": 89.640625,
+          "event_type": "KILL",
+          "actor": "Wicadia",
+          "target": "Mzinho",
+          "weapon": "m4a1_silencer",
+          "tick": 49551,
+          "text": "Wicadia → Mzinho (m4a1_silencer)"
+        },
+        {
+          "elapsed": 91.5625,
+          "event_type": "KILL",
+          "actor": "Wicadia",
+          "target": "Techno4K",
+          "weapon": "m4a1_silencer",
+          "tick": 49674,
+          "text": "Wicadia → Techno4K (m4a1_silencer)"
+        },
+        {
+          "elapsed": 93.28125,
+          "event_type": "KILL",
+          "actor": "Wicadia",
+          "target": "cobrazera",
+          "weapon": "m4a1_silencer",
+          "tick": 49784,
+          "text": "Wicadia → cobrazera (m4a1_silencer)"
+        }
+      ],
+      "first_kill_elapsed": 14.046875,
+      "first_combat_elapsed": 13.953125,
+      "after_first_kill": true,
+      "state_summary": {
+        "ct_alive": 2.0,
+        "t_alive": 4.0,
+        "ct_hp": 200.0,
+        "t_hp": 278.0,
+        "ct_equipment": 6150.0,
+        "t_equipment": 19700.0,
+        "ct_defuse_kits": 0.0,
+        "ct_awps": 0.0,
+        "t_awps": 0.0,
+        "c4_seconds_since_plant": 0.0
+      },
+      "map_sha256": "f57fc1bdc94db173a004386f6ea2126cb824d95a8698507a0a1bc4e170b62d5b"
+    },
+    {
+      "case_id": "case_05",
+      "title": "Eyeballers — Faze · раунд 7 · 95 с",
+      "demo_filename": "2395999__eyeballers-vs-faze-m1-mirage.dem",
+      "demo_sha256": "5f2d3e5c08c75088b39ef2a48bb48045e7681be0f3ab2e74318e10749b7621c8",
+      "split": "test",
+      "round": 7,
+      "tick": 65846,
+      "elapsed": 95.0,
+      "predicted_side": "CT",
+      "actual_winner": "T",
+      "ct_probability": 0.9494317109126795,
+      "predicted_confidence": 0.9494317109126795,
+      "probabilities": {
+        "baseline": 0.9494317109126795,
+        "interactions": 0.9593551207094603,
+        "motion": 0.9661349866248449
+      },
+      "map_file": "reports/2026-12-06/hgb_diagnostics/maps/case_05.png",
+      "observed_facts": [
+        "На момент прогноза: CT 5 против T 3; суммарное HP 486 против 265.",
+        "C4 у живого игрока T.",
+        "До прогноза уже наблюдалось 2 убийств. Ожидание первого убийства этот кадр не исключает.",
+        "Все три версии HGB ошибаются на этом же кадре: 136 признаков — P(CT) 94.9%, 180 признаков — P(CT) 95.9%, 224 признаков — P(CT) 96.6%.",
+        "После прогноза CT теряют четырёх игроков за 8,64 секунды; последняя из этих четырёх смертей — на 103,64 с. У живых CT на кадре нет комплектов разминирования."
+      ],
+      "hypotheses": [
+        "Проверить локальное численное соотношение и возможность размена по карте: суммарные 5v3 и HP не описывают отдельные столкновения. Видимость и направления взгляда сейчас не моделируются."
+      ],
+      "limitations": [
+        "Это специально выбранная уверенная ошибка, а не случайный пример и не оценка частоты ошибок.",
+        "Карта двухмерная; видимость, стены, направления взгляда и реальная доступность размена не вычислялись.",
+        "Последующие события показаны только для разбора; они не были входом модели. Терминальные события в журнал не включены."
+      ],
+      "players": [
+        {
+          "name": "JBOEN",
+          "side": "CT",
+          "x": 461.8036743164063,
+          "y": 847.225146484375,
+          "world_z": -36.46875,
+          "hp": 100,
+          "armor": 100,
+          "primary_weapon": "awp",
+          "secondary_weapon": "usp_silencer",
+          "defuse_kit": false,
+          "helmet": false,
+          "inventory": "knife_butterfly,usp_silencer,awp,flashbang",
+          "fire_grenades": 0,
+          "smoke_grenades": 0,
+          "he_grenades": 0,
+          "flashbangs": 1,
+          "steamid": "76561198016138527",
+          "slot": 1,
+          "label": "CT1",
+          "past": [
+            {
+              "tick": 65206,
+              "seconds_ago": 10.0,
+              "x": 436.7185546875,
+              "y": 844.85771484375
+            },
+            {
+              "tick": 65526,
+              "seconds_ago": 5.0,
+              "x": 460.1724487304688,
+              "y": 839.92216796875
+            }
+          ]
+        },
+        {
+          "name": "Twistzz",
+          "side": "CT",
+          "x": 525.018212890625,
+          "y": 562.637109375,
+          "world_z": -167.96875,
+          "hp": 86,
+          "armor": 100,
+          "primary_weapon": "m4a1_silencer",
+          "secondary_weapon": "usp_silencer",
+          "defuse_kit": false,
+          "helmet": false,
+          "inventory": "knife_karambit,usp_silencer,m4a1_silencer",
+          "fire_grenades": 0,
+          "smoke_grenades": 0,
+          "he_grenades": 0,
+          "flashbangs": 0,
+          "steamid": "76561198016255205",
+          "slot": 2,
+          "label": "CT2",
+          "past": [
+            {
+              "tick": 65206,
+              "seconds_ago": 10.0,
+              "x": 541.987451171875,
+              "y": 540.3843994140625
+            },
+            {
+              "tick": 65526,
+              "seconds_ago": 5.0,
+              "x": 540.8024291992188,
+              "y": 543.34541015625
+            }
+          ]
+        },
+        {
+          "name": "frozen",
+          "side": "CT",
+          "x": 395.7076416015625,
+          "y": 243.53302612304688,
+          "world_z": -163.43505859375,
+          "hp": 100,
+          "armor": 100,
+          "primary_weapon": "m4a1_silencer",
+          "secondary_weapon": "hkp2000",
+          "defuse_kit": false,
+          "helmet": false,
+          "inventory": "knife_butterfly,hkp2000,m4a1_silencer",
+          "fire_grenades": 0,
+          "smoke_grenades": 0,
+          "he_grenades": 0,
+          "flashbangs": 0,
+          "steamid": "76561198068422762",
+          "slot": 3,
+          "label": "CT3",
+          "past": [
+            {
+              "tick": 65206,
+              "seconds_ago": 10.0,
+              "x": 389.2049072265625,
+              "y": 246.7931335449219
+            },
+            {
+              "tick": 65526,
+              "seconds_ago": 5.0,
+              "x": 387.755126953125,
+              "y": 238.1796142578125
+            }
+          ]
+        },
+        {
+          "name": "jcobbb",
+          "side": "CT",
+          "x": 662.7629135131835,
+          "y": 734.4004638671875,
+          "world_z": -167.96875,
+          "hp": 100,
+          "armor": 100,
+          "primary_weapon": "m4a1_silencer",
+          "secondary_weapon": "usp_silencer",
+          "defuse_kit": false,
+          "helmet": false,
+          "inventory": "knife_butterfly,usp_silencer,m4a1_silencer",
+          "fire_grenades": 0,
+          "smoke_grenades": 0,
+          "he_grenades": 0,
+          "flashbangs": 0,
+          "steamid": "76561198178737429",
+          "slot": 4,
+          "label": "CT4",
+          "past": [
+            {
+              "tick": 65206,
+              "seconds_ago": 10.0,
+              "x": 667.7820205688477,
+              "y": 736.9009765625
+            },
+            {
+              "tick": 65526,
+              "seconds_ago": 5.0,
+              "x": 668.4007888793946,
+              "y": 737.2112548828125
+            }
+          ]
+        },
+        {
+          "name": "Neityu",
+          "side": "CT",
+          "x": 147.00390625,
+          "y": 298.1396942138672,
+          "world_z": -167.85272216796875,
+          "hp": 100,
+          "armor": 100,
+          "primary_weapon": "famas",
+          "secondary_weapon": "usp_silencer",
+          "defuse_kit": false,
+          "helmet": false,
+          "inventory": "knife_karambit,usp_silencer,famas",
+          "fire_grenades": 0,
+          "smoke_grenades": 0,
+          "he_grenades": 0,
+          "flashbangs": 0,
+          "steamid": "76561198971718392",
+          "slot": 5,
+          "label": "CT5",
+          "past": [
+            {
+              "tick": 65206,
+              "seconds_ago": 10.0,
+              "x": 206.43017578125,
+              "y": 207.710107421875
+            },
+            {
+              "tick": 65526,
+              "seconds_ago": 5.0,
+              "x": 172.628466796875,
+              "y": 247.61883544921875
+            }
+          ]
+        },
+        {
+          "name": "JW",
+          "side": "T",
+          "x": 594.089404296875,
+          "y": 415.1579833984375,
+          "world_z": -166.917724609375,
+          "hp": 65,
+          "armor": 44,
+          "primary_weapon": "awp",
+          "secondary_weapon": "glock",
+          "defuse_kit": false,
+          "helmet": true,
+          "inventory": "knife_flip,glock,awp",
+          "fire_grenades": 0,
+          "smoke_grenades": 0,
+          "he_grenades": 0,
+          "flashbangs": 0,
+          "steamid": "76561198031554200",
+          "slot": 6,
+          "label": "T1",
+          "past": [
+            {
+              "tick": 65206,
+              "seconds_ago": 10.0,
+              "x": 563.1177978515625,
+              "y": 500.3600341796875
+            },
+            {
+              "tick": 65526,
+              "seconds_ago": 5.0,
+              "x": 602.2100219726562,
+              "y": 489.48443603515625
+            }
+          ]
+        },
+        {
+          "name": "Ro1f",
+          "side": "T",
+          "x": 341.1809326171875,
+          "y": 189.267138671875,
+          "world_z": -47.96875,
+          "hp": 100,
+          "armor": 72,
+          "primary_weapon": "ak47",
+          "secondary_weapon": "deagle",
+          "defuse_kit": false,
+          "helmet": true,
+          "inventory": "knife_butterfly,deagle,molotov,flashbang,hegrenade,ak47,smokegrenade,c4",
+          "fire_grenades": 1,
+          "smoke_grenades": 1,
+          "he_grenades": 1,
+          "flashbangs": 1,
+          "steamid": "76561198071096426",
+          "slot": 8,
+          "label": "T3",
+          "past": [
+            {
+              "tick": 65206,
+              "seconds_ago": 10.0,
+              "x": 503.873291015625,
+              "y": 224.46405029296875
+            },
+            {
+              "tick": 65526,
+              "seconds_ago": 5.0,
+              "x": 410.925341796875,
+              "y": 193.87176513671875
+            }
+          ]
+        },
+        {
+          "name": "yxngstxr",
+          "side": "T",
+          "x": 308.36796875,
+          "y": 171.74678955078124,
+          "world_z": -47.96875,
+          "hp": 100,
+          "armor": 100,
+          "primary_weapon": "ak47",
+          "secondary_weapon": "glock",
+          "defuse_kit": false,
+          "helmet": true,
+          "inventory": "knife_karambit,glock,ak47,molotov,flashbang",
+          "fire_grenades": 1,
+          "smoke_grenades": 0,
+          "he_grenades": 0,
+          "flashbangs": 2,
+          "steamid": "76561199137143905",
+          "slot": 9,
+          "label": "T4",
+          "past": [
+            {
+              "tick": 65206,
+              "seconds_ago": 10.0,
+              "x": 413.418505859375,
+              "y": 204.65848388671876
+            },
+            {
+              "tick": 65526,
+              "seconds_ago": 5.0,
+              "x": 354.802978515625,
+              "y": 202.070703125
+            }
+          ]
+        }
+      ],
+      "c4": {
+        "status": "carried",
+        "label": "C4 у живого игрока T",
+        "position_known": true,
+        "x": 341.2,
+        "y": 189.3
+      },
+      "after_prediction_events": [
+        {
+          "elapsed": 97.078125,
+          "event_type": "KILL",
+          "actor": "Ro1f",
+          "target": "Neityu",
+          "weapon": "ak47",
+          "tick": 65979,
+          "text": "Ro1f → Neityu (ak47)"
+        },
+        {
+          "elapsed": 97.296875,
+          "event_type": "KILL",
+          "actor": "JW",
+          "target": "Twistzz",
+          "weapon": "awp",
+          "tick": 65993,
+          "text": "JW → Twistzz (awp)"
+        },
+        {
+          "elapsed": 99.828125,
+          "event_type": "KILL",
+          "actor": "yxngstxr",
+          "target": "frozen",
+          "weapon": "ak47",
+          "tick": 66155,
+          "text": "yxngstxr → frozen (ak47)"
+        },
+        {
+          "elapsed": 103.640625,
+          "event_type": "KILL",
+          "actor": "JW",
+          "target": "jcobbb",
+          "weapon": "awp",
+          "tick": 66399,
+          "text": "JW → jcobbb (awp)"
+        },
+        {
+          "elapsed": 106.375,
+          "event_type": "BOMB_PLANT",
+          "actor": "Ro1f",
+          "target": "окружение",
+          "weapon": "c4",
+          "tick": 66574,
+          "text": "Ro1f: установка C4"
+        },
+        {
+          "elapsed": 108.71875,
+          "event_type": "KILL",
+          "actor": "JBOEN",
+          "target": "JW",
+          "weapon": "awp",
+          "tick": 66724,
+          "text": "JBOEN → JW (awp)"
+        }
+      ],
+      "first_kill_elapsed": 47.953125,
+      "first_combat_elapsed": 47.953125,
+      "after_first_kill": true,
+      "state_summary": {
+        "ct_alive": 5.0,
+        "t_alive": 3.0,
+        "ct_hp": 486.0,
+        "t_hp": 265.0,
+        "ct_equipment": 24150.0,
+        "t_equipment": 17650.0,
+        "ct_defuse_kits": 0.0,
+        "ct_awps": 1.0,
+        "t_awps": 1.0,
+        "c4_seconds_since_plant": 0.0
+      },
+      "map_sha256": "4f08eb86111a4dc0fede953f14c63e2a84ea7c6df99e8a83359a1c4d405eff9d"
+    },
+    {
+      "case_id": "case_06",
+      "title": "Spirit — Falcons · раунд 12 · 90 с",
+      "demo_filename": "2394156__spirit-vs-falcons-m2-mirage.dem",
+      "demo_sha256": "5aca999e7f4d631af0f4998cef2c51ddd730701396de7be1e35514a4714d0569",
+      "split": "test",
+      "round": 12,
+      "tick": 92566,
+      "elapsed": 90.0,
+      "predicted_side": "CT",
+      "actual_winner": "T",
+      "ct_probability": 0.9483694869267256,
+      "predicted_confidence": 0.9483694869267256,
+      "probabilities": {
+        "baseline": 0.9483694869267256,
+        "interactions": 0.9724334674131241,
+        "motion": 0.9753484903315027
+      },
+      "map_file": "reports/2026-12-06/hgb_diagnostics/maps/case_06.png",
+      "observed_facts": [
+        "На момент прогноза: CT 3 против T 1; суммарное HP 299 против 72.",
+        "C4 установлена 14.2 с назад.",
+        "До прогноза уже наблюдалось 6 убийств. Ожидание первого убийства этот кадр не исключает.",
+        "Все три версии HGB ошибаются на этом же кадре: 136 признаков — P(CT) 94.8%, 180 признаков — P(CT) 97.2%, 224 признаков — P(CT) 97.5%.",
+        "У трёх CT есть комплекты разминирования; C4 установлена 14,25 секунды назад. Затем kyousuke убивает двух CT на 98,11 и 102,23 с."
+      ],
+      "hypotheses": [
+        "Проверить пространственные условия разминирования и индивидуальных дуэлей после установки. Суммарные HP, оружие и комплекты уже присутствуют в признаках, но исход серии дуэлей не определяется ими полностью."
+      ],
+      "limitations": [
+        "Это специально выбранная уверенная ошибка, а не случайный пример и не оценка частоты ошибок.",
+        "Карта двухмерная; видимость, стены, направления взгляда и реальная доступность размена не вычислялись.",
+        "Последующие события показаны только для разбора; они не были входом модели. Терминальные события в журнал не включены."
+      ],
+      "players": [
+        {
+          "name": "sh1ro",
+          "side": "CT",
+          "x": 470.24169921875,
+          "y": 804.686767578125,
+          "world_z": -169.1234130859375,
+          "hp": 99,
+          "armor": 100,
+          "primary_weapon": "awp",
+          "secondary_weapon": "fiveseven",
+          "defuse_kit": true,
+          "helmet": true,
+          "inventory": "knife_butterfly,awp,fiveseven",
+          "fire_grenades": 0,
+          "smoke_grenades": 0,
+          "he_grenades": 0,
+          "flashbangs": 0,
+          "steamid": "76561198081484775",
+          "slot": 1,
+          "label": "CT1",
+          "past": [
+            {
+              "tick": 91926,
+              "seconds_ago": 10.0,
+              "x": 439.69736328125,
+              "y": 793.9158203125
+            },
+            {
+              "tick": 92246,
+              "seconds_ago": 5.0,
+              "x": 428.888330078125,
+              "y": 789.01259765625
+            }
+          ]
+        },
+        {
+          "name": "donk",
+          "side": "CT",
+          "x": 451.360498046875,
+          "y": 806.336376953125,
+          "world_z": -167.96875,
+          "hp": 100,
+          "armor": 100,
+          "primary_weapon": "ak47",
+          "secondary_weapon": "deagle",
+          "defuse_kit": true,
+          "helmet": true,
+          "inventory": "knife_butterfly,ak47,deagle",
+          "fire_grenades": 0,
+          "smoke_grenades": 0,
+          "he_grenades": 0,
+          "flashbangs": 0,
+          "steamid": "76561198386265483",
+          "slot": 2,
+          "label": "CT2",
+          "past": [
+            {
+              "tick": 91926,
+              "seconds_ago": 10.0,
+              "x": 441.546728515625,
+              "y": 795.689599609375
+            },
+            {
+              "tick": 92246,
+              "seconds_ago": 5.0,
+              "x": 441.55189208984376,
+              "y": 795.688818359375
+            }
+          ]
+        },
+        {
+          "name": "magixx",
+          "side": "CT",
+          "x": 415.0787109375,
+          "y": 599.104541015625,
+          "world_z": -167.96875,
+          "hp": 100,
+          "armor": 100,
+          "primary_weapon": "awp",
+          "secondary_weapon": "fiveseven",
+          "defuse_kit": true,
+          "helmet": true,
+          "inventory": "knife,hegrenade,smokegrenade,fiveseven,flashbang,awp",
+          "fire_grenades": 0,
+          "smoke_grenades": 1,
+          "he_grenades": 1,
+          "flashbangs": 1,
+          "steamid": "76561199063238565",
+          "slot": 5,
+          "label": "CT5",
+          "past": [
+            {
+              "tick": 91926,
+              "seconds_ago": 10.0,
+              "x": 383.6189453125,
+              "y": 573.657470703125
+            },
+            {
+              "tick": 92246,
+              "seconds_ago": 5.0,
+              "x": 383.6125244140625,
+              "y": 574.582421875
+            }
+          ]
+        },
+        {
+          "name": "kyousuke",
+          "side": "T",
+          "x": 489.49427490234376,
+          "y": 553.7939208984375,
+          "world_z": -167.96875,
+          "hp": 72,
+          "armor": 100,
+          "primary_weapon": "ak47",
+          "secondary_weapon": "glock",
+          "defuse_kit": false,
+          "helmet": true,
+          "inventory": "knife_butterfly,glock,ak47,flashbang",
+          "fire_grenades": 0,
+          "smoke_grenades": 0,
+          "he_grenades": 0,
+          "flashbangs": 1,
+          "steamid": "76561199032006224",
+          "slot": 10,
+          "label": "T5",
+          "past": [
+            {
+              "tick": 91926,
+              "seconds_ago": 10.0,
+              "x": 484.4116577148437,
+              "y": 553.79375
+            },
+            {
+              "tick": 92246,
+              "seconds_ago": 5.0,
+              "x": 484.40625,
+              "y": 553.790625
+            }
+          ]
+        }
+      ],
+      "c4": {
+        "status": "planted",
+        "label": "C4 установлена 14.2 с назад",
+        "position_known": true,
+        "x": 556.1,
+        "y": 740.4,
+        "age_seconds": 14.25
+      },
+      "after_prediction_events": [
+        {
+          "elapsed": 98.109375,
+          "event_type": "KILL",
+          "actor": "kyousuke",
+          "target": "magixx",
+          "weapon": "ak47",
+          "tick": 93085,
+          "text": "kyousuke → magixx (ak47)"
+        },
+        {
+          "elapsed": 102.234375,
+          "event_type": "KILL",
+          "actor": "kyousuke",
+          "target": "donk",
+          "weapon": "ak47",
+          "tick": 93349,
+          "text": "kyousuke → donk (ak47)"
+        }
+      ],
+      "first_kill_elapsed": 27.359375,
+      "first_combat_elapsed": 27.09375,
+      "after_first_kill": true,
+      "state_summary": {
+        "ct_alive": 3.0,
+        "t_alive": 1.0,
+        "ct_hp": 299.0,
+        "t_hp": 72.0,
+        "ct_equipment": 21400.0,
+        "t_equipment": 4800.0,
+        "ct_defuse_kits": 3.0,
+        "ct_awps": 2.0,
+        "t_awps": 0.0,
+        "c4_seconds_since_plant": 14.25
+      },
+      "map_sha256": "58d3257d4b1ebc312ff5ed24102bb09a38130bcc59be0bf97a4a2eb1a4c866af"
+    }
+  ]
+}

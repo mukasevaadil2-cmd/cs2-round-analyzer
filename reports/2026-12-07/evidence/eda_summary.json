@@ -1,0 +1,1548 @@
+{
+  "purpose": "Read-only report evidence; no training, inference, feature selection or app changes.",
+  "source_files": {
+    "states": "C:\\SVM_practice\\cs2-round-analyzer\\data\\position_dataset_70\\tactical\\position_states.parquet",
+    "feature_manifest": "C:\\SVM_practice\\cs2-round-analyzer\\data\\position_dataset_70\\tactical\\feature_manifest.json"
+  },
+  "source_sha256": {
+    "states": "f59e7890bfa8a3d1f78446c441a63502d02b2870cf04731f6895f764a1b9b7e7",
+    "feature_manifest": "58c99b4b603126e007946293f61e79f3fa0226835b45ccdea35b06884c183f3d"
+  },
+  "label_definition": {
+    "ct_win_1": "CT wins the round",
+    "ct_win_0": "T wins the round",
+    "ct_probability": "model probability of CT winning the round",
+    "state_unit": "one snapshot, normally every 5 seconds",
+    "independence_warning": "Snapshots from a round are dependent; rounds are grouped by demo for validation."
+  },
+  "shape": {
+    "rows": 29090,
+    "columns_including_metadata": 143,
+    "predictors": 136
+  },
+  "quality": {
+    "missing_predictor_cells": 0,
+    "missing_all_cells": 0,
+    "infinite_predictor_cells": 0,
+    "duplicate_snapshot_keys": 0,
+    "duplicate_full_rows": 0,
+    "duplicate_predictor_vectors": 0,
+    "rounds_with_inconsistent_labels": 0,
+    "demos_in_multiple_splits": 0,
+    "constant_train_predictors": [
+      "ct_machineguns",
+      "ct_weapon_unknown",
+      "t_machineguns",
+      "t_weapon_unknown",
+      "c4_inventory_known",
+      "c4_conflict"
+    ],
+    "numeric_zero_is_not_always_known_measurement": "Absent C4 coordinates have explicit known/status flags; zero alone must not be interpreted as a real position.",
+    "sampling": {
+      "requested_snapshots": 29098,
+      "complete_snapshots": 29090,
+      "missing_snapshots": 8,
+      "invalid_snapshots": 0
+    }
+  },
+  "by_split": {
+    "train": {
+      "report_label": "Обучение",
+      "demos": 56,
+      "rounds": 1268,
+      "states": 22808,
+      "classes_by_state": {
+        "T": 10454,
+        "CT": 12354,
+        "CT_percent": 54.16520519116099
+      },
+      "classes_by_round": {
+        "T": 540,
+        "CT": 728,
+        "CT_percent": 57.413249211356465
+      },
+      "states_per_round": {
+        "count": 1268.0,
+        "mean": 17.98738170347003,
+        "std": 5.576744339910108,
+        "min": 3.0,
+        "25%": 14.0,
+        "50%": 18.0,
+        "75%": 22.0,
+        "max": 31.0
+      }
+    },
+    "test": {
+      "report_label": "Повторный контроль: 9 матчей",
+      "demos": 9,
+      "rounds": 215,
+      "states": 3948,
+      "classes_by_state": {
+        "T": 2191,
+        "CT": 1757,
+        "CT_percent": 44.50354609929078
+      },
+      "classes_by_round": {
+        "T": 111,
+        "CT": 104,
+        "CT_percent": 48.372093023255815
+      },
+      "states_per_round": {
+        "count": 215.0,
+        "mean": 18.36279069767442,
+        "std": 5.708536944329333,
+        "min": 5.0,
+        "25%": 14.0,
+        "50%": 19.0,
+        "75%": 23.0,
+        "max": 31.0
+      }
+    },
+    "holdout": {
+      "report_label": "Повторный контроль: 5 матчей",
+      "demos": 5,
+      "rounds": 130,
+      "states": 2334,
+      "classes_by_state": {
+        "T": 960,
+        "CT": 1374,
+        "CT_percent": 58.868894601542415
+      },
+      "classes_by_round": {
+        "T": 51,
+        "CT": 79,
+        "CT_percent": 60.76923076923077
+      },
+      "states_per_round": {
+        "count": 130.0,
+        "mean": 17.953846153846154,
+        "std": 5.049923690361417,
+        "min": 7.0,
+        "25%": 15.0,
+        "50%": 18.0,
+        "75%": 22.0,
+        "max": 29.0
+      }
+    }
+  },
+  "total_classes_by_round": {
+    "T": 702,
+    "CT": 911,
+    "CT_percent": 56.478611283323
+  },
+  "total_classes_by_state": {
+    "T": 13605,
+    "CT": 15485,
+    "CT_percent": 53.231350979718115
+  },
+  "c4_status_counts": {
+    "carried": 18976,
+    "dropped_observed": 5371,
+    "planted": 4143,
+    "unknown": 600
+  },
+  "train_distributions": {
+    "elapsed": {
+      "unit": "seconds since active round start",
+      "statistics": {
+        "count": 22808.0,
+        "mean": 46.800245527884954,
+        "std": 32.064138816664446,
+        "min": 0.0,
+        "25%": 20.0,
+        "50%": 45.0,
+        "75%": 70.0,
+        "max": 150.0
+      },
+      "histogram_edges": [
+        0.0,
+        12.5,
+        25.0,
+        37.5,
+        50.0,
+        62.5,
+        75.0,
+        87.5,
+        100.0,
+        112.5,
+        125.0,
+        137.5,
+        150.0
+      ],
+      "histogram_counts": [
+        3804,
+        2530,
+        3718,
+        2380,
+        3249,
+        1889,
+        2337,
+        1165,
+        1135,
+        338,
+        225,
+        38
+      ]
+    },
+    "ct_alive": {
+      "unit": "players",
+      "statistics": {
+        "count": 22808.0,
+        "mean": 4.035908453174325,
+        "std": 1.3163523080157362,
+        "min": 1.0,
+        "25%": 3.0,
+        "50%": 5.0,
+        "75%": 5.0,
+        "max": 5.0
+      },
+      "histogram_edges": [
+        1.0,
+        1.3333333333333333,
+        1.6666666666666665,
+        2.0,
+        2.333333333333333,
+        2.6666666666666665,
+        3.0,
+        3.333333333333333,
+        3.6666666666666665,
+        4.0,
+        4.333333333333333,
+        4.666666666666666,
+        5.0
+      ],
+      "histogram_counts": [
+        1671,
+        0,
+        0,
+        2223,
+        0,
+        0,
+        2670,
+        0,
+        0,
+        3296,
+        0,
+        12948
+      ]
+    },
+    "t_alive": {
+      "unit": "players",
+      "statistics": {
+        "count": 22808.0,
+        "mean": 3.9625569975447212,
+        "std": 1.3797517204865555,
+        "min": 0.0,
+        "25%": 3.0,
+        "50%": 5.0,
+        "75%": 5.0,
+        "max": 5.0
+      },
+      "histogram_edges": [
+        0.0,
+        0.4166666666666667,
+        0.8333333333333334,
+        1.25,
+        1.6666666666666667,
+        2.0833333333333335,
+        2.5,
+        2.916666666666667,
+        3.3333333333333335,
+        3.75,
+        4.166666666666667,
+        4.583333333333334,
+        5.0
+      ],
+      "histogram_counts": [
+        267,
+        0,
+        1714,
+        0,
+        2174,
+        0,
+        0,
+        2676,
+        0,
+        3597,
+        0,
+        12380
+      ]
+    },
+    "hp_difference_ct_minus_t": {
+      "unit": "health points",
+      "statistics": {
+        "count": 22808.0,
+        "mean": 14.681339880743598,
+        "std": 110.42102328940396,
+        "min": -451.0,
+        "25%": -13.0,
+        "50%": 0.0,
+        "75%": 60.0,
+        "max": 484.0
+      },
+      "histogram_edges": [
+        -451.0,
+        -373.0833333333333,
+        -295.16666666666663,
+        -217.25,
+        -139.33333333333331,
+        -61.41666666666663,
+        16.5,
+        94.41666666666674,
+        172.33333333333337,
+        250.25,
+        328.16666666666674,
+        406.08333333333337,
+        484.0
+      ],
+      "histogram_counts": [
+        21,
+        176,
+        391,
+        1118,
+        2266,
+        11078,
+        3256,
+        2437,
+        1263,
+        616,
+        171,
+        15
+      ]
+    },
+    "equipment_difference_ct_minus_t": {
+      "unit": "in-game equipment value units",
+      "statistics": {
+        "count": 22808.0,
+        "mean": 3150.0964573833744,
+        "std": 11335.994172500948,
+        "min": -28950.0,
+        "25%": -3450.0,
+        "50%": 2900.0,
+        "75%": 10350.0,
+        "max": 31350.0
+      },
+      "histogram_edges": [
+        -28950.0,
+        -23925.0,
+        -18900.0,
+        -13875.0,
+        -8850.0,
+        -3825.0,
+        1200.0,
+        6225.0,
+        11250.0,
+        16275.0,
+        21300.0,
+        26325.0,
+        31350.0
+      ],
+      "histogram_counts": [
+        206,
+        528,
+        1135,
+        1514,
+        2109,
+        4098,
+        4678,
+        3269,
+        2056,
+        1845,
+        995,
+        375
+      ]
+    }
+  },
+  "per_demo": [
+    {
+      "demo_filename": "2367848__mouz-vs-faze-m1-mirage.dem",
+      "demo_sha256": "58f7255329bbb33f46a5008db5d4a41d9c04cee4a039246b91bbfd2c4f5c9d17",
+      "split": "train",
+      "rounds": 20,
+      "states": 348,
+      "classes_by_state": {
+        "T": 196,
+        "CT": 152,
+        "CT_percent": 43.67816091954023
+      },
+      "classes_by_round": {
+        "T": 11,
+        "CT": 9,
+        "CT_percent": 45.0
+      }
+    },
+    {
+      "demo_filename": "2368525__faze-vs-mouz-m1-mirage.dem",
+      "demo_sha256": "5363387e5b47ea3c383768136aab6da566d92ce86fac50836f6cd8dd6da9c1fb",
+      "split": "train",
+      "rounds": 24,
+      "states": 402,
+      "classes_by_state": {
+        "T": 251,
+        "CT": 151,
+        "CT_percent": 37.56218905472637
+      },
+      "classes_by_round": {
+        "T": 13,
+        "CT": 11,
+        "CT_percent": 45.833333333333336
+      }
+    },
+    {
+      "demo_filename": "2370722__spirit-vs-faze-m1-mirage.dem",
+      "demo_sha256": "c506aec6ce23a5ca0185c185d362fc00c799766c03bcf2030a9d61bbedc001b0",
+      "split": "train",
+      "rounds": 20,
+      "states": 361,
+      "classes_by_state": {
+        "T": 182,
+        "CT": 179,
+        "CT_percent": 49.58448753462604
+      },
+      "classes_by_round": {
+        "T": 9,
+        "CT": 11,
+        "CT_percent": 55.0
+      }
+    },
+    {
+      "demo_filename": "2371545__natus-vincere-vs-faze-m2-mirage.dem",
+      "demo_sha256": "45ca94f97fcc202fca42ab95b444a670601548a08b7f64cc6125471643d2c8ae",
+      "split": "train",
+      "rounds": 30,
+      "states": 474,
+      "classes_by_state": {
+        "T": 144,
+        "CT": 330,
+        "CT_percent": 69.62025316455696
+      },
+      "classes_by_round": {
+        "T": 9,
+        "CT": 21,
+        "CT_percent": 70.0
+      }
+    },
+    {
+      "demo_filename": "2372742__faze-vs-vitality-m3-mirage.dem",
+      "demo_sha256": "4f20e7c3581291b5dde93492e4f8aa9b0e77f20621714179cc8771294cc71b05",
+      "split": "train",
+      "rounds": 19,
+      "states": 289,
+      "classes_by_state": {
+        "T": 199,
+        "CT": 90,
+        "CT_percent": 31.141868512110726
+      },
+      "classes_by_round": {
+        "T": 12,
+        "CT": 7,
+        "CT_percent": 36.8421052631579
+      }
+    },
+    {
+      "demo_filename": "2372744__spirit-vs-vitality-m1-mirage.dem",
+      "demo_sha256": "f0e037ea883a734392eb12c8667b7568d8e1435de460581561d1c67b09d57428",
+      "split": "holdout",
+      "rounds": 24,
+      "states": 410,
+      "classes_by_state": {
+        "T": 92,
+        "CT": 318,
+        "CT_percent": 77.5609756097561
+      },
+      "classes_by_round": {
+        "T": 5,
+        "CT": 19,
+        "CT_percent": 79.16666666666667
+      }
+    },
+    {
+      "demo_filename": "2373283__natus-vincere-vs-faze-m1-mirage.dem",
+      "demo_sha256": "bce1aa97d9fe2dc631b29c743c820cc618ebea143d23af7b457a36bd93f68bee",
+      "split": "train",
+      "rounds": 23,
+      "states": 382,
+      "classes_by_state": {
+        "T": 215,
+        "CT": 167,
+        "CT_percent": 43.717277486910994
+      },
+      "classes_by_round": {
+        "T": 12,
+        "CT": 11,
+        "CT_percent": 47.82608695652174
+      }
+    },
+    {
+      "demo_filename": "2373288__mouz-vs-natus-vincere-m3-mirage.dem",
+      "demo_sha256": "de6a1931c64caf550feaa8d1c51d78ac66b56b922793f1075c6897d8e3b785f2",
+      "split": "train",
+      "rounds": 18,
+      "states": 294,
+      "classes_by_state": {
+        "T": 148,
+        "CT": 146,
+        "CT_percent": 49.65986394557823
+      },
+      "classes_by_round": {
+        "T": 7,
+        "CT": 11,
+        "CT_percent": 61.111111111111114
+      }
+    },
+    {
+      "demo_filename": "2374309__g2-vs-spirit-m2-mirage.dem",
+      "demo_sha256": "b120a38d7f4dffc3880aa87ebfc76294c69b8c64863cbffbd92cf947a0312fcf",
+      "split": "train",
+      "rounds": 14,
+      "states": 253,
+      "classes_by_state": {
+        "T": 210,
+        "CT": 43,
+        "CT_percent": 16.99604743083004
+      },
+      "classes_by_round": {
+        "T": 11,
+        "CT": 3,
+        "CT_percent": 21.428571428571427
+      }
+    },
+    {
+      "demo_filename": "2374322__mouz-vs-g2-m2-mirage.dem",
+      "demo_sha256": "108de74ee134a6d6cf2cee400173dd72d14c43aceecf159d4b97488448ee31d3",
+      "split": "holdout",
+      "rounds": 21,
+      "states": 392,
+      "classes_by_state": {
+        "T": 207,
+        "CT": 185,
+        "CT_percent": 47.19387755102041
+      },
+      "classes_by_round": {
+        "T": 10,
+        "CT": 11,
+        "CT_percent": 52.38095238095238
+      }
+    },
+    {
+      "demo_filename": "2374324__natus-vincere-vs-mouz-m2-mirage.dem",
+      "demo_sha256": "184aecfc977a68c86aa4ddb0aae8d9487678252366114ad9c8392d144a771cc4",
+      "split": "train",
+      "rounds": 24,
+      "states": 447,
+      "classes_by_state": {
+        "T": 182,
+        "CT": 265,
+        "CT_percent": 59.2841163310962
+      },
+      "classes_by_round": {
+        "T": 7,
+        "CT": 17,
+        "CT_percent": 70.83333333333333
+      }
+    },
+    {
+      "demo_filename": "2374326__vitality-vs-natus-vincere-m3-mirage.dem",
+      "demo_sha256": "7923dc6d7ea2b774ec1f1bdce7f4ba8be25d5b14aa0427eed7a591d8475c365b",
+      "split": "holdout",
+      "rounds": 42,
+      "states": 754,
+      "classes_by_state": {
+        "T": 343,
+        "CT": 411,
+        "CT_percent": 54.50928381962865
+      },
+      "classes_by_round": {
+        "T": 19,
+        "CT": 23,
+        "CT_percent": 54.76190476190476
+      }
+    },
+    {
+      "demo_filename": "2375021__spirit-vs-mouz-m2-mirage.dem",
+      "demo_sha256": "ba38264c158bc38d90d1817dc4b143de1052cdf00b52baf49e272911a6fd7aaa",
+      "split": "train",
+      "rounds": 29,
+      "states": 564,
+      "classes_by_state": {
+        "T": 304,
+        "CT": 260,
+        "CT_percent": 46.09929078014184
+      },
+      "classes_by_round": {
+        "T": 15,
+        "CT": 14,
+        "CT_percent": 48.275862068965516
+      }
+    },
+    {
+      "demo_filename": "2375424__natus-vincere-vs-spirit-m2-mirage.dem",
+      "demo_sha256": "aff411f36e361dcbdac9b8da4bbc5750bd638c5e292bafa67838b3abeb4ae3a0",
+      "split": "train",
+      "rounds": 22,
+      "states": 379,
+      "classes_by_state": {
+        "T": 135,
+        "CT": 244,
+        "CT_percent": 64.37994722955145
+      },
+      "classes_by_round": {
+        "T": 7,
+        "CT": 15,
+        "CT_percent": 68.18181818181819
+      }
+    },
+    {
+      "demo_filename": "2375773__g2-vs-spirit-m2-mirage.dem",
+      "demo_sha256": "f9da12bddb49515fc78b61893e471c9366b5dcaa6ba24ce0e5d7d5d038e1eaae",
+      "split": "train",
+      "rounds": 29,
+      "states": 568,
+      "classes_by_state": {
+        "T": 218,
+        "CT": 350,
+        "CT_percent": 61.61971830985915
+      },
+      "classes_by_round": {
+        "T": 11,
+        "CT": 18,
+        "CT_percent": 62.06896551724138
+      }
+    },
+    {
+      "demo_filename": "2375775__vitality-vs-g2-m3-mirage.dem",
+      "demo_sha256": "299a425dc114384c668a6b26d995d8144359b7b247207c34b14951c42e3dfb9b",
+      "split": "train",
+      "rounds": 30,
+      "states": 572,
+      "classes_by_state": {
+        "T": 260,
+        "CT": 312,
+        "CT_percent": 54.54545454545455
+      },
+      "classes_by_round": {
+        "T": 13,
+        "CT": 17,
+        "CT_percent": 56.666666666666664
+      }
+    },
+    {
+      "demo_filename": "2375777__g2-vs-natus-vincere-m3-mirage.dem",
+      "demo_sha256": "de404a3c04391869939bbc6e325fdf52a703bd2d5a3c377106dc3abba8cc2a4a",
+      "split": "train",
+      "rounds": 24,
+      "states": 426,
+      "classes_by_state": {
+        "T": 99,
+        "CT": 327,
+        "CT_percent": 76.7605633802817
+      },
+      "classes_by_round": {
+        "T": 5,
+        "CT": 19,
+        "CT_percent": 79.16666666666667
+      }
+    },
+    {
+      "demo_filename": "2376509__natus-vincere-vs-mouz-m3-mirage.dem",
+      "demo_sha256": "33a7cea6aae72f02b1a7f294cc98a4a0c315d17b93d3390e22d71b168ea76f15",
+      "split": "train",
+      "rounds": 19,
+      "states": 305,
+      "classes_by_state": {
+        "T": 168,
+        "CT": 137,
+        "CT_percent": 44.91803278688525
+      },
+      "classes_by_round": {
+        "T": 10,
+        "CT": 9,
+        "CT_percent": 47.36842105263158
+      }
+    },
+    {
+      "demo_filename": "2376877__vitality-vs-spirit-m2-mirage.dem",
+      "demo_sha256": "fd563bae57d0d13aa866b3089126b26fb29d77e5dfcf01ff1a35cba5e2f2f2c9",
+      "split": "train",
+      "rounds": 24,
+      "states": 404,
+      "classes_by_state": {
+        "T": 200,
+        "CT": 204,
+        "CT_percent": 50.495049504950494
+      },
+      "classes_by_round": {
+        "T": 11,
+        "CT": 13,
+        "CT_percent": 54.166666666666664
+      }
+    },
+    {
+      "demo_filename": "2376881__mouz-vs-vitality-m2-mirage.dem",
+      "demo_sha256": "d026ccba7e228ab07daf39b7c84fe064cba79d19e02b8274705f126238b65677",
+      "split": "train",
+      "rounds": 19,
+      "states": 308,
+      "classes_by_state": {
+        "T": 166,
+        "CT": 142,
+        "CT_percent": 46.103896103896105
+      },
+      "classes_by_round": {
+        "T": 9,
+        "CT": 10,
+        "CT_percent": 52.63157894736842
+      }
+    },
+    {
+      "demo_filename": "2376883__g2-vs-vitality-m3-mirage.dem",
+      "demo_sha256": "e267f23d45491cff8793de03f3cfbd40bfff8734d8bcc4bd73774930bdb9b39c",
+      "split": "train",
+      "rounds": 21,
+      "states": 385,
+      "classes_by_state": {
+        "T": 222,
+        "CT": 163,
+        "CT_percent": 42.33766233766234
+      },
+      "classes_by_round": {
+        "T": 11,
+        "CT": 10,
+        "CT_percent": 47.61904761904762
+      }
+    },
+    {
+      "demo_filename": "2376884__g2-vs-spirit-m1-mirage.dem",
+      "demo_sha256": "aa70cc314860d2bc7bf3c6f3a99e77588e3caa3460a2a0a3ee6fb93070555b2f",
+      "split": "holdout",
+      "rounds": 20,
+      "states": 374,
+      "classes_by_state": {
+        "T": 93,
+        "CT": 281,
+        "CT_percent": 75.1336898395722
+      },
+      "classes_by_round": {
+        "T": 5,
+        "CT": 15,
+        "CT_percent": 75.0
+      }
+    },
+    {
+      "demo_filename": "2377012__natus-vincere-vs-mouz-m1-mirage.dem",
+      "demo_sha256": "c2462aa9665861d5a4d77cc1a8f16ac71ac95f5748e5cff06f59657a308c3fa6",
+      "split": "train",
+      "rounds": 17,
+      "states": 273,
+      "classes_by_state": {
+        "T": 129,
+        "CT": 144,
+        "CT_percent": 52.747252747252745
+      },
+      "classes_by_round": {
+        "T": 9,
+        "CT": 8,
+        "CT_percent": 47.05882352941177
+      }
+    },
+    {
+      "demo_filename": "2377047__g2-vs-spirit-m2-mirage.dem",
+      "demo_sha256": "99209e1a2c885ef12e9d7b4a0aea0b9285f9b32ec0dffcc63f68441a8d3cd7f9",
+      "split": "train",
+      "rounds": 18,
+      "states": 321,
+      "classes_by_state": {
+        "T": 134,
+        "CT": 187,
+        "CT_percent": 58.25545171339564
+      },
+      "classes_by_round": {
+        "T": 7,
+        "CT": 11,
+        "CT_percent": 61.111111111111114
+      }
+    },
+    {
+      "demo_filename": "2377712__natus-vincere-vs-spirit-m1-mirage.dem",
+      "demo_sha256": "0f2f25fa30ba9bf71c465181e6122434e9980b6b2d006efa584b1eb8675d0e94",
+      "split": "train",
+      "rounds": 15,
+      "states": 289,
+      "classes_by_state": {
+        "T": 206,
+        "CT": 83,
+        "CT_percent": 28.719723183391004
+      },
+      "classes_by_round": {
+        "T": 10,
+        "CT": 5,
+        "CT_percent": 33.333333333333336
+      }
+    },
+    {
+      "demo_filename": "2377733__mouz-vs-spirit-m3-mirage.dem",
+      "demo_sha256": "46869bb5bc7ca6b86d6b67a48cfe3dcfb1cd73f9802387a40fd4b5f589ca7c86",
+      "split": "train",
+      "rounds": 20,
+      "states": 362,
+      "classes_by_state": {
+        "T": 240,
+        "CT": 122,
+        "CT_percent": 33.70165745856354
+      },
+      "classes_by_round": {
+        "T": 13,
+        "CT": 7,
+        "CT_percent": 35.0
+      }
+    },
+    {
+      "demo_filename": "2378917__vitality-vs-spirit-m3-mirage.dem",
+      "demo_sha256": "127aa9a2157bcbe1172e829d82f12a36987b4f5d7713165ba44591499d2b4344",
+      "split": "train",
+      "rounds": 24,
+      "states": 384,
+      "classes_by_state": {
+        "T": 154,
+        "CT": 230,
+        "CT_percent": 59.895833333333336
+      },
+      "classes_by_round": {
+        "T": 9,
+        "CT": 15,
+        "CT_percent": 62.5
+      }
+    },
+    {
+      "demo_filename": "2380067__g2-vs-natus-vincere-m1-mirage.dem",
+      "demo_sha256": "b4e30748cdf6b565855a1a2a09061af171253f2fd68eddefc3ac3b4b48be907d",
+      "split": "train",
+      "rounds": 22,
+      "states": 467,
+      "classes_by_state": {
+        "T": 365,
+        "CT": 102,
+        "CT_percent": 21.841541755888652
+      },
+      "classes_by_round": {
+        "T": 17,
+        "CT": 5,
+        "CT_percent": 22.727272727272727
+      }
+    },
+    {
+      "demo_filename": "2380075__eternal-fire-vs-spirit-m3-mirage.dem",
+      "demo_sha256": "209b14455b796c43cacf327d9948c1a06973ae17c6940c23ba2a773fcab44e55",
+      "split": "train",
+      "rounds": 20,
+      "states": 368,
+      "classes_by_state": {
+        "T": 163,
+        "CT": 205,
+        "CT_percent": 55.70652173913044
+      },
+      "classes_by_round": {
+        "T": 7,
+        "CT": 13,
+        "CT_percent": 65.0
+      }
+    },
+    {
+      "demo_filename": "2380132__vitality-vs-spirit-m3-mirage.dem",
+      "demo_sha256": "cf8a96f821b87aee6851c04f1f15232c73e8ba66a4648facd882e63cd3cb3bdc",
+      "split": "holdout",
+      "rounds": 23,
+      "states": 404,
+      "classes_by_state": {
+        "T": 225,
+        "CT": 179,
+        "CT_percent": 44.306930693069305
+      },
+      "classes_by_round": {
+        "T": 12,
+        "CT": 11,
+        "CT_percent": 47.82608695652174
+      }
+    },
+    {
+      "demo_filename": "2381911__mouz-vs-vitality-m1-mirage.dem",
+      "demo_sha256": "b246663b653037dbdb8c393a31fe8133fa20568a369df05fcab276f3ec994847",
+      "split": "train",
+      "rounds": 22,
+      "states": 381,
+      "classes_by_state": {
+        "T": 133,
+        "CT": 248,
+        "CT_percent": 65.09186351706036
+      },
+      "classes_by_round": {
+        "T": 7,
+        "CT": 15,
+        "CT_percent": 68.18181818181819
+      }
+    },
+    {
+      "demo_filename": "2381917__vitality-vs-spirit-m1-mirage.dem",
+      "demo_sha256": "5596dc5a6956992c9b29907fb1a44a777807f895becace6e59d4a7b881add3b3",
+      "split": "train",
+      "rounds": 21,
+      "states": 393,
+      "classes_by_state": {
+        "T": 64,
+        "CT": 329,
+        "CT_percent": 83.7150127226463
+      },
+      "classes_by_round": {
+        "T": 3,
+        "CT": 18,
+        "CT_percent": 85.71428571428571
+      }
+    },
+    {
+      "demo_filename": "2382614__spirit-vs-mouz-m1-mirage.dem",
+      "demo_sha256": "14d1a0cb370491dd916d1f0a295dabe33eace6c3cde6f4e14344baadeb096c67",
+      "split": "train",
+      "rounds": 46,
+      "states": 918,
+      "classes_by_state": {
+        "T": 383,
+        "CT": 535,
+        "CT_percent": 58.27886710239651
+      },
+      "classes_by_round": {
+        "T": 19,
+        "CT": 27,
+        "CT_percent": 58.69565217391305
+      }
+    },
+    {
+      "demo_filename": "2382618__mouz-vs-vitality-m1-mirage.dem",
+      "demo_sha256": "24b5f337c9431f531ada38239d16fd7af5bf6a7892a01be5f49f591b32a78edb",
+      "split": "train",
+      "rounds": 21,
+      "states": 352,
+      "classes_by_state": {
+        "T": 151,
+        "CT": 201,
+        "CT_percent": 57.10227272727273
+      },
+      "classes_by_round": {
+        "T": 9,
+        "CT": 12,
+        "CT_percent": 57.142857142857146
+      }
+    },
+    {
+      "demo_filename": "2382689__mouz-vs-falcons-m2-mirage.dem",
+      "demo_sha256": "ac98e9b4bd03c09b4c4b9f18a192b305d798bc55ed1d81a7ca25dbaea4f7989a",
+      "split": "train",
+      "rounds": 28,
+      "states": 492,
+      "classes_by_state": {
+        "T": 169,
+        "CT": 323,
+        "CT_percent": 65.65040650406505
+      },
+      "classes_by_round": {
+        "T": 9,
+        "CT": 19,
+        "CT_percent": 67.85714285714286
+      }
+    },
+    {
+      "demo_filename": "2383842__vitality-vs-mouz-m2-mirage.dem",
+      "demo_sha256": "2483de2c1be025f7918ab1e69d9063278a84b1df773fda31a338f2b4e5f091c4",
+      "split": "train",
+      "rounds": 19,
+      "states": 358,
+      "classes_by_state": {
+        "T": 118,
+        "CT": 240,
+        "CT_percent": 67.0391061452514
+      },
+      "classes_by_round": {
+        "T": 5,
+        "CT": 14,
+        "CT_percent": 73.6842105263158
+      }
+    },
+    {
+      "demo_filename": "2383844__spirit-vs-mouz-m1-mirage.dem",
+      "demo_sha256": "902bbd90d6f2acb9129b88e8507b988777ea6dea564e1bd95ce3d0047d366a8c",
+      "split": "train",
+      "rounds": 20,
+      "states": 373,
+      "classes_by_state": {
+        "T": 99,
+        "CT": 274,
+        "CT_percent": 73.45844504021447
+      },
+      "classes_by_round": {
+        "T": 5,
+        "CT": 15,
+        "CT_percent": 75.0
+      }
+    },
+    {
+      "demo_filename": "2384154__mouz-vs-spirit-m2-mirage.dem",
+      "demo_sha256": "f41c5f657c11cf9443b2bd68d34fe5b3fa684a38e2d8d495ee26b4cf3e0dc7ec",
+      "split": "train",
+      "rounds": 18,
+      "states": 317,
+      "classes_by_state": {
+        "T": 122,
+        "CT": 195,
+        "CT_percent": 61.51419558359621
+      },
+      "classes_by_round": {
+        "T": 5,
+        "CT": 13,
+        "CT_percent": 72.22222222222223
+      }
+    },
+    {
+      "demo_filename": "2384156__spirit-vs-the-mongolz-m2-mirage.dem",
+      "demo_sha256": "48abe437155d58189245028b732016d4b5db09bdaebd6981c3baa86498b40fd0",
+      "split": "train",
+      "rounds": 29,
+      "states": 590,
+      "classes_by_state": {
+        "T": 336,
+        "CT": 254,
+        "CT_percent": 43.05084745762712
+      },
+      "classes_by_round": {
+        "T": 16,
+        "CT": 13,
+        "CT_percent": 44.827586206896555
+      }
+    },
+    {
+      "demo_filename": "2384385__the-mongolz-vs-vitality-m1-mirage.dem",
+      "demo_sha256": "b871426ef794f3841acf859345f4592e76d686b16b93cda7aa499cff19eaecc3",
+      "split": "train",
+      "rounds": 21,
+      "states": 366,
+      "classes_by_state": {
+        "T": 208,
+        "CT": 158,
+        "CT_percent": 43.169398907103826
+      },
+      "classes_by_round": {
+        "T": 10,
+        "CT": 11,
+        "CT_percent": 52.38095238095238
+      }
+    },
+    {
+      "demo_filename": "2384854__vitality-vs-mouz-m1-mirage.dem",
+      "demo_sha256": "d97eb07a1dd396968ec8e70927b5e9c734939e48a32eb357aac39a127a78a4fc",
+      "split": "train",
+      "rounds": 20,
+      "states": 351,
+      "classes_by_state": {
+        "T": 176,
+        "CT": 175,
+        "CT_percent": 49.857549857549856
+      },
+      "classes_by_round": {
+        "T": 9,
+        "CT": 11,
+        "CT_percent": 55.0
+      }
+    },
+    {
+      "demo_filename": "2385323__g2-vs-the-mongolz-m1-mirage.dem",
+      "demo_sha256": "1c6000e90b3fcf1ef79e61228cfe1ac91aafd69280a75c6efc6e4b34307e1db8",
+      "split": "test",
+      "rounds": 23,
+      "states": 407,
+      "classes_by_state": {
+        "T": 296,
+        "CT": 111,
+        "CT_percent": 27.272727272727273
+      },
+      "classes_by_round": {
+        "T": 16,
+        "CT": 7,
+        "CT_percent": 30.434782608695652
+      }
+    },
+    {
+      "demo_filename": "2387409__furia-vs-the-mongolz-m1-mirage.dem",
+      "demo_sha256": "ddcb964b97fc7437c3cc87bc5687737060b5546d69ddc55ca01889cb93224ad2",
+      "split": "train",
+      "rounds": 18,
+      "states": 315,
+      "classes_by_state": {
+        "T": 148,
+        "CT": 167,
+        "CT_percent": 53.01587301587302
+      },
+      "classes_by_round": {
+        "T": 9,
+        "CT": 9,
+        "CT_percent": 50.0
+      }
+    },
+    {
+      "demo_filename": "2387411__falcons-vs-furia-m2-mirage.dem",
+      "demo_sha256": "103336a6551a4fea87763a4a2e5032e893f5e5e7d805f3dcea730b67bd012370",
+      "split": "test",
+      "rounds": 24,
+      "states": 473,
+      "classes_by_state": {
+        "T": 314,
+        "CT": 159,
+        "CT_percent": 33.61522198731501
+      },
+      "classes_by_round": {
+        "T": 15,
+        "CT": 9,
+        "CT_percent": 37.5
+      }
+    },
+    {
+      "demo_filename": "2387413__mouz-vs-falcons-m3-mirage.dem",
+      "demo_sha256": "f165599643ae4a6f49a27291ad21591fd9227f2155e8326ef6e736dc4bedb235",
+      "split": "train",
+      "rounds": 19,
+      "states": 346,
+      "classes_by_state": {
+        "T": 265,
+        "CT": 81,
+        "CT_percent": 23.410404624277458
+      },
+      "classes_by_round": {
+        "T": 14,
+        "CT": 5,
+        "CT_percent": 26.31578947368421
+      }
+    },
+    {
+      "demo_filename": "2387550__furia-vs-falcons-m4-mirage.dem",
+      "demo_sha256": "c20f551ef270bd343dd359e671d1c2349eb767b7535a8a4bb2d273b886ea2652",
+      "split": "train",
+      "rounds": 35,
+      "states": 673,
+      "classes_by_state": {
+        "T": 268,
+        "CT": 405,
+        "CT_percent": 60.178306092124814
+      },
+      "classes_by_round": {
+        "T": 13,
+        "CT": 22,
+        "CT_percent": 62.857142857142854
+      }
+    },
+    {
+      "demo_filename": "2388117__mouz-vs-falcons-m1-mirage.dem",
+      "demo_sha256": "80e8b0f338d0294de3f87e56e8a4bebcc40330c3b04c2879d25f8e7c81beb078",
+      "split": "train",
+      "rounds": 24,
+      "states": 448,
+      "classes_by_state": {
+        "T": 126,
+        "CT": 322,
+        "CT_percent": 71.875
+      },
+      "classes_by_round": {
+        "T": 7,
+        "CT": 17,
+        "CT_percent": 70.83333333333333
+      }
+    },
+    {
+      "demo_filename": "2388124__vitality-vs-the-mongolz-m1-mirage.dem",
+      "demo_sha256": "3433a2ab957a174fe18e09297ba0fecbb35bec7e71b5d55cc90c47de6ace090f",
+      "split": "test",
+      "rounds": 18,
+      "states": 347,
+      "classes_by_state": {
+        "T": 236,
+        "CT": 111,
+        "CT_percent": 31.988472622478387
+      },
+      "classes_by_round": {
+        "T": 11,
+        "CT": 7,
+        "CT_percent": 38.888888888888886
+      }
+    },
+    {
+      "demo_filename": "2389279__vitality-vs-falcons-m3-mirage.dem",
+      "demo_sha256": "dda452a6ecf1692d581daf7403d70ab77c2fb434f84c68f576b94ff79a182935",
+      "split": "train",
+      "rounds": 19,
+      "states": 341,
+      "classes_by_state": {
+        "T": 64,
+        "CT": 277,
+        "CT_percent": 81.2316715542522
+      },
+      "classes_by_round": {
+        "T": 3,
+        "CT": 16,
+        "CT_percent": 84.21052631578948
+      }
+    },
+    {
+      "demo_filename": "2389666__furia-vs-vitality-m1-mirage.dem",
+      "demo_sha256": "9019e9ee6cdeee54d93a73625620f3372ee55b8560240b6381f67fdb84676cbb",
+      "split": "train",
+      "rounds": 24,
+      "states": 438,
+      "classes_by_state": {
+        "T": 106,
+        "CT": 332,
+        "CT_percent": 75.79908675799086
+      },
+      "classes_by_round": {
+        "T": 5,
+        "CT": 19,
+        "CT_percent": 79.16666666666667
+      }
+    },
+    {
+      "demo_filename": "2389969__furia-vs-falcons-m1-mirage.dem",
+      "demo_sha256": "3ada17dbeb8b7122f1e96f8041cdd0db60728885c43c217ef82047421884b39b",
+      "split": "train",
+      "rounds": 30,
+      "states": 574,
+      "classes_by_state": {
+        "T": 268,
+        "CT": 306,
+        "CT_percent": 53.31010452961672
+      },
+      "classes_by_round": {
+        "T": 13,
+        "CT": 17,
+        "CT_percent": 56.666666666666664
+      }
+    },
+    {
+      "demo_filename": "2391109__the-mongolz-vs-aurora-m2-mirage.dem",
+      "demo_sha256": "33895cc7d3d9d8fc26037c2faa3d489332699bf6e831dfe9e9d4409687d8b9ab",
+      "split": "test",
+      "rounds": 24,
+      "states": 438,
+      "classes_by_state": {
+        "T": 205,
+        "CT": 233,
+        "CT_percent": 53.19634703196347
+      },
+      "classes_by_round": {
+        "T": 9,
+        "CT": 15,
+        "CT_percent": 62.5
+      }
+    },
+    {
+      "demo_filename": "2393042__the-mongolz-vs-parivision-m2-mirage.dem",
+      "demo_sha256": "7c25978d1439164743299e81c2335ff7c3f6c7dc596be22d5bce8f421c70f459",
+      "split": "train",
+      "rounds": 21,
+      "states": 417,
+      "classes_by_state": {
+        "T": 214,
+        "CT": 203,
+        "CT_percent": 48.6810551558753
+      },
+      "classes_by_round": {
+        "T": 10,
+        "CT": 11,
+        "CT_percent": 52.38095238095238
+      }
+    },
+    {
+      "demo_filename": "2393226__spirit-vs-falcons-m2-mirage.dem",
+      "demo_sha256": "71929eee06347f82bc0ae760216485e4ce206ab72d27c72e0d1f4a876eed7852",
+      "split": "train",
+      "rounds": 18,
+      "states": 290,
+      "classes_by_state": {
+        "T": 148,
+        "CT": 142,
+        "CT_percent": 48.96551724137931
+      },
+      "classes_by_round": {
+        "T": 9,
+        "CT": 9,
+        "CT_percent": 50.0
+      }
+    },
+    {
+      "demo_filename": "2394148__the-mongolz-vs-aurora-m2-mirage.dem",
+      "demo_sha256": "6c9d514df35adfe1104dff1db9e6a44de0fab288b8cef0ea8a3cc446cfb594d7",
+      "split": "train",
+      "rounds": 23,
+      "states": 400,
+      "classes_by_state": {
+        "T": 167,
+        "CT": 233,
+        "CT_percent": 58.25
+      },
+      "classes_by_round": {
+        "T": 9,
+        "CT": 14,
+        "CT_percent": 60.869565217391305
+      }
+    },
+    {
+      "demo_filename": "2394156__spirit-vs-falcons-m2-mirage.dem",
+      "demo_sha256": "5aca999e7f4d631af0f4998cef2c51ddd730701396de7be1e35514a4714d0569",
+      "split": "test",
+      "rounds": 20,
+      "states": 377,
+      "classes_by_state": {
+        "T": 140,
+        "CT": 237,
+        "CT_percent": 62.86472148541114
+      },
+      "classes_by_round": {
+        "T": 7,
+        "CT": 13,
+        "CT_percent": 65.0
+      }
+    },
+    {
+      "demo_filename": "2394222__the-mongolz-vs-parivision-m2-mirage.dem",
+      "demo_sha256": "cbc39301a46806fedb203912d4b067905fd194cb21a731fcb66fdd22e484f246",
+      "split": "train",
+      "rounds": 24,
+      "states": 400,
+      "classes_by_state": {
+        "T": 92,
+        "CT": 308,
+        "CT_percent": 77.0
+      },
+      "classes_by_round": {
+        "T": 5,
+        "CT": 19,
+        "CT_percent": 79.16666666666667
+      }
+    },
+    {
+      "demo_filename": "2394991__natus-vincere-vs-falcons-m2-mirage.dem",
+      "demo_sha256": "585dc788768f6100b762e4560a88ee517ded5f0939945b549934f1dfd16aa732",
+      "split": "train",
+      "rounds": 20,
+      "states": 361,
+      "classes_by_state": {
+        "T": 144,
+        "CT": 217,
+        "CT_percent": 60.11080332409972
+      },
+      "classes_by_round": {
+        "T": 7,
+        "CT": 13,
+        "CT_percent": 65.0
+      }
+    },
+    {
+      "demo_filename": "2395001__spirit-vs-falcons-m2-mirage.dem",
+      "demo_sha256": "016036e5b8c3b9229d9e09adfeeef958fd911d6e1bad54c006fa757beeda023a",
+      "split": "train",
+      "rounds": 21,
+      "states": 392,
+      "classes_by_state": {
+        "T": 159,
+        "CT": 233,
+        "CT_percent": 59.43877551020408
+      },
+      "classes_by_round": {
+        "T": 8,
+        "CT": 13,
+        "CT_percent": 61.904761904761905
+      }
+    },
+    {
+      "demo_filename": "2395002__furia-vs-falcons-m1-mirage.dem",
+      "demo_sha256": "04f26f0f092f24fd13e7939dc56e72a3783a61872500b97b09810ed5a2363697",
+      "split": "train",
+      "rounds": 21,
+      "states": 358,
+      "classes_by_state": {
+        "T": 174,
+        "CT": 184,
+        "CT_percent": 51.39664804469274
+      },
+      "classes_by_round": {
+        "T": 9,
+        "CT": 12,
+        "CT_percent": 57.142857142857146
+      }
+    },
+    {
+      "demo_filename": "2395999__eyeballers-vs-faze-m1-mirage.dem",
+      "demo_sha256": "5f2d3e5c08c75088b39ef2a48bb48045e7681be0f3ab2e74318e10749b7621c8",
+      "split": "test",
+      "rounds": 28,
+      "states": 492,
+      "classes_by_state": {
+        "T": 279,
+        "CT": 213,
+        "CT_percent": 43.292682926829265
+      },
+      "classes_by_round": {
+        "T": 15,
+        "CT": 13,
+        "CT_percent": 46.42857142857143
+      }
+    },
+    {
+      "demo_filename": "2396003__nemiga-vs-g2-m2-mirage.dem",
+      "demo_sha256": "1262d9a0bede3667447a3b39e142f09307d49774f9c699ce43539d491d99836a",
+      "split": "train",
+      "rounds": 21,
+      "states": 351,
+      "classes_by_state": {
+        "T": 178,
+        "CT": 173,
+        "CT_percent": 49.287749287749286
+      },
+      "classes_by_round": {
+        "T": 10,
+        "CT": 11,
+        "CT_percent": 52.38095238095238
+      }
+    },
+    {
+      "demo_filename": "aurora-vs-spirit-m1-mirage.dem",
+      "demo_sha256": "17accc02fe6ec2727063ba225593cab0efbf096033bb84e1f81c77173317eff7",
+      "split": "test",
+      "rounds": 22,
+      "states": 421,
+      "classes_by_state": {
+        "T": 210,
+        "CT": 211,
+        "CT_percent": 50.1187648456057
+      },
+      "classes_by_round": {
+        "T": 11,
+        "CT": 11,
+        "CT_percent": 50.0
+      }
+    },
+    {
+      "demo_filename": "mouz-vs-furia-m2-mirage.dem",
+      "demo_sha256": "f61b5098c80d0256439ba920678482dd404cd655eb8bd35dd9937c7925f2b1a7",
+      "split": "test",
+      "rounds": 35,
+      "states": 646,
+      "classes_by_state": {
+        "T": 287,
+        "CT": 359,
+        "CT_percent": 55.57275541795666
+      },
+      "classes_by_round": {
+        "T": 14,
+        "CT": 21,
+        "CT_percent": 60.0
+      }
+    },
+    {
+      "demo_filename": "natus-vincere-vs-falcons-m2-mirage.dem",
+      "demo_sha256": "c1470a95f0203eb33c275fa19f6dd34eb7f639bd5bfb470f51ae116edca70852",
+      "split": "train",
+      "rounds": 24,
+      "states": 431,
+      "classes_by_state": {
+        "T": 241,
+        "CT": 190,
+        "CT_percent": 44.08352668213457
+      },
+      "classes_by_round": {
+        "T": 13,
+        "CT": 11,
+        "CT_percent": 45.833333333333336
+      }
+    },
+    {
+      "demo_filename": "spirit-vs-furia-m3-mirage.dem",
+      "demo_sha256": "a97332744b47f84c2df2012bb51e5e61e24080b4f73bba014e551d1adac63e82",
+      "split": "test",
+      "rounds": 21,
+      "states": 347,
+      "classes_by_state": {
+        "T": 224,
+        "CT": 123,
+        "CT_percent": 35.44668587896253
+      },
+      "classes_by_round": {
+        "T": 13,
+        "CT": 8,
+        "CT_percent": 38.095238095238095
+      }
+    },
+    {
+      "demo_filename": "spirit-vs-mouz-m3-mirage.dem",
+      "demo_sha256": "ff69b0e6a65cfb9454323c96f75dcb1d1e7dc3a38e00d29c2fe5c6eee4d5419f",
+      "split": "train",
+      "rounds": 30,
+      "states": 569,
+      "classes_by_state": {
+        "T": 300,
+        "CT": 269,
+        "CT_percent": 47.27592267135325
+      },
+      "classes_by_round": {
+        "T": 15,
+        "CT": 15,
+        "CT_percent": 50.0
+      }
+    },
+    {
+      "demo_filename": "the-mongolz-vs-mouz-m2-mirage.dem",
+      "demo_sha256": "f040ec75c8e543c1d8bcb87f5c5fe9cac986704cac5c5e351563ba2aba50e2d4",
+      "split": "train",
+      "rounds": 22,
+      "states": 380,
+      "classes_by_state": {
+        "T": 160,
+        "CT": 220,
+        "CT_percent": 57.89473684210526
+      },
+      "classes_by_round": {
+        "T": 9,
+        "CT": 13,
+        "CT_percent": 59.09090909090909
+      }
+    },
+    {
+      "demo_filename": "vitality-vs-fut-m1-mirage.dem",
+      "demo_sha256": "0018a3e5b214c682c606b6ece03d2dbd07ebef5e7ead5e8227996f5856f73224",
+      "split": "train",
+      "rounds": 22,
+      "states": 388,
+      "classes_by_state": {
+        "T": 192,
+        "CT": 196,
+        "CT_percent": 50.51546391752577
+      },
+      "classes_by_round": {
+        "T": 11,
+        "CT": 11,
+        "CT_percent": 50.0
+      }
+    },
+    {
+      "demo_filename": "vitality-vs-natus-vincere-m2-mirage.dem",
+      "demo_sha256": "2cfa3c32e79451075651c712d37fe6b1b723b8e17f0ff54bc10e9a44d333c2d6",
+      "split": "train",
+      "rounds": 22,
+      "states": 420,
+      "classes_by_state": {
+        "T": 191,
+        "CT": 229,
+        "CT_percent": 54.523809523809526
+      },
+      "classes_by_round": {
+        "T": 9,
+        "CT": 13,
+        "CT_percent": 59.09090909090909
+      }
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-07",
+  "slides": 12,
+  "language": "Kazakh",
+  "planned_minutes": 8,
+  "editable_charts": 2,
+  "editable_confusion_matrices": 1,
+  "native_speaker_notes": 12,
+  "chart_backing_values_match_defense_release": true,
+  "pptx_integrity": "pass",
+  "pptx_font_layout": "pass",
+  "native_chart_workbooks": "pass",
+  "artifact_tool_reimport": "pass",
+  "all_final_slides_rendered_and_visually_inspected": true,
+  "all_pdf_pages_poppler_rendered_and_visually_inspected": true,
+  "native_powerpoint_opening_tested": false,
+  "pdf": "Offline fixed-layout rendering of the final PPTX; edit the PPTX source.",
+  "files": {
+    "CS2_defense_kk_v2.pptx": "6610e24e2575472dc51880b2ce201242a6528bea2c152ae42cd3fce10ac14972",
+    "CS2_defense_kk_v2.pdf": "3883cd2d0c73c8fdb04737179aacd4180e543d1c1a1ae09258cace591a7b55f7",
+    "CS2_defense_preview.png": "3d9baeaf46fb649771e3baba86ed880cbb478d0cbbf21376437e0456ca3d5553"
+  },
+  "source": "defense_release.json; sample_replay; evidence/screenshots; position_dataset_70/demo_sources.json",
+  "limitations": "Controls are reused; OOF was used for selection; 80% overall accuracy was not attained; probability shifts are associations, not causal attribution."
+}
