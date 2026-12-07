@@ -1,0 +1,16 @@
+{
+  "slot": 26,
+  "filename": "2393242__falcons-vs-spirit-m2-mirage.dem",
+  "source_sha256": "ac1e6e2db058801158bcac922552811d15b88eb9cdcf183e2ce74e2b3e2e5b14",
+  "status": "accepted",
+  "header": {
+    "build_num": 10752,
+    "map_name": "de_mirage",
+    "playback_ticks": 145843,
+    "playback_time": 2278.796875
+  },
+  "complete_round_count": 17,
+  "states": 315,
+  "rounds": 17,
+  "players": 3150
+}

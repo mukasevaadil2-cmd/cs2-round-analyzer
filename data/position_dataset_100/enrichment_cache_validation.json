@@ -1,0 +1,188 @@
+{
+  "status": "passed",
+  "demos": 30,
+  "source_states_sha256": "116bd1cc62ac91274dd103e8e5fa8ac36700f26fd725aed65c894f075528a5a5",
+  "source_players_sha256": "b4f3dbab5a822dc9ee1c7122322f36186c6635c3a7a75051efebdf918918aabd",
+  "checks": [
+    {
+      "sha256": "ae3591f4c56d2f78d82d88aa4920409fc936277785097163029ea303354adfc6",
+      "exact_source_rows_roles_rounds_checked": true,
+      "equipment_sha256": "20c520065267199099a5a21c6504b078aa990f886b30630a29159821b5197fa3",
+      "events_sha256": "4b5bb765c18062e357fc717ae1f2e2d005cef07c0fb57a013a2eafe761fe3242"
+    },
+    {
+      "sha256": "1bfb43118089c78331bd7b517e849fe12941a0ce9f1619b34b7b1c91c47dfa6d",
+      "exact_source_rows_roles_rounds_checked": true,
+      "equipment_sha256": "784f617abe9d81feb4fbc7426ccd3f8c94bb04c2173d032cb6853c02cd3a93e8",
+      "events_sha256": "8904e7519624c5c4dd7611dd6004e02be763b3a01614ea3ac7ddc0b85f420383"
+    },
+    {
+      "sha256": "e7f2fa0c976407899d4ec05476e6b003b7fe470e391d2e803b62a80b8cef6ac0",
+      "exact_source_rows_roles_rounds_checked": true,
+      "equipment_sha256": "fdc8a5c1abb704bea591a55fae9618e9afe6d67ef5768d88f910cd0bdabdad07",
+      "events_sha256": "1adc5e728cae508b1813dcd533b4cbd41c90ed297c727840ec3c04b3f97c101a"
+    },
+    {
+      "sha256": "6ed3d0ed29588b080bef669fb819c5077933da8f99fbba14c09b9a93330179e1",
+      "exact_source_rows_roles_rounds_checked": true,
+      "equipment_sha256": "6b00bebc5deaf197ffc80c3e64a2441b63398c6db6e2e151b5d6c0bef4f4283e",
+      "events_sha256": "c1e4aad9818830f3c795caae7e881645cce7523a4b608b987a4d8367cb374cdc"
+    },
+    {
+      "sha256": "a4e69281dfacf9f2b6a6f5836e0937ecdaa7d9189c5172e4ad65c06a12cd5c58",
+      "exact_source_rows_roles_rounds_checked": true,
+      "equipment_sha256": "236f62e03c531cbe56b99f0f2168a5d4e08cca2cdfddc6e878606b63e8c8e032",
+      "events_sha256": "b08c3b456826df679d583ab9d88461690ce28471aebbb4a6aee8652de7be7e11"
+    },
+    {
+      "sha256": "0b170f4706cc446f6cf637979155638e29b205ade957a1f9fbf53bbe3f542b88",
+      "exact_source_rows_roles_rounds_checked": true,
+      "equipment_sha256": "d70963ac3b7a386845c4cb0bad1b6e91bcc9b5bd10c14cfb419602d27ad764c3",
+      "events_sha256": "5bd236081f69d9f4cd3bbb4446bfc5a6b10436257838bdf502a601059eb4ad66"
+    },
+    {
+      "sha256": "7d74d900c088644de659cf778a4198b3c16bb4080cda62abba95f5b88f84b041",
+      "exact_source_rows_roles_rounds_checked": true,
+      "equipment_sha256": "9c5ecf75d3c3f766912ef46a0eac3bee9cfa6ae508e78f7a795e3d82fde631de",
+      "events_sha256": "f905de16c7e1703a40aa1841ed49943c7ffe133a974061c24c3485f564634a46"
+    },
+    {
+      "sha256": "6218e81e3959d049371c0d55ed7131476433c7f02457fa16fe442c05a23ec167",
+      "exact_source_rows_roles_rounds_checked": true,
+      "equipment_sha256": "78d9762d49765c843f8ddea4abde98130702ce26a68f2f5dd17e4984c1764d41",
+      "events_sha256": "5672194e67bc2c6372af059c3da3edd873c9d6e971bfec1563020ad35ecd0278"
+    },
+    {
+      "sha256": "da6e9103c69e54aa2760ab1524a330ca7cee7d12490fe299500cbf60b30c5e4a",
+      "exact_source_rows_roles_rounds_checked": true,
+      "equipment_sha256": "05fdcec96b09b2f4897d04f58fb0edf1523eeca80765519afbdf50956275e60a",
+      "events_sha256": "69ebca9e37e24b868a8ad53bc05aea87cab2f09f9275f0060acb415f941b9fd2"
+    },
+    {
+      "sha256": "48b723bfccb58e469a2d5cb7940fe6d6fb1125e3d59f7bf182f15e3d47940388",
+      "exact_source_rows_roles_rounds_checked": true,
+      "equipment_sha256": "b6f5bd18e7a15e38c1602f66e32c7ab595b4f11d8c357fea7fdd21795656ab7d",
+      "events_sha256": "4ac589b8c2748509a75972b3a602b29f6f9ba6b62ad8af84f7326ff987614794"
+    },
+    {
+      "sha256": "7a9a6292fe6f35a127333015aea7a9026e2bf1e510c509e1765eade241de733a",
+      "exact_source_rows_roles_rounds_checked": true,
+      "equipment_sha256": "62bf4a99d3ab0a68377d83019b7ae3d71314c8b73222bfb084f5e613168369d0",
+      "events_sha256": "c79a190ba927bfb8fda5df9977f9bd19b67355ccb2ae05379a1a1eacfde0aa8c"
+    },
+    {
+      "sha256": "d717a9f22d14ed611ca57845e377b645c0a69d50e3fd959754353cb4515e5bed",
+      "exact_source_rows_roles_rounds_checked": true,
+      "equipment_sha256": "5278667b76c6d8afe623f599bf24a800edb855aad0c41a0c341b4983942f765c",
+      "events_sha256": "075593014c52a5ab4757675922eb38e68ce012d77e679ab1450b47c6f3574378"
+    },
+    {
+      "sha256": "0bab36ad9a5d715bc8e2f6be5cb702af500c3fede17e0f2d291b28bf4a003e73",
+      "exact_source_rows_roles_rounds_checked": true,
+      "equipment_sha256": "0106ba3ceaeddaf7d0b69cc9f9ae48da40e7045a7eaa336e643462eb6d9cefd2",
+      "events_sha256": "14db5cdf9d03e6493cd2f41cc53adbe6eb5ff9c97660f9d0a5993f1cce0f477c"
+    },
+    {
+      "sha256": "055828e9ae91e42d71391ceecdd29fb1dad9b0ed9ca8a611c39aea8ee6cf0031",
+      "exact_source_rows_roles_rounds_checked": true,
+      "equipment_sha256": "a41ec03e6dd5fa672aa6259c971a17673652dd1b176c043f93e33d434bf237f4",
+      "events_sha256": "3669dc855b9de25db57ae0b72efad414b5eec0bd1de132a0a1daf906dc7680ba"
+    },
+    {
+      "sha256": "5979db89d01ab04548c4e1b696cc163b5d8b5c9293b49b3f66ac615ec50803f1",
+      "exact_source_rows_roles_rounds_checked": true,
+      "equipment_sha256": "5915a0af14b2aea328a35adfdcc10a1ab088ce7ef7f5f6d18e03b50c68883e3e",
+      "events_sha256": "38617632f194d91907db116e589b8c528097e31c05a63f9c39fa803b679c21d3"
+    },
+    {
+      "sha256": "d7f2965771e82a536577b7ee966e3162d417249bb7bf329f78f24ecd5a46732c",
+      "exact_source_rows_roles_rounds_checked": true,
+      "equipment_sha256": "313490aa6dab67669788aa971189f6ed0ba863eb7a2202cabdeadb863ea69db2",
+      "events_sha256": "e0976bb5f58aa67dcc36b8f82547ead01dde23f97bc33c69c3831c83ee51e08d"
+    },
+    {
+      "sha256": "e5e795c7a966dfe832f619f11fe4b8134758c5fcdbe2e1500c1ef2854c39c746",
+      "exact_source_rows_roles_rounds_checked": true,
+      "equipment_sha256": "31c5d0c224eb18508d843fa60af873847fede067d28e81c2a175650cf4ac873b",
+      "events_sha256": "e98d3fd40b8b64e2cd06565eba4cddff4de27323593019ef37074e534d4e6b21"
+    },
+    {
+      "sha256": "69ac3fe3cd39bb5a8ebfdaf23415cbc8401f20ee6bddec17fafe2d6864b8d3ac",
+      "exact_source_rows_roles_rounds_checked": true,
+      "equipment_sha256": "13cb42f990ce34bcfaca2a0bf47d37ae3c18dd50d629aed280e14605735b5cb0",
+      "events_sha256": "d980c171eb2f0fe3426cb0eb3e5da98ecb71da8165d38098eaae9ab48e7517c8"
+    },
+    {
+      "sha256": "0c1824eecac138f35f26aae024fbac884481c7292f04ced2baefe5683ba11683",
+      "exact_source_rows_roles_rounds_checked": true,
+      "equipment_sha256": "3806136849d383598b039066c043e708fe00453bbcc863544b14f351d4dc8ecd",
+      "events_sha256": "d20b1c1b9101ea2af7b82538e6f872b8c9bd8f135a619d8a8f65408bffb0ba74"
+    },
+    {
+      "sha256": "598008e863774eedfed2fb29988a637aa733aefb69502615173fb1a73c7d7538",
+      "exact_source_rows_roles_rounds_checked": true,
+      "equipment_sha256": "29e0c0ff275176a7bc8211135689525246ee558dc59f71205335224e3c15a1f7",
+      "events_sha256": "f0b89c7b6b456655fab2beb78fac0b47a34295417192fc59b235d5819b2acecc"
+    },
+    {
+      "sha256": "30380cba6f7d9a9905e92d52c20372181caa82b84dae9ee1e8804a8992cd823b",
+      "exact_source_rows_roles_rounds_checked": true,
+      "equipment_sha256": "e26153a55eb61c9b1d49b2478ceb92b8ee92bb0b8e1bb90712be20552b340080",
+      "events_sha256": "a5606457ef00b330a0256699e37503e58ec594f6f364d018f145c7dd40a88650"
+    },
+    {
+      "sha256": "edac91f68159bd8d59b6231d9bb7a26cb9907dd688ecabdfe7f3d1470dba4daa",
+      "exact_source_rows_roles_rounds_checked": true,
+      "equipment_sha256": "7cebb4a8c6837ae54dac5efad6870792a371146e6528f6e4d7e628fc6213e5e2",
+      "events_sha256": "62b5825992bb8bbb6b57d213a82ca7f7196588eef82fe61abe3b69947e4bb302"
+    },
+    {
+      "sha256": "a51700b915d9a6672725c2e258fbd2e51afcc85d350e9f76b263f62b8d83d4ec",
+      "exact_source_rows_roles_rounds_checked": true,
+      "equipment_sha256": "b87bef07b76db28dd3ae3074f0c2d1578b5ad9c764f80fbfe2efa4cccd8047ed",
+      "events_sha256": "b69cd9d72df3e680fb2a04589ae52a2694490970f45aa909e0be55fb102cecf3"
+    },
+    {
+      "sha256": "887a049a7b60fe202f031880c802425bf3ae120deed6dc313361f848b38ce113",
+      "exact_source_rows_roles_rounds_checked": true,
+      "equipment_sha256": "a1f16fccc406fe7fa4b6f1a5302b79f8268713e7f384c99cb401866709faf64d",
+      "events_sha256": "70f573b573c0b392070b8c02699afcd15282fa92abb8fd3e64f2a3162783094b"
+    },
+    {
+      "sha256": "d80db7b22a7a18f87034a95b2c8b867699bcdc112ec48ff567b2a4676b06c2b0",
+      "exact_source_rows_roles_rounds_checked": true,
+      "equipment_sha256": "d8327da9109924daa617f242e7b2e5616cadec85d3bda6807abdfc7ed6c949a8",
+      "events_sha256": "eddb62ade402e1a173bef70a1b394f7bcab70979975674f7dae237b62105feda"
+    },
+    {
+      "sha256": "8078db247589264b6b987eaade4d260fd50f8eda19b92749c329799e9b4005df",
+      "exact_source_rows_roles_rounds_checked": true,
+      "equipment_sha256": "7ebf7b8b4d36b43e3a06eef5e7779eeac68a8f54c35f220fbdd3603117f6d780",
+      "events_sha256": "93ba4f8f953794b811f2731f135435d7709fab6370880ae437a253c812982198"
+    },
+    {
+      "sha256": "ac1e6e2db058801158bcac922552811d15b88eb9cdcf183e2ce74e2b3e2e5b14",
+      "exact_source_rows_roles_rounds_checked": true,
+      "equipment_sha256": "8d23335d9b1bd663b2ed2e28960f1a8b4a6a9bbb7d76243cf90303adaae312dd",
+      "events_sha256": "05afd33a70296abb2c9e26c46c4878f3bf0926634fcc9a9960193d766f884ee6"
+    },
+    {
+      "sha256": "7e37b7b21bda9371770f6c2d14c7bbf4410122789a9aa35f7d29674aaf3d7b44",
+      "exact_source_rows_roles_rounds_checked": true,
+      "equipment_sha256": "3bc9b8cd2adf4a9f4bed485c9dbda388fa82609bb7ade4b6c5db64d4729f001f",
+      "events_sha256": "bb88826fb98cb5207e97b4b15bb63281fe0318f9deb07b725e4cae326b2d4a00"
+    },
+    {
+      "sha256": "c7e637b64762223570025b224f3e2e4266c2fd54f72ac7099be652700ec79dfb",
+      "exact_source_rows_roles_rounds_checked": true,
+      "equipment_sha256": "ed6457c9bd8e121c41c7d18803298323235127550d727d1a7cd114908de9c6d1",
+      "events_sha256": "4bd00ca2b0e7030f37197b69516eb37ff4eeddcd54d97c934ded23ce8c79964e"
+    },
+    {
+      "sha256": "e6fc453acf6d65f87051422ab0cdd66b8502d9b885edf8afaa6f7806cbbb2705",
+      "exact_source_rows_roles_rounds_checked": true,
+      "equipment_sha256": "dfc9042002faaed852cb98d3332490bc426f4d2878d1c93bf57b8177f7856f94",
+      "events_sha256": "bced3679a6a8a735045b67d226add1d76b5962d4fa0dcfac8f22f04eee936ff6"
+    }
+  ]
+}

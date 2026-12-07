@@ -1,0 +1,16 @@
+{
+  "slot": 16,
+  "filename": "2376879__g2-vs-spirit-m2-mirage.dem",
+  "source_sha256": "e5e795c7a966dfe832f619f11fe4b8134758c5fcdbe2e1500c1ef2854c39c746",
+  "status": "accepted",
+  "header": {
+    "build_num": 10203,
+    "map_name": "de_mirage",
+    "playback_ticks": 225458,
+    "playback_time": 3522.78125
+  },
+  "complete_round_count": 23,
+  "states": 496,
+  "rounds": 23,
+  "players": 4960
+}

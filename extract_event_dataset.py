@@ -50,15 +50,17 @@ def coordinate(row, meta, prefix=""):
             (meta["pos_y"] - float(y)) / meta["scale"] / 1024, 1)
 
 
-def extract_one(task):
-    item, round_numbers, dataset_hash = task
-    path = ROOT / "demos" / item["file"]
-    if path.name != item["file"] or path.suffix != ".dem":
+def extract_one(task, demo=None):
+    item, round_numbers, dataset_hash, *local_paths = task
+    # A user import keeps its source and event cache separate from research data.
+    path = Path(local_paths[0]) if local_paths else ROOT / "demos" / item["file"]
+    cache = Path(local_paths[1]) if len(local_paths) > 1 else CACHE
+    if path.name != item["file"] or path.suffix.lower() != ".dem":
         raise ValueError("Недопустимое имя демки")
     if file_hash(path) != item["sha256"]:
         raise ValueError(f"SHA-256 не совпал: {path.name}")
-    CACHE.mkdir(parents=True, exist_ok=True)
-    prefix = CACHE / f"{item['sha256']}_v{EVENT_SCHEMA_VERSION}"
+    cache.mkdir(parents=True, exist_ok=True)
+    prefix = cache / f"{item['sha256']}_v{EVENT_SCHEMA_VERSION}"
     table_path, info_path = Path(str(prefix) + ".parquet"), Path(str(prefix) + ".json")
     if table_path.exists() and info_path.exists():
         info = json.loads(info_path.read_text(encoding="utf-8"))
@@ -67,7 +69,7 @@ def extract_one(task):
                 and file_hash(table_path) == info.get("events_sha256")):
             return str(table_path), info
     started = time.monotonic()
-    demo = Demo(path)
+    demo = demo if demo is not None else Demo(path)
     if demo.header["map_name"] != "de_mirage":
         raise ValueError(f"Не Mirage: {path.name}")
     meta = data.map_data(MAP_ASSET_VERSION)["de_mirage"]

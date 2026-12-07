@@ -1,0 +1,28 @@
+{
+  "passed": true,
+  "freeze_sha256": "1a69df9acbf1bf9656a1c6fe129d6a3371f20c97eec2f172ea244b26e18ef2e6",
+  "comparison_sha256": "1c3ba49b0caae9a77be034d0a1217633a27154359a63c0ebbe6e23a04d34c2d7",
+  "saved_fit_models_checked": 43,
+  "raw_models": 18,
+  "inner_lr_models": 25,
+  "oof_states_per_raw_model": 31105,
+  "all_demo_partitions_disjoint": true,
+  "fit_only_preprocessing_verified": true,
+  "mlp_epochs_fixed_at_four": true,
+  "default_selection_reconstructed_without_controls": true,
+  "calibration_selection_reconstructed": true,
+  "all_saved_evaluation_metrics_recomputed": true,
+  "fresh_prediction_rerun": false,
+  "fresh_metrics_checked_from_saved_predictions_only": true,
+  "fresh10_demos": 10,
+  "preserved_70_files": 1708,
+  "old_history_prefix_unchanged": true,
+  "new_base_fits_during_verification": 0,
+  "sigmoid_refits_on_training_only": 6,
+  "limitations": [
+    "Old hyperparameters and MLP epochs were selected historically on70-demo training OOF; transferred without new tuning.",
+    "OOF70 and OOF100 contain different training populations and are not a paired growth comparison.",
+    "Old9/5 controls were viewed repeatedly; only newly reserved10 are fresh at this evaluation.",
+    "Repeated states within rounds/matches are dependent; accuracy is over states, not independent matches."
+  ]
+}

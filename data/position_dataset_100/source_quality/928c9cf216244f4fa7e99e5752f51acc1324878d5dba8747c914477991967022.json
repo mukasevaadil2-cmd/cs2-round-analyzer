@@ -1,0 +1,14 @@
+{
+  "slot": 0,
+  "filename": "2393241__vitality-vs-natus-vincere-m1-mirage.dem",
+  "source_sha256": "928c9cf216244f4fa7e99e5752f51acc1324878d5dba8747c914477991967022",
+  "status": "rejected_technical",
+  "header": {
+    "build_num": 10752,
+    "map_name": "de_mirage",
+    "playback_ticks": 41382,
+    "playback_time": 646.59375
+  },
+  "complete_round_count": 0,
+  "reason": "No complete non-knife rounds with observed boundaries"
+}

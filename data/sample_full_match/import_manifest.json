@@ -1,0 +1,245 @@
+{
+  "file": "2367848__mouz-vs-faze-m1-mirage.dem",
+  "sha256": "58f7255329bbb33f46a5008db5d4a41d9c04cee4a039246b91bbfd2c4f5c9d17",
+  "split": "user_import",
+  "cohort": "local",
+  "events": 1434,
+  "rounds": 20,
+  "round_numbers": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+  ],
+  "tick_rate": 64.0,
+  "round_boundaries": [
+    {
+      "round": 1,
+      "start_tick": 80715,
+      "end_tick": 83639
+    },
+    {
+      "round": 2,
+      "start_tick": 85239,
+      "end_tick": 87309
+    },
+    {
+      "round": 3,
+      "start_tick": 88909,
+      "end_tick": 94950
+    },
+    {
+      "round": 4,
+      "start_tick": 96550,
+      "end_tick": 103149
+    },
+    {
+      "round": 5,
+      "start_tick": 104749,
+      "end_tick": 110599
+    },
+    {
+      "round": 6,
+      "start_tick": 112199,
+      "end_tick": 115564
+    },
+    {
+      "round": 7,
+      "start_tick": 119151,
+      "end_tick": 125839
+    },
+    {
+      "round": 8,
+      "start_tick": 127439,
+      "end_tick": 134800
+    },
+    {
+      "round": 9,
+      "start_tick": 138412,
+      "end_tick": 145772
+    },
+    {
+      "round": 10,
+      "start_tick": 147372,
+      "end_tick": 151128
+    },
+    {
+      "round": 11,
+      "start_tick": 152728,
+      "end_tick": 160006
+    },
+    {
+      "round": 12,
+      "start_tick": 163660,
+      "end_tick": 168910
+    },
+    {
+      "round": 13,
+      "start_tick": 174030,
+      "end_tick": 178640
+    },
+    {
+      "round": 14,
+      "start_tick": 180240,
+      "end_tick": 183554
+    },
+    {
+      "round": 15,
+      "start_tick": 185154,
+      "end_tick": 192358
+    },
+    {
+      "round": 16,
+      "start_tick": 193958,
+      "end_tick": 201708
+    },
+    {
+      "round": 17,
+      "start_tick": 205332,
+      "end_tick": 211741
+    },
+    {
+      "round": 18,
+      "start_tick": 213341,
+      "end_tick": 219593
+    },
+    {
+      "round": 19,
+      "start_tick": 223284,
+      "end_tick": 226780
+    },
+    {
+      "round": 20,
+      "start_tick": 228380,
+      "end_tick": 233571
+    }
+  ],
+  "event_types": {
+    "DAMAGE": 524,
+    "GRENADE_THROW": 366,
+    "BLIND": 152,
+    "KILL": 119,
+    "SMOKE_START": 108,
+    "FIRE_START": 82,
+    "BOMB_DROP": 25,
+    "START": 20,
+    "BOMB_PICKUP": 20,
+    "BOMB_BEGIN_PLANT": 9,
+    "BOMB_PLANT": 9
+  },
+  "diagnostics": {
+    "outside_active_round": 767,
+    "non_roster_or_unresolved_target": 12
+  },
+  "extraction_seconds": 3.6100000000001273,
+  "source_state_dataset_sha256": "8c82a22aab80543288284933247a2940bfe71737f78aea9cc1121d111b002e99",
+  "events_sha256": "8e235afb56a3a50f274160ef08b0cf98a12be70c387f596ea274b23b70950ea7",
+  "schema_version": 1,
+  "map": "de_mirage",
+  "complete": true,
+  "equipment_schema_version": 2,
+  "requests_sha256": "8c82a22aab80543288284933247a2940bfe71737f78aea9cc1121d111b002e99",
+  "frames": 1701,
+  "player_rows": 17010,
+  "excluded_rounds": [],
+  "missing_frames": [
+    {
+      "round": 1,
+      "tick": 83595,
+      "reason": "Отсутствует полный точный кадр"
+    },
+    {
+      "round": 4,
+      "tick": 98278,
+      "reason": "Отсутствует полный точный кадр"
+    },
+    {
+      "round": 5,
+      "tick": 106861,
+      "reason": "Отсутствует полный точный кадр"
+    },
+    {
+      "round": 7,
+      "tick": 124015,
+      "reason": "Отсутствует полный точный кадр"
+    },
+    {
+      "round": 8,
+      "tick": 134799,
+      "reason": "Отсутствует полный точный кадр"
+    },
+    {
+      "round": 12,
+      "tick": 164556,
+      "reason": "Отсутствует полный точный кадр"
+    },
+    {
+      "round": 14,
+      "tick": 180752,
+      "reason": "Отсутствует полный точный кадр"
+    },
+    {
+      "round": 15,
+      "tick": 188162,
+      "reason": "Отсутствует полный точный кадр"
+    },
+    {
+      "round": 15,
+      "tick": 189250,
+      "reason": "Отсутствует полный точный кадр"
+    },
+    {
+      "round": 16,
+      "tick": 199974,
+      "reason": "Отсутствует полный точный кадр"
+    },
+    {
+      "round": 20,
+      "tick": 230812,
+      "reason": "Отсутствует полный точный кадр"
+    }
+  ],
+  "requested_frames": 1873,
+  "files_sha256": {
+    "radar.png": "c8032f6c83ffca63c0a20ebdcc598a0e1aa618efd746e381e2db26f33a4a964f",
+    "equipment.parquet": "18f263bd2cc3a85169ea2e66c933a75039730373cb926b6836510e84a2593710",
+    "events.parquet": "8e235afb56a3a50f274160ef08b0cf98a12be70c387f596ea274b23b70950ea7",
+    "round_1.json": "0c01a7beda2289816ba09df62cd3af374f4cf60bbe27c583c1d3a1cce4440451",
+    "round_2.json": "be72455786027011867e1063fdec7feb7939885b3b8d52fa0392a1281aedd388",
+    "round_3.json": "f9b812d6e817cdb62214ac7f61f2b40078cc26dc7264382cf55a97dd9d7f80fe",
+    "round_4.json": "84904c4df1f1bee5f76569e6123bf29db51801956ee83b2ad07edecaf1a1b6d1",
+    "round_5.json": "b15c6d98b02b673bd5759e8fb9493b5ad36303b23b3a4a9d850dde4600655c95",
+    "round_6.json": "8626cb1d9d2a9e5687ade808bd875a2631018a3df6caddc06284c64f54261142",
+    "round_7.json": "b298ab4b2edd607885b2ab0cbc088caff66d6f4def207b85fa3fbdfef51866cb",
+    "round_8.json": "a64b8af84551e783ca0ed474e242a5faec04943cc2690efd8832ef149b6ce223",
+    "round_9.json": "dbe8963a8bb4550b48515390a823f9af15a59664a196e17cab8d0a15a62fc098",
+    "round_10.json": "4573639a23ac97de02d88f00d15b65a6d8d761d3a8a7152bf1b8eb656fc5c62d",
+    "round_11.json": "f9d6899b25d0650c2b12b1e2a857a30d9a5aeac39b38da3295e82d6c1e4e1046",
+    "round_12.json": "b7921361a9c4a9ea390727d880556c7a066f450546178a4e8f4e27d71565c439",
+    "round_13.json": "6f2d37d583058f756b52088934ccfe3ce02147b5417a372befcd328b51e43ed2",
+    "round_14.json": "ffc9b3f7b6af655641f76719b802a6b0bd213d7501eac429c6c5b05cd27bef6a",
+    "round_15.json": "144c87e191cb8c76b21372326db8fd8deb0a4fda3d6ae9edc40379236b99dbbf",
+    "round_16.json": "f819d1e562959190bf73879faccc9767a121c1a797f8c2ccdac648f495a5ab7a",
+    "round_17.json": "fb56d7964333d0ccab548db3ad9dec48a6408593c9738fc8459fb7d5af5bb802",
+    "round_18.json": "70687d5edf971c1e0f92036d3b16815d32e67f55cf515afb103dde95ed2f9d0c",
+    "round_19.json": "5d297d2ac014fc88039ab58166f0b7793bd9a9beb6827d48a4dc5a5eda8dbd26",
+    "round_20.json": "8ca87db5774c0a34698a9b0df52a09e8acf0b9132d59f483098dc33002627ba9"
+  },
+  "policy": "Exact native ticks, 1-second replay; no nearest or future filling; source is not added to training"
+}

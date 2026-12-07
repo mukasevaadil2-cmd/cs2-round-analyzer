@@ -124,6 +124,11 @@ class DefenseReplay(unittest.TestCase):
 
 
 class DefenseApp(unittest.TestCase):
+    def setUp(self):
+        legacy_release = patch('models_100_replay.available_models100', return_value={})
+        legacy_release.start()
+        self.addCleanup(legacy_release.stop)
+
     def make_app(self):
         return AppTest.from_file(str(ROOT / 'app.py'), default_timeout=90).run()
 
@@ -170,7 +175,15 @@ class DefenseApp(unittest.TestCase):
             self.assertIn('Deep Sets · данные игроков', app.radio(key='compact_comparison').options)
             app.selectbox(key='compact_archive').set_value('Полная история экспериментов').run()
             self.assertFalse(app.exception)
-            self.assertTrue(any(len(item.value) == 22 for item in app.dataframe))
+            release = json.loads((ROOT / 'defense_release.json').read_text(encoding='utf-8'))
+            history = json.loads((ROOT / 'experiment_history.json').read_text(encoding='utf-8'))['runs']
+            old_runs = history[:release['history_runs']]
+            tables = [item.value for item in app.dataframe if {'Запуск', 'Accuracy', 'Brier'} <= set(item.value.columns)]
+            self.assertEqual(len(tables), 1)
+            self.assertGreaterEqual(len(tables[0]), len(old_runs))
+            self.assertEqual(tables[0]['Запуск'].iloc[:len(old_runs)].tolist(), [run['label'] for run in old_runs])
+            self.assertEqual(tables[0]['Accuracy'].iloc[:len(old_runs)].tolist(),
+                             [f"{100 * run['accuracy']:.{run['accuracy_digits']}f}%" for run in old_runs])
             app.get('button_group')[0].set_value('О проекте').run()
             self.assertFalse(app.exception)
             self.assertTrue(any('ВТ-24-А' in item.value for item in app.caption))

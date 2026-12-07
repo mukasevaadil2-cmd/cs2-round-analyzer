@@ -1,0 +1,16 @@
+{
+  "slot": 5,
+  "filename": "2378903__natus-vincere-vs-spirit-m1-mirage.dem",
+  "source_sha256": "0b170f4706cc446f6cf637979155638e29b205ade957a1f9fbf53bbe3f542b88",
+  "status": "accepted",
+  "header": {
+    "build_num": 10231,
+    "map_name": "de_mirage",
+    "playback_ticks": 183980,
+    "playback_time": 2874.6875
+  },
+  "complete_round_count": 21,
+  "states": 402,
+  "rounds": 21,
+  "players": 4020
+}

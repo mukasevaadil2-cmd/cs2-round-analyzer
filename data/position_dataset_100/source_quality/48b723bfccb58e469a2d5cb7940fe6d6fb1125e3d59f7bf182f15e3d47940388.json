@@ -1,0 +1,16 @@
+{
+  "slot": 9,
+  "filename": "2393236__vitality-vs-falcons-m1-mirage.dem",
+  "source_sha256": "48b723bfccb58e469a2d5cb7940fe6d6fb1125e3d59f7bf182f15e3d47940388",
+  "status": "accepted",
+  "header": {
+    "build_num": 10752,
+    "map_name": "de_mirage",
+    "playback_ticks": 183364,
+    "playback_time": 2865.0625
+  },
+  "complete_round_count": 23,
+  "states": 398,
+  "rounds": 23,
+  "players": 3980
+}

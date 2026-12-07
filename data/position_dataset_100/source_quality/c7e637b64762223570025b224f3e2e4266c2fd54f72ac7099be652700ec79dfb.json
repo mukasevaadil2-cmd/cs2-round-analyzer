@@ -1,0 +1,16 @@
+{
+  "slot": 28,
+  "filename": "2393239__natus-vincere-vs-aurora-m2-mirage.dem",
+  "source_sha256": "c7e637b64762223570025b224f3e2e4266c2fd54f72ac7099be652700ec79dfb",
+  "status": "accepted",
+  "header": {
+    "build_num": 10752,
+    "map_name": "de_mirage",
+    "playback_ticks": 200487,
+    "playback_time": 3132.609375
+  },
+  "complete_round_count": 24,
+  "states": 420,
+  "rounds": 24,
+  "players": 4200
+}

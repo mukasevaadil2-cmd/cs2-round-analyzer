@@ -1,0 +1,70 @@
+{
+  "passed": true,
+  "renderer": "Microsoft Word field refresh/PDF export; pypdfium2 1.5x page renders",
+  "reference_files_unchanged": {
+    "CS2_жоба_есебі.docx": "82339a975f29cb3480c8e90352bdf44c298750d5733e5623cbc6852c53c913e6",
+    "Қорғау_және_критерийлер_CS2.docx": "e129eaec523acf13a4c14e902af44c1fb12c64a4e89d63ded7d4a329333abd5e",
+    "CS2_жоба_есебі.pdf": "841c08779a5518200ac411e78c17627e12331331f7e0f76734f8bd0c70a1bcc9",
+    "Қорғау_және_критерийлер_CS2.pdf": "85173c0febd1ea6874825ca7514289115009bd57be2878af08b3f3cd11140237"
+  },
+  "evidence_sha256": "bec667b36f8f2927fe15731e068c10b9769a25db8f756243803270583ec9e625",
+  "source_model_freeze": "1a69df9acbf1bf9656a1c6fe129d6a3371f20c97eec2f172ea244b26e18ef2e6",
+  "comparison_sha256": "1c3ba49b0caae9a77be034d0a1217633a27154359a63c0ebbe6e23a04d34c2d7",
+  "outputs": [
+    {
+      "docx": "C:\\SVM_practice\\cs2-round-analyzer\\reports\\2026-12-07\\update_100\\CS2_100_жоба_есебі.docx",
+      "pdf": "C:\\SVM_practice\\cs2-round-analyzer\\reports\\2026-12-07\\update_100\\CS2_100_жоба_есебі.pdf",
+      "docx_sha256": "c25cb0344355c53aaf8a7f1797342aee12fb465cdb74369c58d2de9f7944c1ca",
+      "pdf_sha256": "d3500aac7540860615d592ed7abe6eeb795dce229b8956e2190830da49073828",
+      "pages": 17,
+      "pages_visually_inspected": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "unchanged_package_parts": 37,
+      "all_final_page_images_reviewed": true
+    },
+    {
+      "docx": "C:\\SVM_practice\\cs2-round-analyzer\\reports\\2026-12-07\\update_100\\CS2_100_қорғау_нұсқаулығы.docx",
+      "pdf": "C:\\SVM_practice\\cs2-round-analyzer\\reports\\2026-12-07\\update_100\\CS2_100_қорғау_нұсқаулығы.pdf",
+      "docx_sha256": "99796421a333abc80b420f8a7b3d99ddaa8385f8c5e219cd43f13cbd26a4a612",
+      "pdf_sha256": "2cae51b4cfb28dfb43f060dc01dd68d5162871c412fd94fb33f422f7aa054dc4",
+      "pages": 8,
+      "pages_visually_inspected": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "unchanged_package_parts": 17,
+      "all_final_page_images_reviewed": true
+    }
+  ],
+  "contribution": "Nurdaulet main implementation; Ayadil confirmed error-analysis template only",
+  "teacher": "Unprovided; blank retained",
+  "group": "ВТ-24-А",
+  "warnings": [
+    "Practical time savings have not yet been measured.",
+    "Fresh10 is now observed; future model changes need a new holdout.",
+    "Historical70 phase chart in the defense guide is explicitly labeled."
+  ]
+}

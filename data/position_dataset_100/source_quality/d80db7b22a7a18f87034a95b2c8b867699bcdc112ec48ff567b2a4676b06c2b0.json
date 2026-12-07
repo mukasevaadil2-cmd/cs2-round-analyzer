@@ -1,0 +1,16 @@
+{
+  "slot": 24,
+  "filename": "2393333__fut-vs-astralis-m1-mirage.dem",
+  "source_sha256": "d80db7b22a7a18f87034a95b2c8b867699bcdc112ec48ff567b2a4676b06c2b0",
+  "status": "accepted",
+  "header": {
+    "build_num": 10772,
+    "map_name": "de_mirage",
+    "playback_ticks": 166396,
+    "playback_time": 2599.9375
+  },
+  "complete_round_count": 18,
+  "states": 333,
+  "rounds": 18,
+  "players": 3330
+}

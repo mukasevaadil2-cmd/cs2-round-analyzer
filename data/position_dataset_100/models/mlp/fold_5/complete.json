@@ -1,0 +1,359 @@
+{
+  "fold": 5,
+  "fit_demos": [
+    "04f26f0f092f24fd13e7939dc56e72a3783a61872500b97b09810ed5a2363697",
+    "0bab36ad9a5d715bc8e2f6be5cb702af500c3fede17e0f2d291b28bf4a003e73",
+    "0c1824eecac138f35f26aae024fbac884481c7292f04ced2baefe5683ba11683",
+    "0f2f25fa30ba9bf71c465181e6122434e9980b6b2d006efa584b1eb8675d0e94",
+    "1262d9a0bede3667447a3b39e142f09307d49774f9c699ce43539d491d99836a",
+    "127aa9a2157bcbe1172e829d82f12a36987b4f5d7713165ba44591499d2b4344",
+    "14d1a0cb370491dd916d1f0a295dabe33eace6c3cde6f4e14344baadeb096c67",
+    "184aecfc977a68c86aa4ddb0aae8d9487678252366114ad9c8392d144a771cc4",
+    "209b14455b796c43cacf327d9948c1a06973ae17c6940c23ba2a773fcab44e55",
+    "24b5f337c9431f531ada38239d16fd7af5bf6a7892a01be5f49f591b32a78edb",
+    "299a425dc114384c668a6b26d995d8144359b7b247207c34b14951c42e3dfb9b",
+    "2cfa3c32e79451075651c712d37fe6b1b723b8e17f0ff54bc10e9a44d333c2d6",
+    "30380cba6f7d9a9905e92d52c20372181caa82b84dae9ee1e8804a8992cd823b",
+    "33a7cea6aae72f02b1a7f294cc98a4a0c315d17b93d3390e22d71b168ea76f15",
+    "3ada17dbeb8b7122f1e96f8041cdd0db60728885c43c217ef82047421884b39b",
+    "45ca94f97fcc202fca42ab95b444a670601548a08b7f64cc6125471643d2c8ae",
+    "46869bb5bc7ca6b86d6b67a48cfe3dcfb1cd73f9802387a40fd4b5f589ca7c86",
+    "48abe437155d58189245028b732016d4b5db09bdaebd6981c3baa86498b40fd0",
+    "5363387e5b47ea3c383768136aab6da566d92ce86fac50836f6cd8dd6da9c1fb",
+    "5596dc5a6956992c9b29907fb1a44a777807f895becace6e59d4a7b881add3b3",
+    "585dc788768f6100b762e4560a88ee517ded5f0939945b549934f1dfd16aa732",
+    "58f7255329bbb33f46a5008db5d4a41d9c04cee4a039246b91bbfd2c4f5c9d17",
+    "6218e81e3959d049371c0d55ed7131476433c7f02457fa16fe442c05a23ec167",
+    "69ac3fe3cd39bb5a8ebfdaf23415cbc8401f20ee6bddec17fafe2d6864b8d3ac",
+    "6c9d514df35adfe1104dff1db9e6a44de0fab288b8cef0ea8a3cc446cfb594d7",
+    "71929eee06347f82bc0ae760216485e4ce206ab72d27c72e0d1f4a876eed7852",
+    "7c25978d1439164743299e81c2335ff7c3f6c7dc596be22d5bce8f421c70f459",
+    "7e37b7b21bda9371770f6c2d14c7bbf4410122789a9aa35f7d29674aaf3d7b44",
+    "80e8b0f338d0294de3f87e56e8a4bebcc40330c3b04c2879d25f8e7c81beb078",
+    "887a049a7b60fe202f031880c802425bf3ae120deed6dc313361f848b38ce113",
+    "9019e9ee6cdeee54d93a73625620f3372ee55b8560240b6381f67fdb84676cbb",
+    "902bbd90d6f2acb9129b88e8507b988777ea6dea564e1bd95ce3d0047d366a8c",
+    "99209e1a2c885ef12e9d7b4a0aea0b9285f9b32ec0dffcc63f68441a8d3cd7f9",
+    "a51700b915d9a6672725c2e258fbd2e51afcc85d350e9f76b263f62b8d83d4ec",
+    "ac98e9b4bd03c09b4c4b9f18a192b305d798bc55ed1d81a7ca25dbaea4f7989a",
+    "ae3591f4c56d2f78d82d88aa4920409fc936277785097163029ea303354adfc6",
+    "aff411f36e361dcbdac9b8da4bbc5750bd638c5e292bafa67838b3abeb4ae3a0",
+    "b120a38d7f4dffc3880aa87ebfc76294c69b8c64863cbffbd92cf947a0312fcf",
+    "b246663b653037dbdb8c393a31fe8133fa20568a369df05fcab276f3ec994847",
+    "b4e30748cdf6b565855a1a2a09061af171253f2fd68eddefc3ac3b4b48be907d",
+    "b871426ef794f3841acf859345f4592e76d686b16b93cda7aa499cff19eaecc3",
+    "ba38264c158bc38d90d1817dc4b143de1052cdf00b52baf49e272911a6fd7aaa",
+    "c1470a95f0203eb33c275fa19f6dd34eb7f639bd5bfb470f51ae116edca70852",
+    "c20f551ef270bd343dd359e671d1c2349eb767b7535a8a4bb2d273b886ea2652",
+    "c2462aa9665861d5a4d77cc1a8f16ac71ac95f5748e5cff06f59657a308c3fa6",
+    "c506aec6ce23a5ca0185c185d362fc00c799766c03bcf2030a9d61bbedc001b0",
+    "cbc39301a46806fedb203912d4b067905fd194cb21a731fcb66fdd22e484f246",
+    "d717a9f22d14ed611ca57845e377b645c0a69d50e3fd959754353cb4515e5bed",
+    "d80db7b22a7a18f87034a95b2c8b867699bcdc112ec48ff567b2a4676b06c2b0",
+    "d97eb07a1dd396968ec8e70927b5e9c734939e48a32eb357aac39a127a78a4fc",
+    "de404a3c04391869939bbc6e325fdf52a703bd2d5a3c377106dc3abba8cc2a4a",
+    "de6a1931c64caf550feaa8d1c51d78ac66b56b922793f1075c6897d8e3b785f2",
+    "e267f23d45491cff8793de03f3cfbd40bfff8734d8bcc4bd73774930bdb9b39c",
+    "e5e795c7a966dfe832f619f11fe4b8134758c5fcdbe2e1500c1ef2854c39c746",
+    "e6fc453acf6d65f87051422ab0cdd66b8502d9b885edf8afaa6f7806cbbb2705",
+    "f165599643ae4a6f49a27291ad21591fd9227f2155e8326ef6e736dc4bedb235",
+    "f41c5f657c11cf9443b2bd68d34fe5b3fa684a38e2d8d495ee26b4cf3e0dc7ec",
+    "fd563bae57d0d13aa866b3089126b26fb29d77e5dfcf01ff1a35cba5e2f2f2c9",
+    "ff69b0e6a65cfb9454323c96f75dcb1d1e7dc3a38e00d29c2fe5c6eee4d5419f"
+  ],
+  "validation_demos": [
+    "0018a3e5b214c682c606b6ece03d2dbd07ebef5e7ead5e8227996f5856f73224",
+    "016036e5b8c3b9229d9e09adfeeef958fd911d6e1bad54c006fa757beeda023a",
+    "2483de2c1be025f7918ab1e69d9063278a84b1df773fda31a338f2b4e5f091c4",
+    "4f20e7c3581291b5dde93492e4f8aa9b0e77f20621714179cc8771294cc71b05",
+    "598008e863774eedfed2fb29988a637aa733aefb69502615173fb1a73c7d7538",
+    "6ed3d0ed29588b080bef669fb819c5077933da8f99fbba14c09b9a93330179e1",
+    "7d74d900c088644de659cf778a4198b3c16bb4080cda62abba95f5b88f84b041",
+    "8078db247589264b6b987eaade4d260fd50f8eda19b92749c329799e9b4005df",
+    "ac1e6e2db058801158bcac922552811d15b88eb9cdcf183e2ce74e2b3e2e5b14",
+    "bce1aa97d9fe2dc631b29c743c820cc618ebea143d23af7b457a36bd93f68bee",
+    "d026ccba7e228ab07daf39b7c84fe064cba79d19e02b8274705f126238b65677",
+    "da6e9103c69e54aa2760ab1524a330ca7cee7d12490fe299500cbf60b30c5e4a",
+    "dda452a6ecf1692d581daf7403d70ab77c2fb434f84c68f576b94ff79a182935",
+    "ddcb964b97fc7437c3cc87bc5687737060b5546d69ddc55ca01889cb93224ad2",
+    "e7f2fa0c976407899d4ec05476e6b003b7fe470e391d2e803b62a80b8cef6ac0",
+    "f040ec75c8e543c1d8bcb87f5c5fe9cac986704cac5c5e351563ba2aba50e2d4",
+    "f9da12bddb49515fc78b61893e471c9366b5dcaa6ba24ce0e5d7d5d038e1eaae"
+  ],
+  "validation": {
+    "accuracy": 0.7632640397145517,
+    "brier": 0.15630760788917542,
+    "round_weighted_accuracy": 0.7802677304776655,
+    "round_weighted_brier": 0.14415432291517247,
+    "log_loss": 0.47155970335006714,
+    "roc_auc": 0.8519600675184276,
+    "confusion_matrix": [
+      [
+        2057,
+        1010
+      ],
+      [
+        516,
+        2863
+      ]
+    ],
+    "class_order": [
+      "T",
+      "CT"
+    ],
+    "classification_report": {
+      "T": {
+        "precision": 0.7994558880684026,
+        "recall": 0.6706879686990544,
+        "f1-score": 0.7294326241134752,
+        "support": 3067.0
+      },
+      "CT": {
+        "precision": 0.7392202427059127,
+        "recall": 0.8472920982539213,
+        "f1-score": 0.7895752895752896,
+        "support": 3379.0
+      },
+      "accuracy": 0.7632640397145517,
+      "macro avg": {
+        "precision": 0.7693380653871577,
+        "recall": 0.7589900334764879,
+        "f1-score": 0.7595039568443824,
+        "support": 6446.0
+      },
+      "weighted avg": {
+        "precision": 0.7678802992257322,
+        "recall": 0.7632640397145517,
+        "f1-score": 0.7609594727941255,
+        "support": 6446.0
+      }
+    },
+    "states": 6446,
+    "demos": 17,
+    "rounds": 361,
+    "calibration_bins": [
+      {
+        "bin": 0,
+        "lower": 0.0,
+        "upper": 0.1,
+        "states": 1173,
+        "mean_probability": 0.026097219767520715,
+        "observed_frequency": 0.03751065643648764
+      },
+      {
+        "bin": 1,
+        "lower": 0.1,
+        "upper": 0.2,
+        "states": 344,
+        "mean_probability": 0.14528668862442637,
+        "observed_frequency": 0.22674418604651161
+      },
+      {
+        "bin": 2,
+        "lower": 0.2,
+        "upper": 0.3,
+        "states": 314,
+        "mean_probability": 0.24790312663005415,
+        "observed_frequency": 0.23885350318471338
+      },
+      {
+        "bin": 3,
+        "lower": 0.3,
+        "upper": 0.4,
+        "states": 338,
+        "mean_probability": 0.3543304103542362,
+        "observed_frequency": 0.3757396449704142
+      },
+      {
+        "bin": 4,
+        "lower": 0.4,
+        "upper": 0.5,
+        "states": 404,
+        "mean_probability": 0.45345394003509293,
+        "observed_frequency": 0.4752475247524752
+      },
+      {
+        "bin": 5,
+        "lower": 0.5,
+        "upper": 0.6,
+        "states": 707,
+        "mean_probability": 0.5542049451798327,
+        "observed_frequency": 0.5558698727015559
+      },
+      {
+        "bin": 6,
+        "lower": 0.6,
+        "upper": 0.7,
+        "states": 798,
+        "mean_probability": 0.6479097784760602,
+        "observed_frequency": 0.6127819548872181
+      },
+      {
+        "bin": 7,
+        "lower": 0.7,
+        "upper": 0.8,
+        "states": 541,
+        "mean_probability": 0.7485938579009332,
+        "observed_frequency": 0.6894639556377079
+      },
+      {
+        "bin": 8,
+        "lower": 0.8,
+        "upper": 0.9,
+        "states": 567,
+        "mean_probability": 0.8504039391848986,
+        "observed_frequency": 0.7883597883597884
+      },
+      {
+        "bin": 9,
+        "lower": 0.9,
+        "upper": 1.0,
+        "states": 1260,
+        "mean_probability": 0.9677457490610698,
+        "observed_frequency": 0.9214285714285714
+      }
+    ]
+  },
+  "training": {
+    "accuracy": 0.7868526704245914,
+    "brier": 0.13932549953460693,
+    "round_weighted_accuracy": 0.8018401441373479,
+    "round_weighted_brier": 0.13110163558681068,
+    "log_loss": 0.41740646958351135,
+    "roc_auc": 0.8809491217391919,
+    "confusion_matrix": [
+      [
+        7628,
+        3600
+      ],
+      [
+        1656,
+        11775
+      ]
+    ],
+    "class_order": [
+      "T",
+      "CT"
+    ],
+    "classification_report": {
+      "T": {
+        "precision": 0.8216286083584662,
+        "recall": 0.6793729960812255,
+        "f1-score": 0.7437597503900156,
+        "support": 11228.0
+      },
+      "CT": {
+        "precision": 0.7658536585365854,
+        "recall": 0.8767031494304222,
+        "f1-score": 0.8175380129139762,
+        "support": 13431.0
+      },
+      "accuracy": 0.7868526704245914,
+      "macro avg": {
+        "precision": 0.7937411334475257,
+        "recall": 0.7780380727558238,
+        "f1-score": 0.7806488816519959,
+        "support": 24659.0
+      },
+      "weighted avg": {
+        "precision": 0.7912497060892063,
+        "recall": 0.7868526704245914,
+        "f1-score": 0.783944504190223,
+        "support": 24659.0
+      }
+    },
+    "states": 24659,
+    "demos": 59,
+    "rounds": 1360,
+    "calibration_bins": [
+      {
+        "bin": 0,
+        "lower": 0.0,
+        "upper": 0.1,
+        "states": 4111,
+        "mean_probability": 0.025938036038752946,
+        "observed_frequency": 0.023595232303575773
+      },
+      {
+        "bin": 1,
+        "lower": 0.1,
+        "upper": 0.2,
+        "states": 1225,
+        "mean_probability": 0.14694920098903227,
+        "observed_frequency": 0.14285714285714285
+      },
+      {
+        "bin": 2,
+        "lower": 0.2,
+        "upper": 0.3,
+        "states": 1056,
+        "mean_probability": 0.2490595281970772,
+        "observed_frequency": 0.26515151515151514
+      },
+      {
+        "bin": 3,
+        "lower": 0.3,
+        "upper": 0.4,
+        "states": 1142,
+        "mean_probability": 0.35248149571297677,
+        "observed_frequency": 0.33887915936952717
+      },
+      {
+        "bin": 4,
+        "lower": 0.4,
+        "upper": 0.5,
+        "states": 1750,
+        "mean_probability": 0.45556776463985443,
+        "observed_frequency": 0.4097142857142857
+      },
+      {
+        "bin": 5,
+        "lower": 0.5,
+        "upper": 0.6,
+        "states": 2910,
+        "mean_probability": 0.5535143861041446,
+        "observed_frequency": 0.5123711340206185
+      },
+      {
+        "bin": 6,
+        "lower": 0.6,
+        "upper": 0.7,
+        "states": 3216,
+        "mean_probability": 0.6485287318960647,
+        "observed_frequency": 0.6638681592039801
+      },
+      {
+        "bin": 7,
+        "lower": 0.7,
+        "upper": 0.8,
+        "states": 2161,
+        "mean_probability": 0.7490112074874496,
+        "observed_frequency": 0.7255900046274872
+      },
+      {
+        "bin": 8,
+        "lower": 0.8,
+        "upper": 0.9,
+        "states": 2150,
+        "mean_probability": 0.8496448881958806,
+        "observed_frequency": 0.8302325581395349
+      },
+      {
+        "bin": 9,
+        "lower": 0.9,
+        "upper": 1.0,
+        "states": 4938,
+        "mean_probability": 0.9674061504077602,
+        "observed_frequency": 0.9712434183880113
+      }
+    ]
+  },
+  "artifacts": {
+    "feature_schema.json": "6feea9bc649ada9794668c4f71336008a3de9f33fed933fb225d57e99c5c54d5",
+    "model.keras": "5c458c4fd08fc1697a6bbc65da13d8e1f9e41a3122ea2a738eb800a8d9f40377",
+    "state_scaler.npz": "03142101c24c5b4fbc5258db10545f6921eb628e8d0af4b1ea0d4b7d635fe181",
+    "training_history.json": "4713a587639fa9aa99c215b21bc0ea4afd867dbd8a3df11145fa077b6dac81b7",
+    "train_predictions.parquet": "2abfa74b942d419b096550e551ed4991bc8a7c26f34ad04ac8f7264a8b1a23de",
+    "validation_predictions.parquet": "93d9e80bbb39db28567fee398e64d232d55eb9936eb5a26fb10346676d9eb2fa"
+  }
+}

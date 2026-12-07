@@ -1,0 +1,16 @@
+{
+  "slot": 29,
+  "filename": "2393238__furia-vs-mouz-m1-mirage.dem",
+  "source_sha256": "e6fc453acf6d65f87051422ab0cdd66b8502d9b885edf8afaa6f7806cbbb2705",
+  "status": "accepted",
+  "header": {
+    "build_num": 10752,
+    "map_name": "de_mirage",
+    "playback_ticks": 167810,
+    "playback_time": 2622.03125
+  },
+  "complete_round_count": 18,
+  "states": 372,
+  "rounds": 18,
+  "players": 3720
+}

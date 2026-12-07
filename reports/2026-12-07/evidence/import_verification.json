@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "source_demo": "2367848__mouz-vs-faze-m1-mirage.dem",
+  "source_sha256": "58f7255329bbb33f46a5008db5d4a41d9c04cee4a039246b91bbfd2c4f5c9d17",
+  "rounds": 20,
+  "replay_frames": 1862,
+  "requested_frames": 1873,
+  "missing_exact_frames": 11,
+  "excluded_rounds": [],
+  "equipment_rows": 17010,
+  "events": 1434,
+  "background_job_completed": true,
+  "all_three_models_predicted_full_match": true,
+  "models": [
+    "tuned_position_70",
+    "hgb_regularized_70",
+    "tuned_mlp_70"
+  ],
+  "unit_tests": {
+    "initial_six_passed": 6,
+    "additional_full_precision_mapper_hook_passed": 1,
+    "cancel_recheck_passed": 1,
+    "frozen_source_manifest_before_registry_passed": 1,
+    "app_import_navigation_integration_passed": 1
+  },
+  "scope": "Functional import validation on an existing research demo, not independent model-quality evaluation",
+  "unknown_source_test": "Sample content rekeyed under an unknown source filename and SHA; all three saved-model predictions identical without registry lookup",
+  "checks": [
+    "Missing exact native frames recorded and omitted; no nearest or future filling",
+    "Actual outcome and official end timestamps retained",
+    "Tampered sidecar and path escape rejected",
+    "Unsupported map and non-CS2 input rejected",
+    "Sealed future dataset roles rejected, including frozen demo_sources manifests before extraction completes",
+    "Completed imports reused; cancelled jobs publish no index",
+    "Calibration mapper sees unrounded probabilities and can override displayed metrics",
+    "Streamlit AppTest: bad local path, progress, cancellation, retry, completion and open-match navigation with all three model options"
+  ],
+  "notes": [
+    "1-second replay sampling; model training sampled every 5 seconds",
+    "No model retraining or research dataset mutation",
+    "Cancellation is cooperative between native parser stages",
+    "UI integration uses mocked background jobs and prediction; real parser and all three inference paths were verified separately"
+  ]
+}

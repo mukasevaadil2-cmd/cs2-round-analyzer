@@ -1,0 +1,152 @@
+{
+  "import_schema_version": 1,
+  "map": "de_mirage",
+  "source_demo": "2367848__mouz-vs-faze-m1-mirage.dem",
+  "source_sha256": "58f7255329bbb33f46a5008db5d4a41d9c04cee4a039246b91bbfd2c4f5c9d17",
+  "rounds": [
+    {
+      "round": 1,
+      "file": "round_1.json",
+      "duration": 50.69,
+      "events": 5,
+      "has_plant": false
+    },
+    {
+      "round": 2,
+      "file": "round_2.json",
+      "duration": 37.34,
+      "events": 6,
+      "has_plant": false
+    },
+    {
+      "round": 3,
+      "file": "round_3.json",
+      "duration": 99.39,
+      "events": 6,
+      "has_plant": false
+    },
+    {
+      "round": 4,
+      "file": "round_4.json",
+      "duration": 108.11,
+      "events": 7,
+      "has_plant": true
+    },
+    {
+      "round": 5,
+      "file": "round_5.json",
+      "duration": 96.41,
+      "events": 7,
+      "has_plant": false
+    },
+    {
+      "round": 6,
+      "file": "round_6.json",
+      "duration": 57.58,
+      "events": 7,
+      "has_plant": true
+    },
+    {
+      "round": 7,
+      "file": "round_7.json",
+      "duration": 109.5,
+      "events": 7,
+      "has_plant": false
+    },
+    {
+      "round": 8,
+      "file": "round_8.json",
+      "duration": 120.0,
+      "events": 7,
+      "has_plant": false
+    },
+    {
+      "round": 9,
+      "file": "round_9.json",
+      "duration": 120.0,
+      "events": 6,
+      "has_plant": false
+    },
+    {
+      "round": 10,
+      "file": "round_10.json",
+      "duration": 63.69,
+      "events": 7,
+      "has_plant": false
+    },
+    {
+      "round": 11,
+      "file": "round_11.json",
+      "duration": 118.72,
+      "events": 10,
+      "has_plant": true
+    },
+    {
+      "round": 12,
+      "file": "round_12.json",
+      "duration": 135.53,
+      "events": 8,
+      "has_plant": false
+    },
+    {
+      "round": 13,
+      "file": "round_13.json",
+      "duration": 77.03,
+      "events": 9,
+      "has_plant": true
+    },
+    {
+      "round": 14,
+      "file": "round_14.json",
+      "duration": 56.78,
+      "events": 6,
+      "has_plant": true
+    },
+    {
+      "round": 15,
+      "file": "round_15.json",
+      "duration": 117.56,
+      "events": 7,
+      "has_plant": false
+    },
+    {
+      "round": 16,
+      "file": "round_16.json",
+      "duration": 126.09,
+      "events": 8,
+      "has_plant": true
+    },
+    {
+      "round": 17,
+      "file": "round_17.json",
+      "duration": 105.14,
+      "events": 9,
+      "has_plant": false
+    },
+    {
+      "round": 18,
+      "file": "round_18.json",
+      "duration": 102.69,
+      "events": 6,
+      "has_plant": true
+    },
+    {
+      "round": 19,
+      "file": "round_19.json",
+      "duration": 59.62,
+      "events": 8,
+      "has_plant": true
+    },
+    {
+      "round": 20,
+      "file": "round_20.json",
+      "duration": 81.11,
+      "events": 8,
+      "has_plant": true
+    }
+  ],
+  "default_round": 1,
+  "excluded_rounds": [],
+  "tick_rate": 64.0,
+  "missing_frames": 11
+}

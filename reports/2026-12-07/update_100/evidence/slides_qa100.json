@@ -1,0 +1,115 @@
+{
+  "schema_version": "cs2-slide-visual-qa.v1",
+  "review_date": "2026-12-08",
+  "reviewer": "slides100_visual_qa",
+  "status": "pass",
+  "scope": "Independent visual inspection of the 12 final PPTX-rendered slides and all 12 rendered PDF pages, each opened individually at readable size.",
+  "inspected_counts": {
+    "final_pptx_slides": 12,
+    "final_pdf_pages": 12,
+    "total_final_images": 24,
+    "earlier_draft_slides": 6
+  },
+  "render_paths": {
+    "pptx": "report_work/defense_100_slides/final_render/slide_01.png through slide_12.png",
+    "pdf": "report_work/defense_100_slides/pdf_render/slide-01.png through slide-12.png"
+  },
+  "visual_checks": {
+    "titles_fit": true,
+    "kazakh_glyphs_readable": true,
+    "body_text_readable": true,
+    "no_clipped_text": true,
+    "no_overlapping_content": true,
+    "charts_and_table_labels_readable": true,
+    "navy_reference_style_preserved": true,
+    "all_pages_inspected_individually": true,
+    "montage_only_review": false
+  },
+  "slide_results": [
+    {"slide": 1, "pptx_render": "pass", "pdf_render": "pass"},
+    {"slide": 2, "pptx_render": "pass", "pdf_render": "pass"},
+    {"slide": 3, "pptx_render": "pass", "pdf_render": "pass"},
+    {"slide": 4, "pptx_render": "pass", "pdf_render": "pass"},
+    {"slide": 5, "pptx_render": "pass", "pdf_render": "pass"},
+    {"slide": 6, "pptx_render": "pass", "pdf_render": "pass"},
+    {"slide": 7, "pptx_render": "pass", "pdf_render": "pass"},
+    {"slide": 8, "pptx_render": "pass", "pdf_render": "pass"},
+    {"slide": 9, "pptx_render": "pass", "pdf_render": "pass"},
+    {"slide": 10, "pptx_render": "pass", "pdf_render": "pass"},
+    {"slide": 11, "pptx_render": "pass", "pdf_render": "pass"},
+    {"slide": 12, "pptx_render": "pass", "pdf_render": "pass"}
+  ],
+  "content_checks": {
+    "dataset": {
+      "demos": 100,
+      "rounds": 2281,
+      "states": 41372,
+      "player_rows": 413720,
+      "events": 175758,
+      "features": 136,
+      "excluded_missing_states": 10,
+      "excluded_invalid_states": 114,
+      "visible_figures_match_brief": true
+    },
+    "split": {
+      "train": {"demos": 76, "rounds": 1721, "states": 31105},
+      "old_control": {"demos": 14, "label": "9 + 5", "rounds": 345, "states": 6282},
+      "fresh_control": {"demos": 10, "rounds": 215, "states": 3985},
+      "demos_rounds_and_states_sum_to_dataset": true
+    },
+    "slide_7_accuracy_percent": {
+      "lr_70": 74.93,
+      "lr_100": 74.93,
+      "hgb_70": 74.55,
+      "hgb_100": 75.51,
+      "mlp_70": 73.83,
+      "mlp_100": 73.78,
+      "all_six_labels_show_two_decimal_places": true,
+      "mlp_decline_of_0_05_percentage_points_visible": true
+    },
+    "slide_8_confusion_matrix": {
+      "cells": [[1285, 727], [272, 1701]],
+      "total": 3985,
+      "displayed_accuracy_percent": 74.93,
+      "displayed_brier_score": 0.160,
+      "matrix_total_and_accuracy_consistent": true
+    },
+    "historical_slide_9_context_explicit": true
+  },
+  "findings": [],
+  "nonblocking_observations": [
+    "Slide 5 retains the source layout's final single-word line in the lower-right explanation; the full sentence is readable and within the slide.",
+    "Slide 10 uses application screenshots as visual context; the presentation-level captions and demonstration steps are readable."
+  ],
+  "final_artifacts": [
+    {
+      "path": "reports/2026-12-07/update_100/CS2_defense_100_kk.pptx",
+      "bytes": 327694,
+      "sha256": "1bb0b1a6f6de847ea14250b796499038d3b7553e7dea6c826d5685f1c86f980b"
+    },
+    {
+      "path": "reports/2026-12-07/update_100/CS2_defense_100_kk.pdf",
+      "bytes": 1507229,
+      "sha256": "c583241db30476a03f8782898ea66392c43f8bee433d71ad07ef3d806e60224e"
+    }
+  ],
+  "validation_receipt": {
+    "path": "report_work/defense_100_slides/final_validation.json",
+    "sha256": "b6e672e9f81acd393e62b41accc98e34cf9020804ac6c23db2dee9b7fdf090e5",
+    "receipt_final_pptx_sha256_matches": true,
+    "package_integrity_passed": true,
+    "layout_validation_passed": true,
+    "first_party_import_passed": true,
+    "native_chart_validation_passed": true,
+    "editable_chart_count_per_receipt": 2,
+    "native_table_count_per_receipt": 1,
+    "embedded_chart_workbooks_per_receipt": 2
+  },
+  "claim_boundaries": {
+    "native_microsoft_powerpoint_ui_tested": false,
+    "native_microsoft_office_ui_tested": false,
+    "review_method": "Rendered-image visual review plus reading the structural validation receipt and computing final artifact SHA256 hashes.",
+    "structural_checks_source": "The finalization receipt; structural editability checks are not a claim of native Office execution.",
+    "factual_scope": "Visible figures checked against the supplied task brief and internal arithmetic; no new training or source-data reconstruction performed."
+  }
+}

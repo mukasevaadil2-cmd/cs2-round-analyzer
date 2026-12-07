@@ -10,6 +10,19 @@ import sys
 ROOT = Path(__file__).resolve().parent
 
 
+def check_release100(root):
+    """A partial collection is optional; a claimed completed release must verify."""
+    release = Path(root) / 'data/position_dataset_100/models'
+    if not any((release / name).exists() for name in ['evaluation/complete.json', 'verification.json']):
+        return []
+    from models_100_replay import load_registry100
+    try:
+        load_registry100(root)
+    except (OSError, ValueError) as error:
+        return ['Invalid completed 100-demo release: ' + str(error)]
+    return []
+
+
 def check(include_neural=True):
     failures = []
     report = json.loads((ROOT / 'defense_release.json').read_text(encoding='utf-8'))
@@ -52,6 +65,17 @@ def check(include_neural=True):
                      'data/position_dataset_70/events/event_manifest.json']:
         if not (ROOT / relative).is_file():
             failures.append('Missing runtime data: ' + relative)
+    failures.extend(check_release100(ROOT))
+    full_sample = ROOT / 'data/sample_full_match'
+    if full_sample.is_dir():
+        try:
+            from demo_import import local_import_metadata
+            full_index = json.loads((full_sample / 'index.json').read_text(encoding='utf-8'))
+            metadata = local_import_metadata(full_sample, full_index)
+            if metadata['rounds'] != 20:
+                failures.append('Full demonstration match does not contain20 rounds')
+        except (OSError, ValueError, KeyError, TypeError) as error:
+            failures.append('Invalid full demonstration match: ' + str(error))
     if failures:
         print('NOT READY\n' + '\n'.join(failures))
         return 1

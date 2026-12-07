@@ -156,7 +156,7 @@ class RegularizedReplay(unittest.TestCase):
 
     def test_app_keeps_archived_models_and_can_select_regularized_replay(self):
         from streamlit.testing.v1 import AppTest
-        with threadpool_limits(limits=4):
+        with patch('models_100_replay.available_models100', return_value={}), threadpool_limits(limits=4):
             app = AppTest.from_file(str(ROOT / 'app.py'), default_timeout=60).run()
             self.assertFalse(app.exception)
             model_choice = next(item for item in app.selectbox if item.label == 'Прогноз раунда')

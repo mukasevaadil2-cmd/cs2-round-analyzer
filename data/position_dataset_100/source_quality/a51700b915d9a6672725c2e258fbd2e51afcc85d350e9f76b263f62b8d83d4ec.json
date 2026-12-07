@@ -1,0 +1,16 @@
+{
+  "slot": 22,
+  "filename": "2394142__the-mongolz-vs-falcons-m3-mirage.dem",
+  "source_sha256": "a51700b915d9a6672725c2e258fbd2e51afcc85d350e9f76b263f62b8d83d4ec",
+  "status": "accepted",
+  "header": {
+    "build_num": 10772,
+    "map_name": "de_mirage",
+    "playback_ticks": 216270,
+    "playback_time": 3379.21875
+  },
+  "complete_round_count": 28,
+  "states": 482,
+  "rounds": 28,
+  "players": 4820
+}

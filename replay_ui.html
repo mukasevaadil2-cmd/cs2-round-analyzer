@@ -28,7 +28,7 @@ const replay=__REPLAY_JSON__;
 const $=id=>document.getElementById(id);
 const duration=replay.duration;
 const outcomeTime=replay.outcome_time??duration;
-let t=0,playing=false,last=0;
+let t=Number.isFinite(Number(replay.initial_time))?Math.max(0,Math.min(Math.max(0,outcomeTime-.001),Number(replay.initial_time))):0,playing=false,last=0;
 const fmt=s=>{let n=Math.floor(Math.max(0,s));return Math.floor(n/60)+':'+String(n%60).padStart(2,'0')};
 const safe=v=>String(v??'');
 $('modelQuality').textContent='КОНТРОЛЬ: '+(replay.model_metrics.test_accuracy*100).toFixed(1)+'% ВЕРНЫХ · '+replay.model_metrics.test_matches+' МАТЧЕЙ';
@@ -54,21 +54,21 @@ function draw(){
   $('endTitle').textContent=replay.winner==='counter-terrorist'?'CT ПОБЕДИЛИ':'T ПОБЕДИЛИ';
   const reasons={bomb_defused:'Бомба обезврежена',target_bombed:'Бомба взорвалась',target_saved:'Время раунда вышло',ct_win:'Команда CT победила',terrorists_win:'Команда T победила'};
   $('endReason').textContent=reasons[replay.reason]||'Исход раунда записан в демке';
-  const f=replay.frames[Math.min(replay.frames.length-1,Math.max(0,Math.floor(t)))];
+  const frameIndex=indexAtTime(t);
+  const f=replay.frames[frameIndex];
   if(!f)return;
-  const frameIndex=replay.frames.indexOf(f);
   const p=f.ct_probability;
   $('ctChance').textContent=Math.round(p*100)+'% CT';$('tChance').textContent='T '+Math.round((1-p)*100)+'%';$('ctFill').style.width=(p*100)+'%';
   const defusing=f.players.some(player=>player.defusing&&player.hp>0);
   $('forecastLead').textContent=ended?'Раунд завершён · прогноз остановлен':defusing?'CT обезвреживает бомбу':p>=.5?'Модель склоняется к победе CT':'Модель склоняется к победе T';
-  const before=replay.frames[Math.max(0,frameIndex-5)].ct_probability;
+  const before=replay.frames[indexAtTime(t-5)].ct_probability;
   const delta=Math.round((p-before)*100);
   $('change').textContent='За 5 с: '+(delta>0?'+':'')+delta+' п.п. CT';
   const seen=replay.frames.slice(0,frameIndex+1);
-  const px=i=>i/(replay.frames.length-1)*600,py=v=>(1-v)*54+2;
+  const px=i=>replay.frames[i].time/Math.max(duration,1)*600,py=v=>(1-v)*54+2;
   $('probPath').setAttribute('d',seen.map((row,i)=>(i?'L':'M')+px(i).toFixed(1)+' '+py(row.ct_probability).toFixed(1)).join(' '));
   $('probDot').setAttribute('cx',px(frameIndex));$('probDot').setAttribute('cy',py(p));
-  const next=replay.frames[Math.min(replay.frames.length-1,Math.max(0,Math.floor(t)+1))];
+  const next=replay.frames[Math.min(replay.frames.length-1,frameIndex+1)];
   const nextById=new Map(next.players.map(p=>[p.id,p]));
   const players=f.players;
   const ct=players.filter(p=>p.side==='CT'&&p.hp>0),ts=players.filter(p=>p.side==='T'&&p.hp>0);
@@ -77,7 +77,7 @@ function draw(){
   const planted=replay.events.some(e=>e.type==='finish_plant'&&e.time<=t);$('bombState').textContent=ended?'РАУНД ЗАВЕРШЁН':defusing?'CT ОБЕЗВРЕЖИВАЕТ':planted?'БОМБА УСТАНОВЛЕНА':'БОМБА У T';
   const stage=$('stage');stage.replaceChildren();
   const rect=$('mapWrap').getBoundingClientRect();const mapSize=Math.min(rect.width,rect.height);const xpad=(rect.width-mapSize)/2,ypad=(rect.height-mapSize)/2;
-  const alpha=t-Math.floor(t);
+  const alpha=next.time>f.time?Math.max(0,Math.min(1,(t-f.time)/(next.time-f.time))):0;
   for(const [i,p] of players.entries()){
     const n=nextById.get(p.id);const x=p.x+(n&&p.hp>0&&n.hp>0?(n.x-p.x)*alpha:0),y=p.y+(n&&p.hp>0&&n.hp>0?(n.y-p.y)*alpha:0);
     const el=document.createElement('div');el.className='player '+(p.side==='CT'?'ct':'t')+(p.hp<=0?' dead':'');
@@ -98,6 +98,7 @@ function draw(){
   for(const e of past){const line=document.createElement('div');line.className='event '+e.type;const tm=document.createElement('time');tm.textContent=fmt(e.time);const txt=document.createElement('span');txt.className='eventtext';txt.textContent=e.text;line.append(tm,txt);feed.appendChild(line)}
   $('winner').textContent=ended?'Победитель: '+(replay.winner==='counter-terrorist'?'CT':'T')+'.':'';
 }
+function indexAtTime(time){let low=0,high=replay.frames.length-1;while(low<high){const mid=Math.ceil((low+high)/2);if(replay.frames[mid].time<=time)low=mid;else high=mid-1}return low}
 function loop(now){if(playing){t+=(now-last)/1000*Number($('speed').value);if(t>=duration){t=duration;playing=false;$('play').textContent='▶ СНАЧАЛА'}draw()}last=now;requestAnimationFrame(loop)}
 $('play').onclick=()=>{if(t>=duration)t=0;playing=!playing;$('play').textContent=playing?'Ⅱ ПАУЗА':'▶ ИГРАТЬ';draw()};
 $('back').onclick=()=>{t-=5;draw()};$('next').onclick=()=>{t+=5;draw()};$('seek').oninput=e=>{t=Number(e.target.value);draw()};window.onresize=draw;draw();requestAnimationFrame(loop);

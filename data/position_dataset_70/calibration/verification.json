@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "outer_folds": 5,
+  "inner_folds": 25,
+  "saved_lr_models_checked": 30,
+  "preprocessing_fit_partitions_verified": true,
+  "all_nested_demo_partitions_disjoint": true,
+  "all_oof_states_reconstructed": 22808,
+  "raw_base_predictor_unchanged_on_all_states": 29090,
+  "control_predictions_and_metrics_reconstructed": true,
+  "selection_train_only_reconstructed": true,
+  "preserved_source_files": 26,
+  "new_lr_fits": 0,
+  "sigmoid_refits_for_verification": 6,
+  "selected_for_use": true,
+  "limitations": [
+    "LR parameters were previously selected using the same outer OOF; nested calibration isolates mapper fitting, not historical hyperparameter selection.",
+    "Controls9/5 were repeatedly viewed previously; neither is a fresh independent test.",
+    "Calibration seeks better probabilities; no accuracy target or guaranteed improvement.",
+    "States within a round/match are dependent; bin counts are not independent trials."
+  ]
+}

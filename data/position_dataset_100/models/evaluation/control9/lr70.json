@@ -1,0 +1,138 @@
+{
+  "freeze_sha256": "1a69df9acbf1bf9656a1c6fe129d6a3371f20c97eec2f172ea244b26e18ef2e6",
+  "prediction_sha256": "9c5ce664f6283d63daff2a75f955af1db46eccb7743c3c65aa5562926d988759",
+  "metrics": {
+    "accuracy": 0.7416413373860182,
+    "brier": 0.16750914554541338,
+    "round_weighted_accuracy": 0.7570178676251039,
+    "round_weighted_brier": 0.15764361569751756,
+    "log_loss": 0.4973501620270482,
+    "roc_auc": 0.8420316257302407,
+    "confusion_matrix": [
+      [
+        1464,
+        727
+      ],
+      [
+        293,
+        1464
+      ]
+    ],
+    "class_order": [
+      "T",
+      "CT"
+    ],
+    "classification_report": {
+      "T": {
+        "precision": 0.8332384746727376,
+        "recall": 0.668188041989959,
+        "f1-score": 0.7416413373860182,
+        "support": 2191.0
+      },
+      "CT": {
+        "precision": 0.668188041989959,
+        "recall": 0.8332384746727376,
+        "f1-score": 0.7416413373860182,
+        "support": 1757.0
+      },
+      "accuracy": 0.7416413373860182,
+      "macro avg": {
+        "precision": 0.7507132583313483,
+        "recall": 0.7507132583313483,
+        "f1-score": 0.7416413373860182,
+        "support": 3948.0
+      },
+      "weighted avg": {
+        "precision": 0.7597851792766783,
+        "recall": 0.7416413373860182,
+        "f1-score": 0.7416413373860182,
+        "support": 3948.0
+      }
+    },
+    "states": 3948,
+    "demos": 9,
+    "rounds": 215,
+    "calibration_bins": [
+      {
+        "bin": 0,
+        "lower": 0.0,
+        "upper": 0.1,
+        "states": 578,
+        "mean_probability": 0.03909608954211262,
+        "observed_frequency": 0.039792387543252594
+      },
+      {
+        "bin": 1,
+        "lower": 0.1,
+        "upper": 0.2,
+        "states": 323,
+        "mean_probability": 0.146529358827198,
+        "observed_frequency": 0.11145510835913312
+      },
+      {
+        "bin": 2,
+        "lower": 0.2,
+        "upper": 0.3,
+        "states": 262,
+        "mean_probability": 0.2495557193169023,
+        "observed_frequency": 0.1717557251908397
+      },
+      {
+        "bin": 3,
+        "lower": 0.3,
+        "upper": 0.4,
+        "states": 277,
+        "mean_probability": 0.34644423200174174,
+        "observed_frequency": 0.27075812274368233
+      },
+      {
+        "bin": 4,
+        "lower": 0.4,
+        "upper": 0.5,
+        "states": 317,
+        "mean_probability": 0.4543098226703047,
+        "observed_frequency": 0.35962145110410093
+      },
+      {
+        "bin": 5,
+        "lower": 0.5,
+        "upper": 0.6,
+        "states": 501,
+        "mean_probability": 0.5506131190496204,
+        "observed_frequency": 0.49101796407185627
+      },
+      {
+        "bin": 6,
+        "lower": 0.6,
+        "upper": 0.7,
+        "states": 431,
+        "mean_probability": 0.6475654256230793,
+        "observed_frequency": 0.4965197215777262
+      },
+      {
+        "bin": 7,
+        "lower": 0.7,
+        "upper": 0.8,
+        "states": 300,
+        "mean_probability": 0.7517085876635123,
+        "observed_frequency": 0.6166666666666667
+      },
+      {
+        "bin": 8,
+        "lower": 0.8,
+        "upper": 0.9,
+        "states": 325,
+        "mean_probability": 0.8515421309826566,
+        "observed_frequency": 0.7538461538461538
+      },
+      {
+        "bin": 9,
+        "lower": 0.9,
+        "upper": 1.0,
+        "states": 634,
+        "mean_probability": 0.9616473583623941,
+        "observed_frequency": 0.9053627760252366
+      }
+    ]
+  }
+}

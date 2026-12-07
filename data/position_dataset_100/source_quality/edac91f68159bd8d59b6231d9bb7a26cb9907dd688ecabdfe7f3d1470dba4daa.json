@@ -1,0 +1,16 @@
+{
+  "slot": 21,
+  "filename": "2394225__falcons-vs-mouz-m1-mirage.dem",
+  "source_sha256": "edac91f68159bd8d59b6231d9bb7a26cb9907dd688ecabdfe7f3d1470dba4daa",
+  "status": "accepted",
+  "header": {
+    "build_num": 10772,
+    "map_name": "de_mirage",
+    "playback_ticks": 153307,
+    "playback_time": 2395.421875
+  },
+  "complete_round_count": 20,
+  "states": 351,
+  "rounds": 20,
+  "players": 3510
+}

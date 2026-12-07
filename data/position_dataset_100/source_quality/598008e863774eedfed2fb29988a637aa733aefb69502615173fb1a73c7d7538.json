@@ -1,0 +1,16 @@
+{
+  "slot": 19,
+  "filename": "2369938__spirit-vs-mouz-m2-mirage.dem",
+  "source_sha256": "598008e863774eedfed2fb29988a637aa733aefb69502615173fb1a73c7d7538",
+  "status": "accepted",
+  "header": {
+    "build_num": 9961,
+    "map_name": "de_mirage",
+    "playback_ticks": 225392,
+    "playback_time": 3521.75
+  },
+  "complete_round_count": 24,
+  "states": 268,
+  "rounds": 16,
+  "players": 2680
+}

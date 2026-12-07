@@ -1,0 +1,66 @@
+{
+  "passed": true,
+  "scope": "Bundled training/demo matches only; no fresh-control inference.",
+  "model_revision": [
+    "1a69df9acbf1bf9656a1c6fe129d6a3371f20c97eec2f172ea244b26e18ef2e6",
+    "1c3ba49b0caae9a77be034d0a1217633a27154359a63c0ebbe6e23a04d34c2d7",
+    "f9f21a8b9825118a793efa106a7d81841083bfc9763820f05a27f146b4e17b87",
+    "494a64ecb05984636b4431f3e0023927ef1f767d5398ffa32133171a431a6bac"
+  ],
+  "checks": [
+    {
+      "sample": "data/sample_replay",
+      "model": "lr100",
+      "rounds": 1,
+      "episodes": 1,
+      "bounded_probabilities": true,
+      "outcome_freeze": true,
+      "offline_radar_embedded": true
+    },
+    {
+      "sample": "data/sample_replay",
+      "model": "hgb100",
+      "rounds": 1,
+      "episodes": 1,
+      "bounded_probabilities": true,
+      "outcome_freeze": true,
+      "offline_radar_embedded": true
+    },
+    {
+      "sample": "data/sample_replay",
+      "model": "mlp100",
+      "rounds": 1,
+      "episodes": 1,
+      "bounded_probabilities": true,
+      "outcome_freeze": true,
+      "offline_radar_embedded": true
+    },
+    {
+      "sample": "data/sample_full_match",
+      "model": "lr100",
+      "rounds": 20,
+      "episodes": 5,
+      "bounded_probabilities": true,
+      "outcome_freeze": true,
+      "offline_radar_embedded": true
+    },
+    {
+      "sample": "data/sample_full_match",
+      "model": "hgb100",
+      "rounds": 20,
+      "episodes": 5,
+      "bounded_probabilities": true,
+      "outcome_freeze": true,
+      "offline_radar_embedded": true
+    },
+    {
+      "sample": "data/sample_full_match",
+      "model": "mlp100",
+      "rounds": 20,
+      "episodes": 5,
+      "bounded_probabilities": true,
+      "outcome_freeze": true,
+      "offline_radar_embedded": true
+    }
+  ]
+}

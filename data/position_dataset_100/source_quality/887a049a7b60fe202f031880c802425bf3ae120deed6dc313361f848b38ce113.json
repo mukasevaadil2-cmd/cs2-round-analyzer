@@ -1,0 +1,16 @@
+{
+  "slot": 23,
+  "filename": "2394138__furia-vs-spirit-m3-mirage.dem",
+  "source_sha256": "887a049a7b60fe202f031880c802425bf3ae120deed6dc313361f848b38ce113",
+  "status": "accepted",
+  "header": {
+    "build_num": 10772,
+    "map_name": "de_mirage",
+    "playback_ticks": 186984,
+    "playback_time": 2921.625
+  },
+  "complete_round_count": 24,
+  "states": 419,
+  "rounds": 24,
+  "players": 4190
+}

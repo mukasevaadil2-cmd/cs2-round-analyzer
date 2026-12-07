@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "original_plan_sha256": "9792fd63c1e417cfa8e644e3406259a1071ce1562406060eaad4674b14aaacee",
+  "policy": "Technical rejection only: wrong map, no complete non-knife rounds with observed outcome boundaries, parser error, or no complete ten-player position frames. Never reject based on labels, predictions, class balance or model metrics.",
+  "ordering": "Process each download wave; apply its rejections in original slot order. Replace each rejected source with the first unused source_candidates entry, frozen in stars-desc/match-ID-desc/path-asc order. Replacement retains original slot split and cohort. Freeze revised manifest before decoding replacement.",
+  "retention": "Archive every previous manifest and technical reason/header/source SHA. Preserve old files and models. Fresh holdout remains sealed.",
+  "candidate_sha256": "2f8cb26e9e1894203633e1cbfdab88e32338bf12fac23ae79bd56d8ab9161083"
+}

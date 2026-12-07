@@ -1,0 +1,16 @@
+{
+  "slot": 25,
+  "filename": "2393245__spirit-vs-vitality-m1-mirage.dem",
+  "source_sha256": "8078db247589264b6b987eaade4d260fd50f8eda19b92749c329799e9b4005df",
+  "status": "accepted",
+  "header": {
+    "build_num": 10752,
+    "map_name": "de_mirage",
+    "playback_ticks": 238244,
+    "playback_time": 3722.5625
+  },
+  "complete_round_count": 29,
+  "states": 527,
+  "rounds": 29,
+  "players": 5270
+}

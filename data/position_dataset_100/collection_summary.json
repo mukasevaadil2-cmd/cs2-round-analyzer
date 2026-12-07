@@ -1,0 +1,111 @@
+{
+  "status": "collected_validated",
+  "validated_at_utc": "2026-12-07T20:48:27.481618+00:00",
+  "source_selection_audit": {
+    "original_source_manifest_sha256": "9792fd63c1e417cfa8e644e3406259a1071ce1562406060eaad4674b14aaacee",
+    "final_source_manifest_sha256": "ddedd6dd5c14531a053890d41a63fdb1d15218c01d79103420c3d7782fb04308",
+    "replacement_policy_sha256": "d65ff19b25c6c2d4e6d414f42a9239970589203531c765415d0c7e9eb33052e4",
+    "technical_replacements": 1,
+    "preassigned_roles_and_candidate_order_preserved": true
+  },
+  "previous_dataset_demos": 70,
+  "total": {
+    "demos": 100,
+    "rounds": 2281,
+    "states": 41372
+  },
+  "new": {
+    "demos": 30,
+    "rounds": 668,
+    "states": 12282
+  },
+  "player_rows": 413720,
+  "by_split": {
+    "holdout": {
+      "demos": 15,
+      "rounds": 345,
+      "states": 6319
+    },
+    "test": {
+      "demos": 9,
+      "rounds": 215,
+      "states": 3948
+    },
+    "train": {
+      "demos": 76,
+      "rounds": 1721,
+      "states": 31105
+    }
+  },
+  "by_cohort": {
+    "expansion_100_train": {
+      "demos": 20,
+      "rounds": 453,
+      "states": 8297
+    },
+    "expansion_50_train": {
+      "demos": 18,
+      "rounds": 376,
+      "states": 6725
+    },
+    "expansion_70_train": {
+      "demos": 15,
+      "rounds": 364,
+      "states": 6484
+    },
+    "expansion_train": {
+      "demos": 18,
+      "rounds": 408,
+      "states": 7411
+    },
+    "fresh_holdout_100": {
+      "demos": 10,
+      "rounds": 215,
+      "states": 3985
+    },
+    "fresh_holdout_70": {
+      "demos": 5,
+      "rounds": 130,
+      "states": 2334
+    },
+    "legacy_pilot": {
+      "demos": 8,
+      "rounds": 198,
+      "states": 3602
+    },
+    "new_holdout": {
+      "demos": 6,
+      "rounds": 137,
+      "states": 2534
+    }
+  },
+  "training_performed": false,
+  "previous_test_demos_unchanged": true,
+  "new_download_bytes": 15298754463,
+  "source_revision": "94405b3cb7107293555141bce9b02a3f7b988809",
+  "sampling": {
+    "requested_snapshots": 41496,
+    "complete_snapshots": 41372,
+    "missing_snapshots": 10,
+    "invalid_snapshots": 114
+  },
+  "validation_checks_passed": 385,
+  "policy": "Only manifest new SHA allowlist decoded; base70 exact rows copied; fresh holdout not training data",
+  "equipment_complete": true,
+  "events_complete": true,
+  "events": 175758,
+  "features": {
+    "base_equipment": 49,
+    "position_equipment": 74,
+    "tactical": 136
+  },
+  "validation_checks_by_stage": {
+    "positions": 221,
+    "equipment": 50,
+    "complete_stage": 114
+  },
+  "tactical_complete": true,
+  "tactical_states_sha256": "efcce236dd618b010b8ca27601752d6e7bdbd30da59259f79be07d735e4ccf79",
+  "fresh_holdout_demos": 10,
+  "fresh_holdout_evaluated": false
+}

@@ -1,0 +1,16 @@
+{
+  "slot": 1,
+  "filename": "2393228__natus-vincere-vs-furia-m1-mirage.dem",
+  "source_sha256": "1bfb43118089c78331bd7b517e849fe12941a0ce9f1619b34b7b1c91c47dfa6d",
+  "status": "accepted",
+  "header": {
+    "build_num": 10752,
+    "map_name": "de_mirage",
+    "playback_ticks": 132235,
+    "playback_time": 2066.171875
+  },
+  "complete_round_count": 16,
+  "states": 274,
+  "rounds": 16,
+  "players": 2740
+}

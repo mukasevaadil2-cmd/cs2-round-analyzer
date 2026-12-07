@@ -145,9 +145,9 @@ def reserved_holdout_source(root, source_demo, source_sha256=None):
                for item in items)
 
 
-def replay_requests(root, index, replays, stage=50):
+def replay_requests(root, index, replays, stage=50, metadata=None):
     """Recover exact ticks; no asof/nearest equipment lookup is permitted."""
-    meta = equipment_source_metadata(root, index.get("source_demo"), index.get("source_sha256"), stage)
+    meta = metadata or equipment_source_metadata(root, index.get("source_demo"), index.get("source_sha256"), stage)
     rate = float(meta["tick_rate"])
     if not np.isfinite(rate) or rate <= 0:
         raise EventReplayUnavailable("Некорректный tick rate записи.")
@@ -182,6 +182,21 @@ def equipment_sidecar(root, index, replays, replay_dir=None, stage=50):
     from equipment_features import SCHEMA_VERSION
 
     root = Path(root)
+    if index.get("import_schema_version") is not None:
+        from demo_import import local_import_metadata
+        try:
+            meta = local_import_metadata(replay_dir, index)
+        except (ValueError, TypeError, OSError) as error:
+            raise EventReplayUnavailable(str(error)) from error
+        meta, requests = replay_requests(root, index, replays, stage, metadata=meta)
+        signature = hashlib.sha256(requests[["round", "tick"]].to_numpy(dtype="int64").tobytes()).hexdigest()
+        table = pd.read_parquet(Path(replay_dir) / "equipment.parquet")
+        counts = table.groupby("tick").steamid.agg(["size", "nunique"])
+        if (meta.get("equipment_schema_version") != SCHEMA_VERSION or meta.get("requests_sha256") != signature
+                or len(table) != len(requests) * 10 or len(counts) != len(requests)
+                or not counts.eq(10).all().all() or set(counts.index) != set(requests.tick)):
+            raise EventReplayUnavailable("Точные кадры импортированной демки не совпали со снаряжением")
+        return meta, requests, table
     meta, requests = replay_requests(root, index, replays, stage)
     signature = hashlib.sha256(requests[["round", "tick"]].to_numpy(dtype="int64").tobytes()).hexdigest()
     portable = replay_dir is not None and Path(replay_dir).resolve() == (root / "data/sample_replay").resolve()
@@ -235,21 +250,30 @@ def equipment_sidecar(root, index, replays, replay_dir=None, stage=50):
     return meta, requests, table
 
 
-def predict_equipment_match(root, index, replays, key, replay_dir=None, predictor=None):
+def predict_equipment_match(root, index, replays, key, replay_dir=None, predictor=None,
+                            probability_mapper=None, metrics_override=None, *,
+                            state_predictor=None, tactical_report_override=None, dataset_stage=None):
     from equipment_features import PLAYER_EQUIPMENT_FIELDS, equipment_frame_features
 
     root = Path(root)
     stage, kind = equipment_stage(key), equipment_kind(key)
+    if dataset_stage is not None:
+        stage = int(dataset_stage)
+    if state_predictor is not None and metrics_override is None:
+        raise EventReplayUnavailable("Для внешней сохранённой модели нужны её проверенные метрики.")
     dataset = equipment_dataset_folder(root, stage)
     meta, requests, equipment = equipment_sidecar(root, index, replays, replay_dir, stage)
-    events = pd.read_parquet(dataset / "events/events.parquet",
+    event_path = (Path(replay_dir) / "events.parquet" if index.get("import_schema_version") is not None
+                  else dataset / "events/events.parquet")
+    events = pd.read_parquet(event_path,
                              filters=[("demo_sha256", "==", meta["sha256"])])
     tactical_zones = None
     if key in TACTICAL_KEYS:
         from tactical_features import load_zones, tactical_frame_analysis
         directory = equipment_model_path(root, key).parent
         report_file = directory / ("position_model_metrics.json" if kind == EQUIPMENT_POSITION else "metrics.json")
-        tactical_report = json.loads(report_file.read_text(encoding="utf-8"))
+        tactical_report = (dict(tactical_report_override) if tactical_report_override is not None else
+                           json.loads(report_file.read_text(encoding="utf-8")))
         if tactical_report.get("zones_sha256") != _sha(root / "mirage_zones.json"):
             raise EventReplayUnavailable("Разметка зон не совпала с зафиксированной тактической моделью.")
         try:
@@ -295,7 +319,12 @@ def predict_equipment_match(root, index, replays, key, replay_dir=None, predicto
         lengths.append((int(number), len(active)))
     states = pd.DataFrame(rows)
     model_dir = equipment_model_path(root, key).parent
-    if kind in (EQUIPMENT_GRU, EQUIPMENT_MLP):
+    if state_predictor is not None:
+        # Release adapters supply a verified saved predictor; feature construction
+        # and final rounding remain identical to the original tactical replay.
+        probability = state_predictor(states)
+        metrics = dict(metrics_override)
+    elif kind in (EQUIPMENT_GRU, EQUIPMENT_MLP):
         if predictor is None:
             if kind == EQUIPMENT_GRU:
                 from event_gru_predictor import EventGRUPredictor
@@ -328,8 +357,15 @@ def predict_equipment_match(root, index, replays, key, replay_dir=None, predicto
         else:
             metrics = bundle["metrics"]
     probability = np.asarray(probability, dtype=float)
-    if len(probability) != len(states) or not np.isfinite(probability).all() or not ((probability >= 0) & (probability <= 1)).all():
+    if probability.ndim != 1 or len(probability) != len(states) or not np.isfinite(probability).all() or not ((probability >= 0) & (probability <= 1)).all():
         raise EventReplayUnavailable("Модель вернула некорректные вероятности.")
+    if probability_mapper is not None:
+        probability = np.asarray(probability_mapper.transform(probability), dtype=float)
+        if (probability.ndim != 1 or len(probability) != len(states)
+                or not np.isfinite(probability).all() or not ((probability >= 0) & (probability <= 1)).all()):
+            raise EventReplayUnavailable("Калибратор вернул некорректные вероятности.")
+    if metrics_override is not None:
+        metrics = dict(metrics_override)
     cursor = 0
     for number, count in lengths:
         _apply_probabilities(replays[number], probability[cursor:cursor + count])

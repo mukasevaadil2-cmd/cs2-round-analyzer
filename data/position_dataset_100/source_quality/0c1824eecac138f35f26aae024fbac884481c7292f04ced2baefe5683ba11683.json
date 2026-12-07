@@ -1,0 +1,16 @@
+{
+  "slot": 18,
+  "filename": "2372740__vitality-vs-g2-m3-mirage.dem",
+  "source_sha256": "0c1824eecac138f35f26aae024fbac884481c7292f04ced2baefe5683ba11683",
+  "status": "accepted",
+  "header": {
+    "build_num": 10072,
+    "map_name": "de_mirage",
+    "playback_ticks": 172076,
+    "playback_time": 2688.6875
+  },
+  "complete_round_count": 18,
+  "states": 309,
+  "rounds": 18,
+  "players": 3090
+}

@@ -1,0 +1,16 @@
+{
+  "slot": 20,
+  "filename": "2367244__natus-vincere-vs-mouz-m1-mirage.dem",
+  "source_sha256": "30380cba6f7d9a9905e92d52c20372181caa82b84dae9ee1e8804a8992cd823b",
+  "status": "accepted",
+  "header": {
+    "build_num": 9842,
+    "map_name": "de_mirage",
+    "playback_ticks": 225576,
+    "playback_time": 3524.625
+  },
+  "complete_round_count": 29,
+  "states": 480,
+  "rounds": 29,
+  "players": 4800
+}

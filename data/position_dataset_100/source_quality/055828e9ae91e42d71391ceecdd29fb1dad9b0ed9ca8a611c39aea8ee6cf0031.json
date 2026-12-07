@@ -1,0 +1,16 @@
+{
+  "slot": 13,
+  "filename": "2382619__vitality-vs-the-mongolz-m1-mirage.dem",
+  "source_sha256": "055828e9ae91e42d71391ceecdd29fb1dad9b0ed9ca8a611c39aea8ee6cf0031",
+  "status": "accepted",
+  "header": {
+    "build_num": 10329,
+    "map_name": "de_mirage",
+    "playback_ticks": 162235,
+    "playback_time": 2534.921875
+  },
+  "complete_round_count": 18,
+  "states": 290,
+  "rounds": 18,
+  "players": 2900
+}

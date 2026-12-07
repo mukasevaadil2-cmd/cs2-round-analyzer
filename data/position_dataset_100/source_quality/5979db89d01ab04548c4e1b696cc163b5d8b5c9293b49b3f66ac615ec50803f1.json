@@ -1,0 +1,16 @@
+{
+  "slot": 14,
+  "filename": "2380134__mouz-vs-vitality-m2-mirage.dem",
+  "source_sha256": "5979db89d01ab04548c4e1b696cc163b5d8b5c9293b49b3f66ac615ec50803f1",
+  "status": "accepted",
+  "header": {
+    "build_num": 10329,
+    "map_name": "de_mirage",
+    "playback_ticks": 230715,
+    "playback_time": 3604.921875
+  },
+  "complete_round_count": 24,
+  "states": 495,
+  "rounds": 24,
+  "players": 4950
+}

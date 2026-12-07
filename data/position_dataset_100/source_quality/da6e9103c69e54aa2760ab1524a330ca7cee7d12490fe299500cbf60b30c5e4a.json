@@ -1,0 +1,16 @@
+{
+  "slot": 8,
+  "filename": "2393244__falcons-vs-furia-m2-mirage.dem",
+  "source_sha256": "da6e9103c69e54aa2760ab1524a330ca7cee7d12490fe299500cbf60b30c5e4a",
+  "status": "accepted",
+  "header": {
+    "build_num": 10752,
+    "map_name": "de_mirage",
+    "playback_ticks": 204866,
+    "playback_time": 3201.03125
+  },
+  "complete_round_count": 24,
+  "states": 442,
+  "rounds": 24,
+  "players": 4420
+}

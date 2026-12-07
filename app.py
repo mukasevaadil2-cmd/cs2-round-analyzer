@@ -1,6 +1,7 @@
 """Повтор матчей и компактное сравнение сохранённых моделей CS2."""
 
 import base64
+from collections import Counter
 import json
 from pathlib import Path
 
@@ -29,9 +30,19 @@ from tuning_view import render_tuned_parameters
 from compact_analysis_view import read_hgb_report, render_compact_analysis
 from defense_view import (REPLAY_LABELS, DEFENSE_MODELS, read_defense_results,
                           render_defense_analysis, render_about)
+from demo_import import imported_package_ready, reserved_import_source
+from demo_import_view import render_demo_import
+from match_review import build_match_review
+from match_review_view import render_match_review
+from calibration_view import (calibration_revision, read_calibration, replay_calibration,
+                              render_calibration_analysis)
+from models_100_replay import (MODEL_KEYS as MODELS100_KEYS, available_models100,
+                               predict100, load_registry100)
+from models_100_view import render_models100_analysis, render_models100_about
 
 
 folder = Path(__file__).resolve().parent
+models100 = available_models100(folder)
 st.set_page_config(page_title="CS2 Round Analyzer", page_icon="🎯", layout="wide")
 st.markdown("""
 <style>
@@ -46,38 +57,45 @@ st.markdown("""
 
 replay_root = folder / "data" / "local_replays"
 sample_root = folder / "data" / "sample_replay"
+full_sample_root = folder / "data" / "sample_full_match"
 replay_sources = []
-for source in [sample_root, replay_root, *sorted(replay_root.glob("*/"))]:
+for source in [sample_root, full_sample_root, replay_root, *sorted(replay_root.glob("*/"))]:
     if (source / "radar.png").exists() and ((source / "index.json").exists()
                                            or (source / "replay.json").exists()):
         if source == sample_root:
             label = "Демонстрационный раунд · Aurora — Spirit"
+        elif source == full_sample_root:
+            label = "Готовый полный матч · MOUZ — FaZe · 20 раундов"
         elif source == replay_root:
             label = "Исходная локальная демка"
         else:
             label = source.name
         index_path = source / "index.json"
         source_index = json.loads(index_path.read_text(encoding="utf-8")) if index_path.exists() else {}
-        if reserved_holdout_source(folder, source_index.get("source_demo"), source_index.get("source_sha256")):
+        if (reserved_holdout_source(folder, source_index.get("source_demo"), source_index.get("source_sha256"))
+                or reserved_import_source(folder, source_index.get('source_demo'), source_index.get('source_sha256'))):
             continue
-        if source not in (sample_root, replay_root) and index_path.exists():
+        if source not in (sample_root, full_sample_root, replay_root) and index_path.exists():
             label = source_index.get("source_demo", label)
         replay_sources.append((label, source))
 
 
 @st.cache_data(show_spinner="Считаем прогнозы по раундам...")
-def load_match(replay_dir, index_updated, model_updated, model_file, event_revision=()):
+def load_match(replay_dir, index_updated, model_updated, model_file, event_revision=(),
+               calibrated=False, mapper_revision=()):
     replay_folder = Path(replay_dir)
     index_file = replay_folder / "index.json"
     index = json.loads(index_file.read_text(encoding="utf-8"))
-    bundle = None if model_file == GRU_MODEL_KEY or model_file in EQUIPMENT_KEYS else joblib.load(folder / model_file)
+    bundle = None if model_file == GRU_MODEL_KEY or model_file in EQUIPMENT_KEYS or model_file in MODELS100_KEYS else joblib.load(folder / model_file)
     replays = {}
     for item in index["rounds"]:
         replay = json.loads((replay_folder / item["file"]).read_text(encoding="utf-8"))
         replays[item["round"]] = replay if bundle is None else predict_replay(replay, bundle)
         if bundle is not None:
             replays[item["round"]]["model_metrics"] = bundle["metrics"]
-    if model_file == GRU_MODEL_KEY:
+    if model_file in MODELS100_KEYS:
+        replays = predict100(folder, index, replays, model_file, replay_dir=replay_folder, calibrated=calibrated)
+    elif model_file == GRU_MODEL_KEY:
         replays = predict_event_match(folder, index, replays,
                                      load_event_predictor(str(artifact_folder(folder)), event_revision))
         metrics = replay_model_metrics(read_gru_report(folder))
@@ -88,8 +106,12 @@ def load_match(replay_dir, index_updated, model_updated, model_file, event_revis
                      if equipment_kind(model_file) == EQUIPMENT_GRU else
                      load_state_predictor(str(equipment_model_path(folder, model_file).parent), event_revision)
                      if equipment_kind(model_file) == EQUIPMENT_MLP else None)
+        mapper, metrics_override = replay_calibration(folder) if calibrated else (None, None)
+        if calibrated and model_file != TUNED_POSITION_70:
+            raise ValueError('Эта калибровка относится только к выбранной LR на 70 демо.')
         replays = predict_equipment_match(folder, index, replays, model_file,
-                                         replay_dir=replay_folder, predictor=predictor)
+                                         replay_dir=replay_folder, predictor=predictor,
+                                         probability_mapper=mapper, metrics_override=metrics_override)
     return index, replays
 
 
@@ -113,16 +135,46 @@ def read_regularized_model_report(root):
 
 st.title("CS2 Round Analyzer")
 st.caption("Вероятность победы и ключевые моменты записанного раунда")
-view = st.segmented_control("Раздел", ["Повтор матча", "Анализ модели", "О проекте"], default="Повтор матча")
+if 'navigate_to' in st.session_state:
+    st.session_state['main_view'] = st.session_state.pop('navigate_to')
+view = st.segmented_control("Раздел", ["Повтор матча", "Разбор матча", "Загрузить демку", "Анализ модели", "О проекте"],
+                            default="Повтор матча", key='main_view')
+if view == 'Загрузить демку':
+    render_demo_import(folder)
+    st.stop()
 if view == "О проекте":
-    render_about(folder)
+    if models100:
+        render_models100_about(folder)
+    else:
+        render_about(folder)
     st.stop()
 
 if replay_sources:
-    if view == "Повтор матча":
-        labels = [label for label, _ in replay_sources]
-        selected_match = st.selectbox("Матч для повтора", labels, index=0)
-        replay_folder = replay_sources[labels.index(selected_match)][1]
+    if view in {"Повтор матча", "Разбор матча"}:
+        # File names are display labels; two different imports can share one.
+        source_ids = [str(source.resolve()) for _, source in replay_sources]
+        label_counts = Counter(label for label, _ in replay_sources)
+        label_numbers = Counter()
+        display_labels = {}
+        for (label, _), source_id in zip(replay_sources, source_ids):
+            label_numbers[label] += 1
+            display_labels[source_id] = (f"{label} · запись {label_numbers[label]}"
+                                         if label_counts[label] > 1 else label)
+        requested_source = st.session_state.pop('open_imported_match', None)
+        requested_id = str(Path(requested_source).resolve()) if requested_source else None
+        if requested_id in source_ids:
+            st.session_state['replay_match_choice'] = requested_id
+        elif st.session_state.get('replay_match_choice') not in source_ids:
+            # Migrate pre-update sessions only when the old label is unambiguous.
+            old_label = st.session_state.get('replay_match_choice')
+            matches = [source_id for (label, _), source_id in zip(replay_sources, source_ids)
+                       if label == old_label]
+            st.session_state['replay_match_choice'] = matches[0] if len(matches) == 1 else source_ids[0]
+        selected_match = st.selectbox("Матч для повтора", source_ids, format_func=display_labels.get,
+                                      index=0, key='replay_match_choice')
+        replay_folder = Path(selected_match)
+        if replay_folder == full_sample_root:
+            st.caption("Готовый пример полного разбора. Этот матч входил в обучение; качество моделей оценивается на отдельных матчах в разделе «Анализ модели».")
         index_file = replay_folder / "index.json"
         choices = {"Исходная модель · 271 демка": "replay_model.joblib"}
         if (folder / "position_model.joblib").exists() and (
@@ -137,7 +189,8 @@ if replay_sources:
             try:
                 source_metadata(folder, replay_index.get("source_demo"), replay_index.get("source_sha256"))
             except EventReplayUnavailable:
-                st.caption("GRU пока доступна для повторов с полным журналом событий из набора 50 демок.")
+                if st.session_state.get('replay_archive_models'):
+                    st.caption("Архивная GRU доступна для повторов с журналом событий из набора 50 демок.")
             else:
                 gru_report = read_gru_report(folder)
                 if gru_report is not None:
@@ -177,23 +230,51 @@ if replay_sources:
         if index_file.exists() and equipment_choices:
             replay_index = json.loads(index_file.read_text(encoding="utf-8"))
             for label, key in equipment_choices:
+                if key in REPLAY_LABELS.values() and imported_package_ready(replay_folder, replay_index):
+                    choices[label] = key
+                    continue
                 try:
                     equipment_source_metadata(folder, replay_index.get("source_demo"), replay_index.get("source_sha256"), equipment_stage(key))
                 except EventReplayUnavailable:
                     continue
                 else:
                     choices[label] = key
+        available100 = {}
+        if models100 and index_file.exists():
+            replay_index = json.loads(index_file.read_text(encoding="utf-8"))
+            compatible = imported_package_ready(replay_folder, replay_index)
+            if not compatible:
+                try:
+                    equipment_source_metadata(folder, replay_index.get('source_demo'), replay_index.get('source_sha256'), 100)
+                    compatible = True
+                except EventReplayUnavailable:
+                    pass
+            if compatible:
+                ordered100 = sorted(models100, key=lambda key: not models100[key]['default'])
+                available100 = {models100[key]['label']: key for key in ordered100}
+                choices.update(available100)
         with st.expander("Архив моделей повтора", expanded=False):
             show_archive_models = st.checkbox("Показать все сохранённые модели", key="replay_archive_models")
-            st.caption("Основной показ использует три модели на 70 демо. Предыдущие варианты сохранены для воспроизводимости.")
+            st.caption(f"Основной показ использует три модели на {100 if models100 else 70} демо. Предыдущие варианты сохранены для сравнения.")
         if not show_archive_models:
             available_keys = set(choices.values())
-            choices = {label: key for label, key in REPLAY_LABELS.items() if key in available_keys}
+            choices = available100 or {label: key for label, key in REPLAY_LABELS.items() if key in available_keys}
             if not choices:
                 st.info("Для этого повтора пока нет данных основных моделей. Выберите демонстрационный раунд Aurora — Spirit или откройте архив моделей.")
                 st.stop()
+        if st.session_state.get('defense_replay_model') not in choices:
+            st.session_state['defense_replay_model'] = next(iter(choices))
         choice = st.selectbox("Прогноз раунда", list(choices), key="defense_replay_model")
         model_file = choices[choice]
+        calibrated = False
+        if model_file in MODELS100_KEYS and models100[model_file]['calibrated_available']:
+            calibrated = st.checkbox('Калибровка вероятностей LR', value=False, key='use_lr100_calibration',
+                help='Поправка к процентам выбрана по проверке внутри 76 обучающих матчей.')
+        elif model_file == TUNED_POSITION_70 and calibration_revision(folder):
+            calibrated = st.checkbox('Калибровка вероятностей LR', value=False, key='use_lr_calibration',
+                help='Сохранённая поправка к процентам, настроенная только на обучающих матчах. '
+                     'Улучшение небольшое; этот режим не гарантирует правильный исход.')
+        prediction_label = choice + (' · с калибровкой' if calibrated else '')
         if model_file == "position_model.joblib":
             pilot_metrics = json.loads((folder / "position_model_metrics.json").read_text(encoding="utf-8"))
             with_positions = pilot_metrics["models"]["С позициями"]["accuracy"]
@@ -239,32 +320,67 @@ if replay_sources:
                     st.caption("Этот вариант сохранён для сравнения; по OOF прежний HGB остался лучшим.")
             if model_file in TUNED_KEYS or model_file in HGB_KEYS:
                 render_tuned_parameters(report)
-        if not show_archive_models:
+        if model_file in MODELS100_KEYS:
+            score = models100[model_file]['metrics']
+            if calibrated:
+                score = load_registry100(folder)['_release']['comparison']['cohorts']['control9']['lr100_calibrated']
+                accuracy = score['accuracy']
+            else:
+                accuracy = score['test_accuracy']
+            st.caption(f"{prediction_label}: {accuracy:.2%} на 9 прежних контрольных демо. "
+                       "В обучении 76 матчей; сравнение на 10 новых контрольных — в разделе «Анализ модели».")
+        elif not show_archive_models:
             selected_definition = next(item for item in DEFENSE_MODELS if item['replay_key'] == model_file)
             score = read_defense_results(folder)['monitoring9_models'][selected_definition['id']]
-            st.caption(f"{choice}: {score['accuracy']:.2%} на 9 контрольных демо. "
+            if calibrated:
+                score = read_calibration(folder)['control9']['calibrated']
+            st.caption(f"{prediction_label}: {score['accuracy']:.2%} на 9 контрольных демо. "
                        "Прогноз использует только состояние до выбранного момента; это оценка вероятности, а не гарантия.")
         if index_file.exists():
-            revision = (equipment_revision(folder, model_file) if model_file in EQUIPMENT_KEYS else
+            revision = (models100[model_file]['revision'] if model_file in MODELS100_KEYS else
+                        equipment_revision(folder, model_file) if model_file in EQUIPMENT_KEYS else
                         artifact_revision(folder) if model_file == GRU_MODEL_KEY else ())
-            model_path = (equipment_model_path(folder, model_file) if model_file in EQUIPMENT_KEYS else
+            model_path = (folder / models100[model_file]['artifacts'][0] if model_file in MODELS100_KEYS else
+                          equipment_model_path(folder, model_file) if model_file in EQUIPMENT_KEYS else
                           artifact_folder(folder) / "model.keras" if model_file == GRU_MODEL_KEY else folder / model_file)
             try:
                 index, replays = load_match(str(replay_folder), index_file.stat().st_mtime_ns,
-                                            model_path.stat().st_mtime_ns, model_file, revision)
+                                            model_path.stat().st_mtime_ns, model_file, revision,
+                                            calibrated, revision if model_file in MODELS100_KEYS else
+                                            calibration_revision(folder) if calibrated else ())
             except (EventReplayUnavailable, ImportError, RuntimeError, OSError) as error:
-                if model_file != GRU_MODEL_KEY and model_file not in EQUIPMENT_KEYS:
+                if model_file != GRU_MODEL_KEY and model_file not in EQUIPMENT_KEYS and model_file not in MODELS100_KEYS:
                     raise
-                if isinstance(error, ImportError) and equipment_kind(model_file) == EQUIPMENT_MLP:
+                if isinstance(error, ImportError) and (equipment_kind(model_file) == EQUIPMENT_MLP or model_file == 'mlp100'):
                     st.warning("Для MLP нужны нейросетевые библиотеки из requirements-neural.txt. "
                                "Сейчас можно выбрать логистическую регрессию или HGB; их прогнозы работают без TensorFlow.")
                 else:
                     st.error(f"Не удалось рассчитать выбранный прогноз: {error}")
                 st.stop()
             rounds = [item["round"] for item in index["rounds"]]
-            chosen = st.selectbox(f"Раунд демки · доступно {len(rounds)}", rounds,
-                                  index=rounds.index(index["default_round"]))
-            replay = replays[chosen]
+            if view == 'Разбор матча':
+                review = build_match_review(index, replays, prediction_label,
+                                            model_key=model_file + ('_calibrated' if calibrated else ''))
+                jump = render_match_review(review, key_prefix='match_review', radar_path=replay_folder / 'radar.png')
+                if jump:
+                    st.session_state['pending_episode_jump'] = {'source': str(replay_folder), **jump}
+                    st.session_state['navigate_to'] = 'Повтор матча'
+                    st.rerun()
+                st.stop()
+            jump = st.session_state.pop('pending_episode_jump', None)
+            if st.session_state.get('replay_round_source') != str(replay_folder):
+                st.session_state['replay_round'] = index['default_round']
+                st.session_state['replay_round_source'] = str(replay_folder)
+            if jump and jump['source'] == str(replay_folder) and jump['round'] in rounds:
+                st.session_state['replay_round'] = jump['round']
+            else:
+                jump = None
+            if st.session_state.get('replay_round') not in rounds:
+                st.session_state['replay_round'] = index['default_round']
+            chosen = st.selectbox(f"Раунд демки · доступно {len(rounds)}", rounds, key='replay_round')
+            replay = dict(replays[chosen])
+            if jump:
+                replay['initial_time'] = jump['time']
             with st.expander("Сводка всех раундов: стартовый прогноз и крупнейший сдвиг"):
                 st.dataframe(pd.DataFrame([{
                     "Раунд": number,
@@ -282,10 +398,16 @@ if replay_sources:
             replay_model = joblib.load(folder / model_file)
             replay = predict_replay(replay, replay_model)
             replay["model_metrics"] = replay_model["metrics"]
+            if view == 'Разбор матча':
+                index = {'source_demo': replay_folder.name, 'map': replay['map'],
+                         'rounds': [{'round': replay['round']}]}
+                review = build_match_review(index, {replay['round']: replay}, choice, model_key=model_file)
+                render_match_review(review, key_prefix='match_review', radar_path=replay_folder / 'radar.png')
+                st.stop()
         radar = base64.b64encode((replay_folder / "radar.png").read_bytes()).decode("ascii")
         payload = json.dumps(replay, ensure_ascii=False).replace("<", "\\u003c")
         html = (folder / "replay_ui.html").read_text(encoding="utf-8")
-        if model_file in TACTICAL_KEYS:
+        if model_file in TACTICAL_KEYS or model_file in MODELS100_KEYS:
             html = add_tactical_overlay(html)
         html = html.replace("__REPLAY_JSON__", payload).replace("__RADAR_BASE64__", radar)
         components.html(html, height=1050, scrolling=False)
@@ -293,4 +415,12 @@ if replay_sources:
 
 if view == "Повтор матча" and not replay_sources:
     st.info("Подготовленный повтор не найден. Проверьте папку data/sample_replay; результаты моделей доступны ниже.")
-render_defense_analysis(folder)
+if models100:
+    render_models100_analysis(folder)
+    with st.expander('Версия на 70 демо и предыдущие исследования', expanded=False):
+        render_defense_analysis(folder)
+        render_calibration_analysis(folder)
+else:
+    render_defense_analysis(folder)
+    with st.expander('Проверка вероятностей и калибровка LR', expanded=False):
+        render_calibration_analysis(folder)

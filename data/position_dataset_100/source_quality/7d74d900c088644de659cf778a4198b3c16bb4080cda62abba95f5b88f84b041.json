@@ -1,0 +1,16 @@
+{
+  "slot": 6,
+  "filename": "2367842__mouz-vs-faze-m1-mirage.dem",
+  "source_sha256": "7d74d900c088644de659cf778a4198b3c16bb4080cda62abba95f5b88f84b041",
+  "status": "accepted",
+  "header": {
+    "build_num": 9842,
+    "map_name": "de_mirage",
+    "playback_ticks": 244996,
+    "playback_time": 3828.0625
+  },
+  "complete_round_count": 24,
+  "states": 475,
+  "rounds": 24,
+  "players": 4750
+}

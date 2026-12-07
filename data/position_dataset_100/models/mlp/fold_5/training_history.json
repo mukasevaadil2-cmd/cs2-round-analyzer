@@ -1,0 +1,32 @@
+{
+  "epochs": [
+    {
+      "epoch": 1,
+      "weighted_training_loss_with_l2": 0.4939607861118501
+    },
+    {
+      "epoch": 2,
+      "weighted_training_loss_with_l2": 0.4360603692709585
+    },
+    {
+      "epoch": 3,
+      "weighted_training_loss_with_l2": 0.4240434878515624
+    },
+    {
+      "epoch": 4,
+      "weighted_training_loss_with_l2": 0.41415127471413865
+    }
+  ],
+  "fixed_epochs": 4,
+  "seed": 47,
+  "parameters": {
+    "widths": [
+      32
+    ],
+    "learning_rate": 0.001,
+    "dropout": 0.1,
+    "l2": 0.0001
+  },
+  "model_parameters": 4417,
+  "early_stopping": false
+}

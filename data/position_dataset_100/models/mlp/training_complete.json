@@ -1,0 +1,2229 @@
+{
+  "family": "mlp",
+  "algorithm": "MLP",
+  "parameters": {
+    "widths": [
+      32
+    ],
+    "learning_rate": 0.001,
+    "dropout": 0.1,
+    "l2": 0.0001
+  },
+  "train_demos": 76,
+  "test_demos": 9,
+  "dataset_demos": 100,
+  "features": [
+    "elapsed",
+    "bomb_planted",
+    "ct_alive",
+    "t_alive",
+    "ct_hp",
+    "t_hp",
+    "ct_equipment",
+    "t_equipment",
+    "ct_defuse_kits",
+    "ct_mean_x",
+    "ct_mean_y",
+    "ct_spread",
+    "t_mean_x",
+    "t_mean_y",
+    "t_spread",
+    "nearest_opponents",
+    "ct_zone_0",
+    "ct_zone_1",
+    "ct_zone_2",
+    "ct_zone_3",
+    "ct_zone_4",
+    "ct_zone_5",
+    "ct_zone_6",
+    "ct_zone_7",
+    "ct_zone_8",
+    "t_zone_0",
+    "t_zone_1",
+    "t_zone_2",
+    "t_zone_3",
+    "t_zone_4",
+    "t_zone_5",
+    "t_zone_6",
+    "t_zone_7",
+    "t_zone_8",
+    "ct_armor",
+    "ct_helmets",
+    "ct_armor_0_24",
+    "ct_armor_25_49",
+    "ct_armor_50_74",
+    "ct_armor_75_100",
+    "ct_rifles",
+    "ct_smgs",
+    "ct_awps",
+    "ct_other_snipers",
+    "ct_shotguns",
+    "ct_machineguns",
+    "ct_pistols",
+    "ct_tasers",
+    "ct_weapon_unknown",
+    "ct_fire_grenades",
+    "ct_smoke_grenades",
+    "ct_he_grenades",
+    "ct_flashbangs",
+    "ct_decoy_grenades",
+    "t_armor",
+    "t_helmets",
+    "t_armor_0_24",
+    "t_armor_25_49",
+    "t_armor_50_74",
+    "t_armor_75_100",
+    "t_rifles",
+    "t_smgs",
+    "t_awps",
+    "t_other_snipers",
+    "t_shotguns",
+    "t_machineguns",
+    "t_pistols",
+    "t_tasers",
+    "t_weapon_unknown",
+    "t_fire_grenades",
+    "t_smoke_grenades",
+    "t_he_grenades",
+    "t_flashbangs",
+    "t_decoy_grenades",
+    "ct_tactical_zone_a_site",
+    "ct_tactical_zone_b_site",
+    "ct_tactical_zone_mid",
+    "ct_tactical_zone_connector",
+    "ct_tactical_zone_window",
+    "ct_tactical_zone_short",
+    "ct_tactical_zone_market",
+    "ct_tactical_zone_palace",
+    "ct_tactical_zone_b_apps",
+    "ct_tactical_zone_t_spawn",
+    "ct_tactical_zone_ct_spawn",
+    "ct_tactical_zone_a_approach",
+    "ct_tactical_zone_other",
+    "t_tactical_zone_a_site",
+    "t_tactical_zone_b_site",
+    "t_tactical_zone_mid",
+    "t_tactical_zone_connector",
+    "t_tactical_zone_window",
+    "t_tactical_zone_short",
+    "t_tactical_zone_market",
+    "t_tactical_zone_palace",
+    "t_tactical_zone_b_apps",
+    "t_tactical_zone_t_spawn",
+    "t_tactical_zone_ct_spawn",
+    "t_tactical_zone_a_approach",
+    "t_tactical_zone_other",
+    "c4_inventory_known",
+    "c4_carried",
+    "c4_dropped_observed",
+    "c4_planted",
+    "c4_unknown",
+    "c4_conflict",
+    "c4_carrier_x",
+    "c4_carrier_y",
+    "c4_carrier_hp_fraction",
+    "c4_carrier_dist_a",
+    "c4_carrier_dist_b",
+    "c4_carrier_t_near_64",
+    "c4_carrier_t_near_128",
+    "c4_carrier_ct_near_64",
+    "c4_carrier_ct_near_128",
+    "c4_carrier_zone_a_site",
+    "c4_carrier_zone_b_site",
+    "c4_carrier_zone_mid",
+    "c4_carrier_zone_connector",
+    "c4_carrier_zone_window",
+    "c4_carrier_zone_short",
+    "c4_carrier_zone_market",
+    "c4_carrier_zone_palace",
+    "c4_carrier_zone_b_apps",
+    "c4_carrier_zone_t_spawn",
+    "c4_carrier_zone_ct_spawn",
+    "c4_carrier_zone_a_approach",
+    "c4_carrier_zone_other",
+    "c4_plant_position_known",
+    "c4_plant_x",
+    "c4_plant_y",
+    "c4_seconds_since_plant",
+    "c4_drop_position_known",
+    "c4_drop_last_x",
+    "c4_drop_last_y",
+    "c4_seconds_since_drop"
+  ],
+  "fixed_epochs": 4,
+  "validation": {
+    "accuracy": 0.7467288217328404,
+    "brier": 0.16067851740089792,
+    "round_weighted_accuracy": 0.7613280692253515,
+    "round_weighted_brier": 0.15180929345374988,
+    "log_loss": 0.4753202847102271,
+    "roc_auc": 0.8425915531466118,
+    "confusion_matrix": [
+      [
+        9285,
+        5010
+      ],
+      [
+        2868,
+        13942
+      ]
+    ],
+    "class_order": [
+      "T",
+      "CT"
+    ],
+    "classification_report": {
+      "T": {
+        "precision": 0.7640088866946433,
+        "recall": 0.6495278069254984,
+        "f1-score": 0.7021324863883848,
+        "support": 14295.0
+      },
+      "CT": {
+        "precision": 0.7356479527226678,
+        "recall": 0.8293872694824509,
+        "f1-score": 0.7797103070298081,
+        "support": 16810.0
+      },
+      "accuracy": 0.7467288217328404,
+      "macro avg": {
+        "precision": 0.7498284197086555,
+        "recall": 0.7394575382039746,
+        "f1-score": 0.7409213967090964,
+        "support": 31105.0
+      },
+      "weighted avg": {
+        "precision": 0.7486818556684769,
+        "recall": 0.7467288217328404,
+        "f1-score": 0.7440576805688165,
+        "support": 31105.0
+      }
+    },
+    "states": 31105,
+    "demos": 76,
+    "rounds": 1721,
+    "calibration_bins": [
+      {
+        "bin": 0,
+        "lower": 0.0,
+        "upper": 0.1,
+        "states": 5220,
+        "mean_probability": 0.026052821563871738,
+        "observed_frequency": 0.04348659003831418
+      },
+      {
+        "bin": 1,
+        "lower": 0.1,
+        "upper": 0.2,
+        "states": 1660,
+        "mean_probability": 0.1477419066949781,
+        "observed_frequency": 0.20602409638554217
+      },
+      {
+        "bin": 2,
+        "lower": 0.2,
+        "upper": 0.3,
+        "states": 1470,
+        "mean_probability": 0.24948385498758888,
+        "observed_frequency": 0.3197278911564626
+      },
+      {
+        "bin": 3,
+        "lower": 0.3,
+        "upper": 0.4,
+        "states": 1503,
+        "mean_probability": 0.35199448634843705,
+        "observed_frequency": 0.4151696606786427
+      },
+      {
+        "bin": 4,
+        "lower": 0.4,
+        "upper": 0.5,
+        "states": 2300,
+        "mean_probability": 0.45436276017323785,
+        "observed_frequency": 0.5239130434782608
+      },
+      {
+        "bin": 5,
+        "lower": 0.5,
+        "upper": 0.6,
+        "states": 3694,
+        "mean_probability": 0.5533075683266651,
+        "observed_frequency": 0.5452084461288577
+      },
+      {
+        "bin": 6,
+        "lower": 0.6,
+        "upper": 0.7,
+        "states": 3864,
+        "mean_probability": 0.6485729911837025,
+        "observed_frequency": 0.6071428571428571
+      },
+      {
+        "bin": 7,
+        "lower": 0.7,
+        "upper": 0.8,
+        "states": 2543,
+        "mean_probability": 0.749039553325569,
+        "observed_frequency": 0.6736138419189933
+      },
+      {
+        "bin": 8,
+        "lower": 0.8,
+        "upper": 0.9,
+        "states": 2536,
+        "mean_probability": 0.8512708515821947,
+        "observed_frequency": 0.7563091482649842
+      },
+      {
+        "bin": 9,
+        "lower": 0.9,
+        "upper": 1.0,
+        "states": 6315,
+        "mean_probability": 0.967742961281741,
+        "observed_frequency": 0.9423594615993666
+      }
+    ]
+  },
+  "training": {
+    "accuracy": 0.7844719498472914,
+    "brier": 0.14067442715168,
+    "round_weighted_accuracy": 0.7998721250412157,
+    "round_weighted_brier": 0.13221502541866278,
+    "log_loss": 0.42108139395713806,
+    "roc_auc": 0.8783408541735201,
+    "confusion_matrix": [
+      [
+        9680,
+        4615
+      ],
+      [
+        2089,
+        14721
+      ]
+    ],
+    "class_order": [
+      "T",
+      "CT"
+    ],
+    "classification_report": {
+      "T": {
+        "precision": 0.8224997875775342,
+        "recall": 0.677159846100035,
+        "f1-score": 0.7427869858809085,
+        "support": 14295.0
+      },
+      "CT": {
+        "precision": 0.7613260239966901,
+        "recall": 0.8757287328970851,
+        "f1-score": 0.8145299618215017,
+        "support": 16810.0
+      },
+      "accuracy": 0.7844719498472914,
+      "macro avg": {
+        "precision": 0.7919129057871122,
+        "recall": 0.77644428949856,
+        "f1-score": 0.7786584738512051,
+        "support": 31105.0
+      },
+      "weighted avg": {
+        "precision": 0.7894397983219809,
+        "recall": 0.7844719498472914,
+        "f1-score": 0.7815588690367152,
+        "support": 31105.0
+      }
+    },
+    "states": 31105,
+    "demos": 76,
+    "rounds": 1721,
+    "calibration_bins": [
+      {
+        "bin": 0,
+        "lower": 0.0,
+        "upper": 0.1,
+        "states": 4899,
+        "mean_probability": 0.027329191196909276,
+        "observed_frequency": 0.01653398652786283
+      },
+      {
+        "bin": 1,
+        "lower": 0.1,
+        "upper": 0.2,
+        "states": 1537,
+        "mean_probability": 0.14766918317637198,
+        "observed_frequency": 0.13337670787247885
+      },
+      {
+        "bin": 2,
+        "lower": 0.2,
+        "upper": 0.3,
+        "states": 1457,
+        "mean_probability": 0.24970604231812485,
+        "observed_frequency": 0.2182566918325326
+      },
+      {
+        "bin": 3,
+        "lower": 0.3,
+        "upper": 0.4,
+        "states": 1606,
+        "mean_probability": 0.3516844111131701,
+        "observed_frequency": 0.32814445828144456
+      },
+      {
+        "bin": 4,
+        "lower": 0.4,
+        "upper": 0.5,
+        "states": 2270,
+        "mean_probability": 0.4554488990275345,
+        "observed_frequency": 0.4220264317180617
+      },
+      {
+        "bin": 5,
+        "lower": 0.5,
+        "upper": 0.6,
+        "states": 3933,
+        "mean_probability": 0.5538338874242944,
+        "observed_frequency": 0.5446224256292906
+      },
+      {
+        "bin": 6,
+        "lower": 0.6,
+        "upper": 0.7,
+        "states": 4162,
+        "mean_probability": 0.6464568587348531,
+        "observed_frequency": 0.6311869293608842
+      },
+      {
+        "bin": 7,
+        "lower": 0.7,
+        "upper": 0.8,
+        "states": 2551,
+        "mean_probability": 0.7474665635008758,
+        "observed_frequency": 0.7353978831830654
+      },
+      {
+        "bin": 8,
+        "lower": 0.8,
+        "upper": 0.9,
+        "states": 2357,
+        "mean_probability": 0.8508773055125153,
+        "observed_frequency": 0.8277471361900721
+      },
+      {
+        "bin": 9,
+        "lower": 0.9,
+        "upper": 1.0,
+        "states": 6333,
+        "mean_probability": 0.9684428195243346,
+        "observed_frequency": 0.967156166114006
+      }
+    ]
+  },
+  "folds": [
+    {
+      "fold": 1,
+      "fit_demos": [
+        "0018a3e5b214c682c606b6ece03d2dbd07ebef5e7ead5e8227996f5856f73224",
+        "016036e5b8c3b9229d9e09adfeeef958fd911d6e1bad54c006fa757beeda023a",
+        "04f26f0f092f24fd13e7939dc56e72a3783a61872500b97b09810ed5a2363697",
+        "0bab36ad9a5d715bc8e2f6be5cb702af500c3fede17e0f2d291b28bf4a003e73",
+        "0c1824eecac138f35f26aae024fbac884481c7292f04ced2baefe5683ba11683",
+        "1262d9a0bede3667447a3b39e142f09307d49774f9c699ce43539d491d99836a",
+        "127aa9a2157bcbe1172e829d82f12a36987b4f5d7713165ba44591499d2b4344",
+        "14d1a0cb370491dd916d1f0a295dabe33eace6c3cde6f4e14344baadeb096c67",
+        "184aecfc977a68c86aa4ddb0aae8d9487678252366114ad9c8392d144a771cc4",
+        "209b14455b796c43cacf327d9948c1a06973ae17c6940c23ba2a773fcab44e55",
+        "2483de2c1be025f7918ab1e69d9063278a84b1df773fda31a338f2b4e5f091c4",
+        "299a425dc114384c668a6b26d995d8144359b7b247207c34b14951c42e3dfb9b",
+        "2cfa3c32e79451075651c712d37fe6b1b723b8e17f0ff54bc10e9a44d333c2d6",
+        "30380cba6f7d9a9905e92d52c20372181caa82b84dae9ee1e8804a8992cd823b",
+        "3ada17dbeb8b7122f1e96f8041cdd0db60728885c43c217ef82047421884b39b",
+        "45ca94f97fcc202fca42ab95b444a670601548a08b7f64cc6125471643d2c8ae",
+        "48abe437155d58189245028b732016d4b5db09bdaebd6981c3baa86498b40fd0",
+        "4f20e7c3581291b5dde93492e4f8aa9b0e77f20621714179cc8771294cc71b05",
+        "58f7255329bbb33f46a5008db5d4a41d9c04cee4a039246b91bbfd2c4f5c9d17",
+        "598008e863774eedfed2fb29988a637aa733aefb69502615173fb1a73c7d7538",
+        "69ac3fe3cd39bb5a8ebfdaf23415cbc8401f20ee6bddec17fafe2d6864b8d3ac",
+        "6c9d514df35adfe1104dff1db9e6a44de0fab288b8cef0ea8a3cc446cfb594d7",
+        "6ed3d0ed29588b080bef669fb819c5077933da8f99fbba14c09b9a93330179e1",
+        "71929eee06347f82bc0ae760216485e4ce206ab72d27c72e0d1f4a876eed7852",
+        "7d74d900c088644de659cf778a4198b3c16bb4080cda62abba95f5b88f84b041",
+        "7e37b7b21bda9371770f6c2d14c7bbf4410122789a9aa35f7d29674aaf3d7b44",
+        "8078db247589264b6b987eaade4d260fd50f8eda19b92749c329799e9b4005df",
+        "9019e9ee6cdeee54d93a73625620f3372ee55b8560240b6381f67fdb84676cbb",
+        "902bbd90d6f2acb9129b88e8507b988777ea6dea564e1bd95ce3d0047d366a8c",
+        "a51700b915d9a6672725c2e258fbd2e51afcc85d350e9f76b263f62b8d83d4ec",
+        "ac1e6e2db058801158bcac922552811d15b88eb9cdcf183e2ce74e2b3e2e5b14",
+        "ac98e9b4bd03c09b4c4b9f18a192b305d798bc55ed1d81a7ca25dbaea4f7989a",
+        "ae3591f4c56d2f78d82d88aa4920409fc936277785097163029ea303354adfc6",
+        "aff411f36e361dcbdac9b8da4bbc5750bd638c5e292bafa67838b3abeb4ae3a0",
+        "b246663b653037dbdb8c393a31fe8133fa20568a369df05fcab276f3ec994847",
+        "b4e30748cdf6b565855a1a2a09061af171253f2fd68eddefc3ac3b4b48be907d",
+        "b871426ef794f3841acf859345f4592e76d686b16b93cda7aa499cff19eaecc3",
+        "bce1aa97d9fe2dc631b29c743c820cc618ebea143d23af7b457a36bd93f68bee",
+        "c1470a95f0203eb33c275fa19f6dd34eb7f639bd5bfb470f51ae116edca70852",
+        "c20f551ef270bd343dd359e671d1c2349eb767b7535a8a4bb2d273b886ea2652",
+        "c2462aa9665861d5a4d77cc1a8f16ac71ac95f5748e5cff06f59657a308c3fa6",
+        "c506aec6ce23a5ca0185c185d362fc00c799766c03bcf2030a9d61bbedc001b0",
+        "cbc39301a46806fedb203912d4b067905fd194cb21a731fcb66fdd22e484f246",
+        "d026ccba7e228ab07daf39b7c84fe064cba79d19e02b8274705f126238b65677",
+        "d717a9f22d14ed611ca57845e377b645c0a69d50e3fd959754353cb4515e5bed",
+        "d97eb07a1dd396968ec8e70927b5e9c734939e48a32eb357aac39a127a78a4fc",
+        "da6e9103c69e54aa2760ab1524a330ca7cee7d12490fe299500cbf60b30c5e4a",
+        "dda452a6ecf1692d581daf7403d70ab77c2fb434f84c68f576b94ff79a182935",
+        "ddcb964b97fc7437c3cc87bc5687737060b5546d69ddc55ca01889cb93224ad2",
+        "de404a3c04391869939bbc6e325fdf52a703bd2d5a3c377106dc3abba8cc2a4a",
+        "de6a1931c64caf550feaa8d1c51d78ac66b56b922793f1075c6897d8e3b785f2",
+        "e267f23d45491cff8793de03f3cfbd40bfff8734d8bcc4bd73774930bdb9b39c",
+        "e5e795c7a966dfe832f619f11fe4b8134758c5fcdbe2e1500c1ef2854c39c746",
+        "e6fc453acf6d65f87051422ab0cdd66b8502d9b885edf8afaa6f7806cbbb2705",
+        "e7f2fa0c976407899d4ec05476e6b003b7fe470e391d2e803b62a80b8cef6ac0",
+        "f040ec75c8e543c1d8bcb87f5c5fe9cac986704cac5c5e351563ba2aba50e2d4",
+        "f165599643ae4a6f49a27291ad21591fd9227f2155e8326ef6e736dc4bedb235",
+        "f41c5f657c11cf9443b2bd68d34fe5b3fa684a38e2d8d495ee26b4cf3e0dc7ec",
+        "f9da12bddb49515fc78b61893e471c9366b5dcaa6ba24ce0e5d7d5d038e1eaae",
+        "ff69b0e6a65cfb9454323c96f75dcb1d1e7dc3a38e00d29c2fe5c6eee4d5419f"
+      ],
+      "validation_demos": [
+        "0f2f25fa30ba9bf71c465181e6122434e9980b6b2d006efa584b1eb8675d0e94",
+        "24b5f337c9431f531ada38239d16fd7af5bf6a7892a01be5f49f591b32a78edb",
+        "33a7cea6aae72f02b1a7f294cc98a4a0c315d17b93d3390e22d71b168ea76f15",
+        "46869bb5bc7ca6b86d6b67a48cfe3dcfb1cd73f9802387a40fd4b5f589ca7c86",
+        "5363387e5b47ea3c383768136aab6da566d92ce86fac50836f6cd8dd6da9c1fb",
+        "5596dc5a6956992c9b29907fb1a44a777807f895becace6e59d4a7b881add3b3",
+        "585dc788768f6100b762e4560a88ee517ded5f0939945b549934f1dfd16aa732",
+        "6218e81e3959d049371c0d55ed7131476433c7f02457fa16fe442c05a23ec167",
+        "7c25978d1439164743299e81c2335ff7c3f6c7dc596be22d5bce8f421c70f459",
+        "80e8b0f338d0294de3f87e56e8a4bebcc40330c3b04c2879d25f8e7c81beb078",
+        "887a049a7b60fe202f031880c802425bf3ae120deed6dc313361f848b38ce113",
+        "99209e1a2c885ef12e9d7b4a0aea0b9285f9b32ec0dffcc63f68441a8d3cd7f9",
+        "b120a38d7f4dffc3880aa87ebfc76294c69b8c64863cbffbd92cf947a0312fcf",
+        "ba38264c158bc38d90d1817dc4b143de1052cdf00b52baf49e272911a6fd7aaa",
+        "d80db7b22a7a18f87034a95b2c8b867699bcdc112ec48ff567b2a4676b06c2b0",
+        "fd563bae57d0d13aa866b3089126b26fb29d77e5dfcf01ff1a35cba5e2f2f2c9"
+      ],
+      "validation": {
+        "accuracy": 0.7457318083872038,
+        "brier": 0.15744484961032867,
+        "round_weighted_accuracy": 0.7594992284364755,
+        "round_weighted_brier": 0.14961263401642083,
+        "log_loss": 0.46211719512939453,
+        "roc_auc": 0.8524674685476075,
+        "confusion_matrix": [
+          [
+            1808,
+            1077
+          ],
+          [
+            457,
+            2691
+          ]
+        ],
+        "class_order": [
+          "T",
+          "CT"
+        ],
+        "classification_report": {
+          "T": {
+            "precision": 0.798233995584989,
+            "recall": 0.6266897746967071,
+            "f1-score": 0.7021359223300971,
+            "support": 2885.0
+          },
+          "CT": {
+            "precision": 0.714171974522293,
+            "recall": 0.8548284625158831,
+            "f1-score": 0.7781954887218046,
+            "support": 3148.0
+          },
+          "accuracy": 0.7457318083872038,
+          "macro avg": {
+            "precision": 0.7562029850536409,
+            "recall": 0.7407591186062951,
+            "f1-score": 0.7401657055259508,
+            "support": 6033.0
+          },
+          "weighted avg": {
+            "precision": 0.754370703308283,
+            "recall": 0.7457318083872038,
+            "f1-score": 0.7418235594925529,
+            "support": 6033.0
+          }
+        },
+        "states": 6033,
+        "demos": 16,
+        "rounds": 334,
+        "calibration_bins": [
+          {
+            "bin": 0,
+            "lower": 0.0,
+            "upper": 0.1,
+            "states": 991,
+            "mean_probability": 0.026180451599342985,
+            "observed_frequency": 0.034308779011099896
+          },
+          {
+            "bin": 1,
+            "lower": 0.1,
+            "upper": 0.2,
+            "states": 304,
+            "mean_probability": 0.14602418344369844,
+            "observed_frequency": 0.13157894736842105
+          },
+          {
+            "bin": 2,
+            "lower": 0.2,
+            "upper": 0.3,
+            "states": 290,
+            "mean_probability": 0.24821724074667897,
+            "observed_frequency": 0.27241379310344827
+          },
+          {
+            "bin": 3,
+            "lower": 0.3,
+            "upper": 0.4,
+            "states": 255,
+            "mean_probability": 0.3512559057450762,
+            "observed_frequency": 0.3176470588235294
+          },
+          {
+            "bin": 4,
+            "lower": 0.4,
+            "upper": 0.5,
+            "states": 425,
+            "mean_probability": 0.45448428069843966,
+            "observed_frequency": 0.5247058823529411
+          },
+          {
+            "bin": 5,
+            "lower": 0.5,
+            "upper": 0.6,
+            "states": 669,
+            "mean_probability": 0.5541069422067548,
+            "observed_frequency": 0.49177877428998507
+          },
+          {
+            "bin": 6,
+            "lower": 0.6,
+            "upper": 0.7,
+            "states": 783,
+            "mean_probability": 0.6495838434760142,
+            "observed_frequency": 0.561941251596424
+          },
+          {
+            "bin": 7,
+            "lower": 0.7,
+            "upper": 0.8,
+            "states": 548,
+            "mean_probability": 0.7489239193879775,
+            "observed_frequency": 0.6587591240875912
+          },
+          {
+            "bin": 8,
+            "lower": 0.8,
+            "upper": 0.9,
+            "states": 552,
+            "mean_probability": 0.8517771912873655,
+            "observed_frequency": 0.7137681159420289
+          },
+          {
+            "bin": 9,
+            "lower": 0.9,
+            "upper": 1.0,
+            "states": 1216,
+            "mean_probability": 0.9688945300877094,
+            "observed_frequency": 0.959703947368421
+          }
+        ]
+      },
+      "training": {
+        "accuracy": 0.7877313337587747,
+        "brier": 0.13925312459468842,
+        "round_weighted_accuracy": 0.80497020685038,
+        "round_weighted_brier": 0.129862002893776,
+        "log_loss": 0.41817837953567505,
+        "roc_auc": 0.881323151621898,
+        "confusion_matrix": [
+          [
+            7643,
+            3767
+          ],
+          [
+            1555,
+            12107
+          ]
+        ],
+        "class_order": [
+          "T",
+          "CT"
+        ],
+        "classification_report": {
+          "T": {
+            "precision": 0.8309415090237008,
+            "recall": 0.6698510078878177,
+            "f1-score": 0.7417507763975155,
+            "support": 11410.0
+          },
+          "CT": {
+            "precision": 0.7626937129897946,
+            "recall": 0.8861806470502123,
+            "f1-score": 0.8198131094257854,
+            "support": 13662.0
+          },
+          "accuracy": 0.7877313337587747,
+          "macro avg": {
+            "precision": 0.7968176110067478,
+            "recall": 0.778015827469015,
+            "f1-score": 0.7807819429116505,
+            "support": 25072.0
+          },
+          "weighted avg": {
+            "precision": 0.7937525576271138,
+            "recall": 0.7877313337587747,
+            "f1-score": 0.7842877735988646,
+            "support": 25072.0
+          }
+        },
+        "states": 25072,
+        "demos": 60,
+        "rounds": 1387,
+        "calibration_bins": [
+          {
+            "bin": 0,
+            "lower": 0.0,
+            "upper": 0.1,
+            "states": 4077,
+            "mean_probability": 0.0260786019702136,
+            "observed_frequency": 0.021584498405690457
+          },
+          {
+            "bin": 1,
+            "lower": 0.1,
+            "upper": 0.2,
+            "states": 1310,
+            "mean_probability": 0.14903049905791538,
+            "observed_frequency": 0.14885496183206107
+          },
+          {
+            "bin": 2,
+            "lower": 0.2,
+            "upper": 0.3,
+            "states": 1108,
+            "mean_probability": 0.24926766667125028,
+            "observed_frequency": 0.2292418772563177
+          },
+          {
+            "bin": 3,
+            "lower": 0.3,
+            "upper": 0.4,
+            "states": 1146,
+            "mean_probability": 0.3519394218817639,
+            "observed_frequency": 0.34642233856893545
+          },
+          {
+            "bin": 4,
+            "lower": 0.4,
+            "upper": 0.5,
+            "states": 1557,
+            "mean_probability": 0.4542509816783165,
+            "observed_frequency": 0.3988439306358382
+          },
+          {
+            "bin": 5,
+            "lower": 0.5,
+            "upper": 0.6,
+            "states": 2728,
+            "mean_probability": 0.5546757109528763,
+            "observed_frequency": 0.5142961876832844
+          },
+          {
+            "bin": 6,
+            "lower": 0.6,
+            "upper": 0.7,
+            "states": 3516,
+            "mean_probability": 0.6494080585526119,
+            "observed_frequency": 0.6322525597269625
+          },
+          {
+            "bin": 7,
+            "lower": 0.7,
+            "upper": 0.8,
+            "states": 2450,
+            "mean_probability": 0.7473338926081755,
+            "observed_frequency": 0.7502040816326531
+          },
+          {
+            "bin": 8,
+            "lower": 0.8,
+            "upper": 0.9,
+            "states": 2150,
+            "mean_probability": 0.8502045567091121,
+            "observed_frequency": 0.8265116279069767
+          },
+          {
+            "bin": 9,
+            "lower": 0.9,
+            "upper": 1.0,
+            "states": 5030,
+            "mean_probability": 0.9682700129081431,
+            "observed_frequency": 0.9673956262425447
+          }
+        ]
+      },
+      "artifacts": {
+        "feature_schema.json": "6feea9bc649ada9794668c4f71336008a3de9f33fed933fb225d57e99c5c54d5",
+        "model.keras": "25cdeee86495b24ee5f49f7e64c3ae826ce15eb03062039f3b3da8b329c11621",
+        "state_scaler.npz": "f1e9e285f0b770d712873d5a09dce4c67bb907a3e8ddf53b115c79bf259f4ef5",
+        "training_history.json": "f7aafa6699b23472454c06654723da5d688b2208475371a9184eebcc9f13af73",
+        "train_predictions.parquet": "057b5d21ba6e3319e29a3a8dbe060c14c11a98d1b465b87443c4d80c80d9a8a0",
+        "validation_predictions.parquet": "064bce1e9387ac4fe720a3ff17fd6de1e6da591218fe373e9415a279b68fbf72"
+      }
+    },
+    {
+      "fold": 2,
+      "fit_demos": [
+        "0018a3e5b214c682c606b6ece03d2dbd07ebef5e7ead5e8227996f5856f73224",
+        "016036e5b8c3b9229d9e09adfeeef958fd911d6e1bad54c006fa757beeda023a",
+        "04f26f0f092f24fd13e7939dc56e72a3783a61872500b97b09810ed5a2363697",
+        "0bab36ad9a5d715bc8e2f6be5cb702af500c3fede17e0f2d291b28bf4a003e73",
+        "0c1824eecac138f35f26aae024fbac884481c7292f04ced2baefe5683ba11683",
+        "0f2f25fa30ba9bf71c465181e6122434e9980b6b2d006efa584b1eb8675d0e94",
+        "1262d9a0bede3667447a3b39e142f09307d49774f9c699ce43539d491d99836a",
+        "14d1a0cb370491dd916d1f0a295dabe33eace6c3cde6f4e14344baadeb096c67",
+        "184aecfc977a68c86aa4ddb0aae8d9487678252366114ad9c8392d144a771cc4",
+        "209b14455b796c43cacf327d9948c1a06973ae17c6940c23ba2a773fcab44e55",
+        "2483de2c1be025f7918ab1e69d9063278a84b1df773fda31a338f2b4e5f091c4",
+        "24b5f337c9431f531ada38239d16fd7af5bf6a7892a01be5f49f591b32a78edb",
+        "299a425dc114384c668a6b26d995d8144359b7b247207c34b14951c42e3dfb9b",
+        "2cfa3c32e79451075651c712d37fe6b1b723b8e17f0ff54bc10e9a44d333c2d6",
+        "30380cba6f7d9a9905e92d52c20372181caa82b84dae9ee1e8804a8992cd823b",
+        "33a7cea6aae72f02b1a7f294cc98a4a0c315d17b93d3390e22d71b168ea76f15",
+        "3ada17dbeb8b7122f1e96f8041cdd0db60728885c43c217ef82047421884b39b",
+        "45ca94f97fcc202fca42ab95b444a670601548a08b7f64cc6125471643d2c8ae",
+        "46869bb5bc7ca6b86d6b67a48cfe3dcfb1cd73f9802387a40fd4b5f589ca7c86",
+        "48abe437155d58189245028b732016d4b5db09bdaebd6981c3baa86498b40fd0",
+        "4f20e7c3581291b5dde93492e4f8aa9b0e77f20621714179cc8771294cc71b05",
+        "5363387e5b47ea3c383768136aab6da566d92ce86fac50836f6cd8dd6da9c1fb",
+        "5596dc5a6956992c9b29907fb1a44a777807f895becace6e59d4a7b881add3b3",
+        "585dc788768f6100b762e4560a88ee517ded5f0939945b549934f1dfd16aa732",
+        "598008e863774eedfed2fb29988a637aa733aefb69502615173fb1a73c7d7538",
+        "6218e81e3959d049371c0d55ed7131476433c7f02457fa16fe442c05a23ec167",
+        "6c9d514df35adfe1104dff1db9e6a44de0fab288b8cef0ea8a3cc446cfb594d7",
+        "6ed3d0ed29588b080bef669fb819c5077933da8f99fbba14c09b9a93330179e1",
+        "7c25978d1439164743299e81c2335ff7c3f6c7dc596be22d5bce8f421c70f459",
+        "7d74d900c088644de659cf778a4198b3c16bb4080cda62abba95f5b88f84b041",
+        "8078db247589264b6b987eaade4d260fd50f8eda19b92749c329799e9b4005df",
+        "80e8b0f338d0294de3f87e56e8a4bebcc40330c3b04c2879d25f8e7c81beb078",
+        "887a049a7b60fe202f031880c802425bf3ae120deed6dc313361f848b38ce113",
+        "9019e9ee6cdeee54d93a73625620f3372ee55b8560240b6381f67fdb84676cbb",
+        "902bbd90d6f2acb9129b88e8507b988777ea6dea564e1bd95ce3d0047d366a8c",
+        "99209e1a2c885ef12e9d7b4a0aea0b9285f9b32ec0dffcc63f68441a8d3cd7f9",
+        "ac1e6e2db058801158bcac922552811d15b88eb9cdcf183e2ce74e2b3e2e5b14",
+        "ae3591f4c56d2f78d82d88aa4920409fc936277785097163029ea303354adfc6",
+        "aff411f36e361dcbdac9b8da4bbc5750bd638c5e292bafa67838b3abeb4ae3a0",
+        "b120a38d7f4dffc3880aa87ebfc76294c69b8c64863cbffbd92cf947a0312fcf",
+        "b246663b653037dbdb8c393a31fe8133fa20568a369df05fcab276f3ec994847",
+        "ba38264c158bc38d90d1817dc4b143de1052cdf00b52baf49e272911a6fd7aaa",
+        "bce1aa97d9fe2dc631b29c743c820cc618ebea143d23af7b457a36bd93f68bee",
+        "c1470a95f0203eb33c275fa19f6dd34eb7f639bd5bfb470f51ae116edca70852",
+        "c20f551ef270bd343dd359e671d1c2349eb767b7535a8a4bb2d273b886ea2652",
+        "c2462aa9665861d5a4d77cc1a8f16ac71ac95f5748e5cff06f59657a308c3fa6",
+        "d026ccba7e228ab07daf39b7c84fe064cba79d19e02b8274705f126238b65677",
+        "d80db7b22a7a18f87034a95b2c8b867699bcdc112ec48ff567b2a4676b06c2b0",
+        "d97eb07a1dd396968ec8e70927b5e9c734939e48a32eb357aac39a127a78a4fc",
+        "da6e9103c69e54aa2760ab1524a330ca7cee7d12490fe299500cbf60b30c5e4a",
+        "dda452a6ecf1692d581daf7403d70ab77c2fb434f84c68f576b94ff79a182935",
+        "ddcb964b97fc7437c3cc87bc5687737060b5546d69ddc55ca01889cb93224ad2",
+        "de404a3c04391869939bbc6e325fdf52a703bd2d5a3c377106dc3abba8cc2a4a",
+        "de6a1931c64caf550feaa8d1c51d78ac66b56b922793f1075c6897d8e3b785f2",
+        "e6fc453acf6d65f87051422ab0cdd66b8502d9b885edf8afaa6f7806cbbb2705",
+        "e7f2fa0c976407899d4ec05476e6b003b7fe470e391d2e803b62a80b8cef6ac0",
+        "f040ec75c8e543c1d8bcb87f5c5fe9cac986704cac5c5e351563ba2aba50e2d4",
+        "f165599643ae4a6f49a27291ad21591fd9227f2155e8326ef6e736dc4bedb235",
+        "f41c5f657c11cf9443b2bd68d34fe5b3fa684a38e2d8d495ee26b4cf3e0dc7ec",
+        "f9da12bddb49515fc78b61893e471c9366b5dcaa6ba24ce0e5d7d5d038e1eaae",
+        "fd563bae57d0d13aa866b3089126b26fb29d77e5dfcf01ff1a35cba5e2f2f2c9"
+      ],
+      "validation_demos": [
+        "127aa9a2157bcbe1172e829d82f12a36987b4f5d7713165ba44591499d2b4344",
+        "58f7255329bbb33f46a5008db5d4a41d9c04cee4a039246b91bbfd2c4f5c9d17",
+        "69ac3fe3cd39bb5a8ebfdaf23415cbc8401f20ee6bddec17fafe2d6864b8d3ac",
+        "71929eee06347f82bc0ae760216485e4ce206ab72d27c72e0d1f4a876eed7852",
+        "7e37b7b21bda9371770f6c2d14c7bbf4410122789a9aa35f7d29674aaf3d7b44",
+        "a51700b915d9a6672725c2e258fbd2e51afcc85d350e9f76b263f62b8d83d4ec",
+        "ac98e9b4bd03c09b4c4b9f18a192b305d798bc55ed1d81a7ca25dbaea4f7989a",
+        "b4e30748cdf6b565855a1a2a09061af171253f2fd68eddefc3ac3b4b48be907d",
+        "b871426ef794f3841acf859345f4592e76d686b16b93cda7aa499cff19eaecc3",
+        "c506aec6ce23a5ca0185c185d362fc00c799766c03bcf2030a9d61bbedc001b0",
+        "cbc39301a46806fedb203912d4b067905fd194cb21a731fcb66fdd22e484f246",
+        "d717a9f22d14ed611ca57845e377b645c0a69d50e3fd959754353cb4515e5bed",
+        "e267f23d45491cff8793de03f3cfbd40bfff8734d8bcc4bd73774930bdb9b39c",
+        "e5e795c7a966dfe832f619f11fe4b8134758c5fcdbe2e1500c1ef2854c39c746",
+        "ff69b0e6a65cfb9454323c96f75dcb1d1e7dc3a38e00d29c2fe5c6eee4d5419f"
+      ],
+      "validation": {
+        "accuracy": 0.7546334262752173,
+        "brier": 0.15903623402118683,
+        "round_weighted_accuracy": 0.7710144990428123,
+        "round_weighted_brier": 0.15057188876606326,
+        "log_loss": 0.4711379110813141,
+        "roc_auc": 0.8469376547518047,
+        "confusion_matrix": [
+          [
+            1822,
+            1019
+          ],
+          [
+            477,
+            2779
+          ]
+        ],
+        "class_order": [
+          "T",
+          "CT"
+        ],
+        "classification_report": {
+          "T": {
+            "precision": 0.7925184862983906,
+            "recall": 0.6413234776487152,
+            "f1-score": 0.7089494163424125,
+            "support": 2841.0
+          },
+          "CT": {
+            "precision": 0.7317008952080042,
+            "recall": 0.8535012285012284,
+            "f1-score": 0.7879217465267933,
+            "support": 3256.0
+          },
+          "accuracy": 0.7546334262752173,
+          "macro avg": {
+            "precision": 0.7621096907531975,
+            "recall": 0.7474123530749719,
+            "f1-score": 0.7484355814346029,
+            "support": 6097.0
+          },
+          "weighted avg": {
+            "precision": 0.7600398777055912,
+            "recall": 0.7546334262752173,
+            "f1-score": 0.7511232570969383,
+            "support": 6097.0
+          }
+        },
+        "states": 6097,
+        "demos": 15,
+        "rounds": 340,
+        "calibration_bins": [
+          {
+            "bin": 0,
+            "lower": 0.0,
+            "upper": 0.1,
+            "states": 1027,
+            "mean_probability": 0.024224512132119715,
+            "observed_frequency": 0.042843232716650435
+          },
+          {
+            "bin": 1,
+            "lower": 0.1,
+            "upper": 0.2,
+            "states": 356,
+            "mean_probability": 0.14582470350302337,
+            "observed_frequency": 0.18258426966292135
+          },
+          {
+            "bin": 2,
+            "lower": 0.2,
+            "upper": 0.3,
+            "states": 215,
+            "mean_probability": 0.2529089319151501,
+            "observed_frequency": 0.3209302325581395
+          },
+          {
+            "bin": 3,
+            "lower": 0.3,
+            "upper": 0.4,
+            "states": 260,
+            "mean_probability": 0.35416441284693206,
+            "observed_frequency": 0.35
+          },
+          {
+            "bin": 4,
+            "lower": 0.4,
+            "upper": 0.5,
+            "states": 441,
+            "mean_probability": 0.4562170521066843,
+            "observed_frequency": 0.47165532879818595
+          },
+          {
+            "bin": 5,
+            "lower": 0.5,
+            "upper": 0.6,
+            "states": 773,
+            "mean_probability": 0.5534220384903744,
+            "observed_frequency": 0.5265200517464425
+          },
+          {
+            "bin": 6,
+            "lower": 0.6,
+            "upper": 0.7,
+            "states": 795,
+            "mean_probability": 0.6499866954935422,
+            "observed_frequency": 0.6415094339622641
+          },
+          {
+            "bin": 7,
+            "lower": 0.7,
+            "upper": 0.8,
+            "states": 485,
+            "mean_probability": 0.7495026726083657,
+            "observed_frequency": 0.6927835051546392
+          },
+          {
+            "bin": 8,
+            "lower": 0.8,
+            "upper": 0.9,
+            "states": 497,
+            "mean_probability": 0.8500068328030392,
+            "observed_frequency": 0.716297786720322
+          },
+          {
+            "bin": 9,
+            "lower": 0.9,
+            "upper": 1.0,
+            "states": 1248,
+            "mean_probability": 0.9688877260360198,
+            "observed_frequency": 0.9375
+          }
+        ]
+      },
+      "training": {
+        "accuracy": 0.7916666666666666,
+        "brier": 0.13795146346092224,
+        "round_weighted_accuracy": 0.8064307496331967,
+        "round_weighted_brier": 0.12938536025612757,
+        "log_loss": 0.41442182660102844,
+        "roc_auc": 0.8838588728208701,
+        "confusion_matrix": [
+          [
+            7888,
+            3566
+          ],
+          [
+            1644,
+            11910
+          ]
+        ],
+        "class_order": [
+          "T",
+          "CT"
+        ],
+        "classification_report": {
+          "T": {
+            "precision": 0.8275283256399496,
+            "recall": 0.6886677143356033,
+            "f1-score": 0.751739254741256,
+            "support": 11454.0
+          },
+          "CT": {
+            "precision": 0.7695787025071078,
+            "recall": 0.8787073926516158,
+            "f1-score": 0.8205304857044436,
+            "support": 13554.0
+          },
+          "accuracy": 0.7916666666666666,
+          "macro avg": {
+            "precision": 0.7985535140735287,
+            "recall": 0.7836875534936095,
+            "f1-score": 0.7861348702228499,
+            "support": 25008.0
+          },
+          "weighted avg": {
+            "precision": 0.7961204084957342,
+            "recall": 0.7916666666666666,
+            "f1-score": 0.7890231776649222,
+            "support": 25008.0
+          }
+        },
+        "states": 25008,
+        "demos": 61,
+        "rounds": 1381,
+        "calibration_bins": [
+          {
+            "bin": 0,
+            "lower": 0.0,
+            "upper": 0.1,
+            "states": 4240,
+            "mean_probability": 0.02481566327550845,
+            "observed_frequency": 0.02358490566037736
+          },
+          {
+            "bin": 1,
+            "lower": 0.1,
+            "upper": 0.2,
+            "states": 1274,
+            "mean_probability": 0.14838038815925222,
+            "observed_frequency": 0.15149136577708006
+          },
+          {
+            "bin": 2,
+            "lower": 0.2,
+            "upper": 0.3,
+            "states": 1139,
+            "mean_probability": 0.24984446447915,
+            "observed_frequency": 0.2405618964003512
+          },
+          {
+            "bin": 3,
+            "lower": 0.3,
+            "upper": 0.4,
+            "states": 1100,
+            "mean_probability": 0.35146055779673835,
+            "observed_frequency": 0.32272727272727275
+          },
+          {
+            "bin": 4,
+            "lower": 0.4,
+            "upper": 0.5,
+            "states": 1779,
+            "mean_probability": 0.45624398821655987,
+            "observed_frequency": 0.4058459808881394
+          },
+          {
+            "bin": 5,
+            "lower": 0.5,
+            "upper": 0.6,
+            "states": 3070,
+            "mean_probability": 0.5524456394029362,
+            "observed_frequency": 0.5302931596091205
+          },
+          {
+            "bin": 6,
+            "lower": 0.6,
+            "upper": 0.7,
+            "states": 3040,
+            "mean_probability": 0.6476583270650161,
+            "observed_frequency": 0.6549342105263158
+          },
+          {
+            "bin": 7,
+            "lower": 0.7,
+            "upper": 0.8,
+            "states": 2083,
+            "mean_probability": 0.7471183841181557,
+            "observed_frequency": 0.7498799807969275
+          },
+          {
+            "bin": 8,
+            "lower": 0.8,
+            "upper": 0.9,
+            "states": 2057,
+            "mean_probability": 0.850903156027379,
+            "observed_frequency": 0.8089450656295576
+          },
+          {
+            "bin": 9,
+            "lower": 0.9,
+            "upper": 1.0,
+            "states": 5226,
+            "mean_probability": 0.9694085348464501,
+            "observed_frequency": 0.9691924990432453
+          }
+        ]
+      },
+      "artifacts": {
+        "feature_schema.json": "6feea9bc649ada9794668c4f71336008a3de9f33fed933fb225d57e99c5c54d5",
+        "model.keras": "cf13a392eed6c014d43bfd52bc5e2b9a145b2cc2b6522b13077dff9535bcff53",
+        "state_scaler.npz": "c0c8a1f1b9f9ff6b5159e69b6e94ba984b33f164dd6cf288192d09aef802233a",
+        "training_history.json": "3c359c07f2ea397ee220ad05dd1853c79f06aaa2e95a99ef6622cd6214208415",
+        "train_predictions.parquet": "6126d26a6dba27f26da49ae13253c8dd52f679d1faf4b77f529d14cfc1e5b4d6",
+        "validation_predictions.parquet": "60dcec6c6cf26ead2146c6d65c937c1bb978d7ff6e7f5b876791d4d0f8de58d4"
+      }
+    },
+    {
+      "fold": 3,
+      "fit_demos": [
+        "0018a3e5b214c682c606b6ece03d2dbd07ebef5e7ead5e8227996f5856f73224",
+        "016036e5b8c3b9229d9e09adfeeef958fd911d6e1bad54c006fa757beeda023a",
+        "0c1824eecac138f35f26aae024fbac884481c7292f04ced2baefe5683ba11683",
+        "0f2f25fa30ba9bf71c465181e6122434e9980b6b2d006efa584b1eb8675d0e94",
+        "1262d9a0bede3667447a3b39e142f09307d49774f9c699ce43539d491d99836a",
+        "127aa9a2157bcbe1172e829d82f12a36987b4f5d7713165ba44591499d2b4344",
+        "184aecfc977a68c86aa4ddb0aae8d9487678252366114ad9c8392d144a771cc4",
+        "2483de2c1be025f7918ab1e69d9063278a84b1df773fda31a338f2b4e5f091c4",
+        "24b5f337c9431f531ada38239d16fd7af5bf6a7892a01be5f49f591b32a78edb",
+        "2cfa3c32e79451075651c712d37fe6b1b723b8e17f0ff54bc10e9a44d333c2d6",
+        "30380cba6f7d9a9905e92d52c20372181caa82b84dae9ee1e8804a8992cd823b",
+        "33a7cea6aae72f02b1a7f294cc98a4a0c315d17b93d3390e22d71b168ea76f15",
+        "46869bb5bc7ca6b86d6b67a48cfe3dcfb1cd73f9802387a40fd4b5f589ca7c86",
+        "4f20e7c3581291b5dde93492e4f8aa9b0e77f20621714179cc8771294cc71b05",
+        "5363387e5b47ea3c383768136aab6da566d92ce86fac50836f6cd8dd6da9c1fb",
+        "5596dc5a6956992c9b29907fb1a44a777807f895becace6e59d4a7b881add3b3",
+        "585dc788768f6100b762e4560a88ee517ded5f0939945b549934f1dfd16aa732",
+        "58f7255329bbb33f46a5008db5d4a41d9c04cee4a039246b91bbfd2c4f5c9d17",
+        "598008e863774eedfed2fb29988a637aa733aefb69502615173fb1a73c7d7538",
+        "6218e81e3959d049371c0d55ed7131476433c7f02457fa16fe442c05a23ec167",
+        "69ac3fe3cd39bb5a8ebfdaf23415cbc8401f20ee6bddec17fafe2d6864b8d3ac",
+        "6ed3d0ed29588b080bef669fb819c5077933da8f99fbba14c09b9a93330179e1",
+        "71929eee06347f82bc0ae760216485e4ce206ab72d27c72e0d1f4a876eed7852",
+        "7c25978d1439164743299e81c2335ff7c3f6c7dc596be22d5bce8f421c70f459",
+        "7d74d900c088644de659cf778a4198b3c16bb4080cda62abba95f5b88f84b041",
+        "7e37b7b21bda9371770f6c2d14c7bbf4410122789a9aa35f7d29674aaf3d7b44",
+        "8078db247589264b6b987eaade4d260fd50f8eda19b92749c329799e9b4005df",
+        "80e8b0f338d0294de3f87e56e8a4bebcc40330c3b04c2879d25f8e7c81beb078",
+        "887a049a7b60fe202f031880c802425bf3ae120deed6dc313361f848b38ce113",
+        "9019e9ee6cdeee54d93a73625620f3372ee55b8560240b6381f67fdb84676cbb",
+        "902bbd90d6f2acb9129b88e8507b988777ea6dea564e1bd95ce3d0047d366a8c",
+        "99209e1a2c885ef12e9d7b4a0aea0b9285f9b32ec0dffcc63f68441a8d3cd7f9",
+        "a51700b915d9a6672725c2e258fbd2e51afcc85d350e9f76b263f62b8d83d4ec",
+        "ac1e6e2db058801158bcac922552811d15b88eb9cdcf183e2ce74e2b3e2e5b14",
+        "ac98e9b4bd03c09b4c4b9f18a192b305d798bc55ed1d81a7ca25dbaea4f7989a",
+        "ae3591f4c56d2f78d82d88aa4920409fc936277785097163029ea303354adfc6",
+        "aff411f36e361dcbdac9b8da4bbc5750bd638c5e292bafa67838b3abeb4ae3a0",
+        "b120a38d7f4dffc3880aa87ebfc76294c69b8c64863cbffbd92cf947a0312fcf",
+        "b246663b653037dbdb8c393a31fe8133fa20568a369df05fcab276f3ec994847",
+        "b4e30748cdf6b565855a1a2a09061af171253f2fd68eddefc3ac3b4b48be907d",
+        "b871426ef794f3841acf859345f4592e76d686b16b93cda7aa499cff19eaecc3",
+        "ba38264c158bc38d90d1817dc4b143de1052cdf00b52baf49e272911a6fd7aaa",
+        "bce1aa97d9fe2dc631b29c743c820cc618ebea143d23af7b457a36bd93f68bee",
+        "c1470a95f0203eb33c275fa19f6dd34eb7f639bd5bfb470f51ae116edca70852",
+        "c20f551ef270bd343dd359e671d1c2349eb767b7535a8a4bb2d273b886ea2652",
+        "c2462aa9665861d5a4d77cc1a8f16ac71ac95f5748e5cff06f59657a308c3fa6",
+        "c506aec6ce23a5ca0185c185d362fc00c799766c03bcf2030a9d61bbedc001b0",
+        "cbc39301a46806fedb203912d4b067905fd194cb21a731fcb66fdd22e484f246",
+        "d026ccba7e228ab07daf39b7c84fe064cba79d19e02b8274705f126238b65677",
+        "d717a9f22d14ed611ca57845e377b645c0a69d50e3fd959754353cb4515e5bed",
+        "d80db7b22a7a18f87034a95b2c8b867699bcdc112ec48ff567b2a4676b06c2b0",
+        "d97eb07a1dd396968ec8e70927b5e9c734939e48a32eb357aac39a127a78a4fc",
+        "da6e9103c69e54aa2760ab1524a330ca7cee7d12490fe299500cbf60b30c5e4a",
+        "dda452a6ecf1692d581daf7403d70ab77c2fb434f84c68f576b94ff79a182935",
+        "ddcb964b97fc7437c3cc87bc5687737060b5546d69ddc55ca01889cb93224ad2",
+        "e267f23d45491cff8793de03f3cfbd40bfff8734d8bcc4bd73774930bdb9b39c",
+        "e5e795c7a966dfe832f619f11fe4b8134758c5fcdbe2e1500c1ef2854c39c746",
+        "e7f2fa0c976407899d4ec05476e6b003b7fe470e391d2e803b62a80b8cef6ac0",
+        "f040ec75c8e543c1d8bcb87f5c5fe9cac986704cac5c5e351563ba2aba50e2d4",
+        "f165599643ae4a6f49a27291ad21591fd9227f2155e8326ef6e736dc4bedb235",
+        "f41c5f657c11cf9443b2bd68d34fe5b3fa684a38e2d8d495ee26b4cf3e0dc7ec",
+        "f9da12bddb49515fc78b61893e471c9366b5dcaa6ba24ce0e5d7d5d038e1eaae",
+        "fd563bae57d0d13aa866b3089126b26fb29d77e5dfcf01ff1a35cba5e2f2f2c9",
+        "ff69b0e6a65cfb9454323c96f75dcb1d1e7dc3a38e00d29c2fe5c6eee4d5419f"
+      ],
+      "validation_demos": [
+        "04f26f0f092f24fd13e7939dc56e72a3783a61872500b97b09810ed5a2363697",
+        "0bab36ad9a5d715bc8e2f6be5cb702af500c3fede17e0f2d291b28bf4a003e73",
+        "14d1a0cb370491dd916d1f0a295dabe33eace6c3cde6f4e14344baadeb096c67",
+        "209b14455b796c43cacf327d9948c1a06973ae17c6940c23ba2a773fcab44e55",
+        "299a425dc114384c668a6b26d995d8144359b7b247207c34b14951c42e3dfb9b",
+        "3ada17dbeb8b7122f1e96f8041cdd0db60728885c43c217ef82047421884b39b",
+        "45ca94f97fcc202fca42ab95b444a670601548a08b7f64cc6125471643d2c8ae",
+        "48abe437155d58189245028b732016d4b5db09bdaebd6981c3baa86498b40fd0",
+        "6c9d514df35adfe1104dff1db9e6a44de0fab288b8cef0ea8a3cc446cfb594d7",
+        "de404a3c04391869939bbc6e325fdf52a703bd2d5a3c377106dc3abba8cc2a4a",
+        "de6a1931c64caf550feaa8d1c51d78ac66b56b922793f1075c6897d8e3b785f2",
+        "e6fc453acf6d65f87051422ab0cdd66b8502d9b885edf8afaa6f7806cbbb2705"
+      ],
+      "validation": {
+        "accuracy": 0.7374392220421394,
+        "brier": 0.16332589089870453,
+        "round_weighted_accuracy": 0.7398210803624035,
+        "round_weighted_brier": 0.16046972709546997,
+        "log_loss": 0.4810967743396759,
+        "roc_auc": 0.8338049745625635,
+        "confusion_matrix": [
+          [
+            1790,
+            901
+          ],
+          [
+            719,
+            2760
+          ]
+        ],
+        "class_order": [
+          "T",
+          "CT"
+        ],
+        "classification_report": {
+          "T": {
+            "precision": 0.7134316460741331,
+            "recall": 0.6651802303976218,
+            "f1-score": 0.6884615384615385,
+            "support": 2691.0
+          },
+          "CT": {
+            "precision": 0.7538923791313848,
+            "recall": 0.7933314170738718,
+            "f1-score": 0.773109243697479,
+            "support": 3479.0
+          },
+          "accuracy": 0.7374392220421394,
+          "macro avg": {
+            "precision": 0.733662012602759,
+            "recall": 0.7292558237357467,
+            "f1-score": 0.7307853910795088,
+            "support": 6170.0
+          },
+          "weighted avg": {
+            "precision": 0.7362457287817795,
+            "recall": 0.7374392220421394,
+            "f1-score": 0.7361907712842025,
+            "support": 6170.0
+          }
+        },
+        "states": 6170,
+        "demos": 12,
+        "rounds": 330,
+        "calibration_bins": [
+          {
+            "bin": 0,
+            "lower": 0.0,
+            "upper": 0.1,
+            "states": 1048,
+            "mean_probability": 0.026086738474794553,
+            "observed_frequency": 0.05534351145038168
+          },
+          {
+            "bin": 1,
+            "lower": 0.1,
+            "upper": 0.2,
+            "states": 293,
+            "mean_probability": 0.15286289913255607,
+            "observed_frequency": 0.21843003412969283
+          },
+          {
+            "bin": 2,
+            "lower": 0.2,
+            "upper": 0.3,
+            "states": 327,
+            "mean_probability": 0.24750165873711263,
+            "observed_frequency": 0.3669724770642202
+          },
+          {
+            "bin": 3,
+            "lower": 0.3,
+            "upper": 0.4,
+            "states": 336,
+            "mean_probability": 0.3494384093653588,
+            "observed_frequency": 0.5476190476190477
+          },
+          {
+            "bin": 4,
+            "lower": 0.4,
+            "upper": 0.5,
+            "states": 505,
+            "mean_probability": 0.45478565462745063,
+            "observed_frequency": 0.5801980198019802
+          },
+          {
+            "bin": 5,
+            "lower": 0.5,
+            "upper": 0.6,
+            "states": 875,
+            "mean_probability": 0.5520816911969866,
+            "observed_frequency": 0.592
+          },
+          {
+            "bin": 6,
+            "lower": 0.6,
+            "upper": 0.7,
+            "states": 794,
+            "mean_probability": 0.6469635789280274,
+            "observed_frequency": 0.628463476070529
+          },
+          {
+            "bin": 7,
+            "lower": 0.7,
+            "upper": 0.8,
+            "states": 475,
+            "mean_probability": 0.7480293749508105,
+            "observed_frequency": 0.7326315789473684
+          },
+          {
+            "bin": 8,
+            "lower": 0.8,
+            "upper": 0.9,
+            "states": 390,
+            "mean_probability": 0.8549233624568352,
+            "observed_frequency": 0.8205128205128205
+          },
+          {
+            "bin": 9,
+            "lower": 0.9,
+            "upper": 1.0,
+            "states": 1127,
+            "mean_probability": 0.9652705712982692,
+            "observed_frequency": 0.9538598047914818
+          }
+        ]
+      },
+      "training": {
+        "accuracy": 0.789612993783838,
+        "brier": 0.1381622552871704,
+        "round_weighted_accuracy": 0.8061932354857604,
+        "round_weighted_brier": 0.12929160183512575,
+        "log_loss": 0.4147350788116455,
+        "roc_auc": 0.8837646769156681,
+        "confusion_matrix": [
+          [
+            8292,
+            3312
+          ],
+          [
+            1934,
+            11397
+          ]
+        ],
+        "class_order": [
+          "T",
+          "CT"
+        ],
+        "classification_report": {
+          "T": {
+            "precision": 0.8108742421279093,
+            "recall": 0.7145811789038262,
+            "f1-score": 0.7596885020613834,
+            "support": 11604.0
+          },
+          "CT": {
+            "precision": 0.7748317356720376,
+            "recall": 0.8549246118070662,
+            "f1-score": 0.8129101283880171,
+            "support": 13331.0
+          },
+          "accuracy": 0.789612993783838,
+          "macro avg": {
+            "precision": 0.7928529888999734,
+            "recall": 0.7847528953554462,
+            "f1-score": 0.7862993152247002,
+            "support": 24935.0
+          },
+          "weighted avg": {
+            "precision": 0.7916048355282209,
+            "recall": 0.789612993783838,
+            "f1-score": 0.7881423821720853,
+            "support": 24935.0
+          }
+        },
+        "states": 24935,
+        "demos": 64,
+        "rounds": 1391,
+        "calibration_bins": [
+          {
+            "bin": 0,
+            "lower": 0.0,
+            "upper": 0.1,
+            "states": 4374,
+            "mean_probability": 0.02743457278373902,
+            "observed_frequency": 0.023319615912208505
+          },
+          {
+            "bin": 1,
+            "lower": 0.1,
+            "upper": 0.2,
+            "states": 1403,
+            "mean_probability": 0.14683500787273782,
+            "observed_frequency": 0.15751960085531005
+          },
+          {
+            "bin": 2,
+            "lower": 0.2,
+            "upper": 0.3,
+            "states": 1229,
+            "mean_probability": 0.2507904715854235,
+            "observed_frequency": 0.2611879576891782
+          },
+          {
+            "bin": 3,
+            "lower": 0.3,
+            "upper": 0.4,
+            "states": 1242,
+            "mean_probability": 0.3531426453120083,
+            "observed_frequency": 0.35185185185185186
+          },
+          {
+            "bin": 4,
+            "lower": 0.4,
+            "upper": 0.5,
+            "states": 1978,
+            "mean_probability": 0.45516177555367243,
+            "observed_frequency": 0.43124368048533873
+          },
+          {
+            "bin": 5,
+            "lower": 0.5,
+            "upper": 0.6,
+            "states": 2973,
+            "mean_probability": 0.5521460691165572,
+            "observed_frequency": 0.5341405987218298
+          },
+          {
+            "bin": 6,
+            "lower": 0.6,
+            "upper": 0.7,
+            "states": 2751,
+            "mean_probability": 0.6473402224077567,
+            "observed_frequency": 0.6655761541257724
+          },
+          {
+            "bin": 7,
+            "lower": 0.7,
+            "upper": 0.8,
+            "states": 1977,
+            "mean_probability": 0.7487346035516437,
+            "observed_frequency": 0.7551846231664138
+          },
+          {
+            "bin": 8,
+            "lower": 0.8,
+            "upper": 0.9,
+            "states": 1960,
+            "mean_probability": 0.8520366378280582,
+            "observed_frequency": 0.8209183673469388
+          },
+          {
+            "bin": 9,
+            "lower": 0.9,
+            "upper": 1.0,
+            "states": 5048,
+            "mean_probability": 0.9678737204846602,
+            "observed_frequency": 0.9659270998415214
+          }
+        ]
+      },
+      "artifacts": {
+        "feature_schema.json": "6feea9bc649ada9794668c4f71336008a3de9f33fed933fb225d57e99c5c54d5",
+        "model.keras": "6764a7b6cfad1b47486313406bc445eea7a00e628dbe863a63ae60276bc44434",
+        "state_scaler.npz": "81ac9a05c16a66260810caa7d556073f8b3efb2df26a43fc7bef1a4674defaac",
+        "training_history.json": "9d76fd017a92dd4911240ead6890309ff3da6ed985cb8b30afbb95de35f0557a",
+        "train_predictions.parquet": "ff1c1fb623fc30cab0402083f4559f46462234b77860b2d5237013e041417c47",
+        "validation_predictions.parquet": "8380a8db04293bc16b9e93d63b9ce34ce2f66acb0871f34809867bdbcb62e879"
+      }
+    },
+    {
+      "fold": 4,
+      "fit_demos": [
+        "0018a3e5b214c682c606b6ece03d2dbd07ebef5e7ead5e8227996f5856f73224",
+        "016036e5b8c3b9229d9e09adfeeef958fd911d6e1bad54c006fa757beeda023a",
+        "04f26f0f092f24fd13e7939dc56e72a3783a61872500b97b09810ed5a2363697",
+        "0bab36ad9a5d715bc8e2f6be5cb702af500c3fede17e0f2d291b28bf4a003e73",
+        "0f2f25fa30ba9bf71c465181e6122434e9980b6b2d006efa584b1eb8675d0e94",
+        "127aa9a2157bcbe1172e829d82f12a36987b4f5d7713165ba44591499d2b4344",
+        "14d1a0cb370491dd916d1f0a295dabe33eace6c3cde6f4e14344baadeb096c67",
+        "209b14455b796c43cacf327d9948c1a06973ae17c6940c23ba2a773fcab44e55",
+        "2483de2c1be025f7918ab1e69d9063278a84b1df773fda31a338f2b4e5f091c4",
+        "24b5f337c9431f531ada38239d16fd7af5bf6a7892a01be5f49f591b32a78edb",
+        "299a425dc114384c668a6b26d995d8144359b7b247207c34b14951c42e3dfb9b",
+        "33a7cea6aae72f02b1a7f294cc98a4a0c315d17b93d3390e22d71b168ea76f15",
+        "3ada17dbeb8b7122f1e96f8041cdd0db60728885c43c217ef82047421884b39b",
+        "45ca94f97fcc202fca42ab95b444a670601548a08b7f64cc6125471643d2c8ae",
+        "46869bb5bc7ca6b86d6b67a48cfe3dcfb1cd73f9802387a40fd4b5f589ca7c86",
+        "48abe437155d58189245028b732016d4b5db09bdaebd6981c3baa86498b40fd0",
+        "4f20e7c3581291b5dde93492e4f8aa9b0e77f20621714179cc8771294cc71b05",
+        "5363387e5b47ea3c383768136aab6da566d92ce86fac50836f6cd8dd6da9c1fb",
+        "5596dc5a6956992c9b29907fb1a44a777807f895becace6e59d4a7b881add3b3",
+        "585dc788768f6100b762e4560a88ee517ded5f0939945b549934f1dfd16aa732",
+        "58f7255329bbb33f46a5008db5d4a41d9c04cee4a039246b91bbfd2c4f5c9d17",
+        "598008e863774eedfed2fb29988a637aa733aefb69502615173fb1a73c7d7538",
+        "6218e81e3959d049371c0d55ed7131476433c7f02457fa16fe442c05a23ec167",
+        "69ac3fe3cd39bb5a8ebfdaf23415cbc8401f20ee6bddec17fafe2d6864b8d3ac",
+        "6c9d514df35adfe1104dff1db9e6a44de0fab288b8cef0ea8a3cc446cfb594d7",
+        "6ed3d0ed29588b080bef669fb819c5077933da8f99fbba14c09b9a93330179e1",
+        "71929eee06347f82bc0ae760216485e4ce206ab72d27c72e0d1f4a876eed7852",
+        "7c25978d1439164743299e81c2335ff7c3f6c7dc596be22d5bce8f421c70f459",
+        "7d74d900c088644de659cf778a4198b3c16bb4080cda62abba95f5b88f84b041",
+        "7e37b7b21bda9371770f6c2d14c7bbf4410122789a9aa35f7d29674aaf3d7b44",
+        "8078db247589264b6b987eaade4d260fd50f8eda19b92749c329799e9b4005df",
+        "80e8b0f338d0294de3f87e56e8a4bebcc40330c3b04c2879d25f8e7c81beb078",
+        "887a049a7b60fe202f031880c802425bf3ae120deed6dc313361f848b38ce113",
+        "99209e1a2c885ef12e9d7b4a0aea0b9285f9b32ec0dffcc63f68441a8d3cd7f9",
+        "a51700b915d9a6672725c2e258fbd2e51afcc85d350e9f76b263f62b8d83d4ec",
+        "ac1e6e2db058801158bcac922552811d15b88eb9cdcf183e2ce74e2b3e2e5b14",
+        "ac98e9b4bd03c09b4c4b9f18a192b305d798bc55ed1d81a7ca25dbaea4f7989a",
+        "b120a38d7f4dffc3880aa87ebfc76294c69b8c64863cbffbd92cf947a0312fcf",
+        "b4e30748cdf6b565855a1a2a09061af171253f2fd68eddefc3ac3b4b48be907d",
+        "b871426ef794f3841acf859345f4592e76d686b16b93cda7aa499cff19eaecc3",
+        "ba38264c158bc38d90d1817dc4b143de1052cdf00b52baf49e272911a6fd7aaa",
+        "bce1aa97d9fe2dc631b29c743c820cc618ebea143d23af7b457a36bd93f68bee",
+        "c506aec6ce23a5ca0185c185d362fc00c799766c03bcf2030a9d61bbedc001b0",
+        "cbc39301a46806fedb203912d4b067905fd194cb21a731fcb66fdd22e484f246",
+        "d026ccba7e228ab07daf39b7c84fe064cba79d19e02b8274705f126238b65677",
+        "d717a9f22d14ed611ca57845e377b645c0a69d50e3fd959754353cb4515e5bed",
+        "d80db7b22a7a18f87034a95b2c8b867699bcdc112ec48ff567b2a4676b06c2b0",
+        "da6e9103c69e54aa2760ab1524a330ca7cee7d12490fe299500cbf60b30c5e4a",
+        "dda452a6ecf1692d581daf7403d70ab77c2fb434f84c68f576b94ff79a182935",
+        "ddcb964b97fc7437c3cc87bc5687737060b5546d69ddc55ca01889cb93224ad2",
+        "de404a3c04391869939bbc6e325fdf52a703bd2d5a3c377106dc3abba8cc2a4a",
+        "de6a1931c64caf550feaa8d1c51d78ac66b56b922793f1075c6897d8e3b785f2",
+        "e267f23d45491cff8793de03f3cfbd40bfff8734d8bcc4bd73774930bdb9b39c",
+        "e5e795c7a966dfe832f619f11fe4b8134758c5fcdbe2e1500c1ef2854c39c746",
+        "e6fc453acf6d65f87051422ab0cdd66b8502d9b885edf8afaa6f7806cbbb2705",
+        "e7f2fa0c976407899d4ec05476e6b003b7fe470e391d2e803b62a80b8cef6ac0",
+        "f040ec75c8e543c1d8bcb87f5c5fe9cac986704cac5c5e351563ba2aba50e2d4",
+        "f9da12bddb49515fc78b61893e471c9366b5dcaa6ba24ce0e5d7d5d038e1eaae",
+        "fd563bae57d0d13aa866b3089126b26fb29d77e5dfcf01ff1a35cba5e2f2f2c9",
+        "ff69b0e6a65cfb9454323c96f75dcb1d1e7dc3a38e00d29c2fe5c6eee4d5419f"
+      ],
+      "validation_demos": [
+        "0c1824eecac138f35f26aae024fbac884481c7292f04ced2baefe5683ba11683",
+        "1262d9a0bede3667447a3b39e142f09307d49774f9c699ce43539d491d99836a",
+        "184aecfc977a68c86aa4ddb0aae8d9487678252366114ad9c8392d144a771cc4",
+        "2cfa3c32e79451075651c712d37fe6b1b723b8e17f0ff54bc10e9a44d333c2d6",
+        "30380cba6f7d9a9905e92d52c20372181caa82b84dae9ee1e8804a8992cd823b",
+        "9019e9ee6cdeee54d93a73625620f3372ee55b8560240b6381f67fdb84676cbb",
+        "902bbd90d6f2acb9129b88e8507b988777ea6dea564e1bd95ce3d0047d366a8c",
+        "ae3591f4c56d2f78d82d88aa4920409fc936277785097163029ea303354adfc6",
+        "aff411f36e361dcbdac9b8da4bbc5750bd638c5e292bafa67838b3abeb4ae3a0",
+        "b246663b653037dbdb8c393a31fe8133fa20568a369df05fcab276f3ec994847",
+        "c1470a95f0203eb33c275fa19f6dd34eb7f639bd5bfb470f51ae116edca70852",
+        "c20f551ef270bd343dd359e671d1c2349eb767b7535a8a4bb2d273b886ea2652",
+        "c2462aa9665861d5a4d77cc1a8f16ac71ac95f5748e5cff06f59657a308c3fa6",
+        "d97eb07a1dd396968ec8e70927b5e9c734939e48a32eb357aac39a127a78a4fc",
+        "f165599643ae4a6f49a27291ad21591fd9227f2155e8326ef6e736dc4bedb235",
+        "f41c5f657c11cf9443b2bd68d34fe5b3fa684a38e2d8d495ee26b4cf3e0dc7ec"
+      ],
+      "validation": {
+        "accuracy": 0.7323478534360749,
+        "brier": 0.1671830415725708,
+        "round_weighted_accuracy": 0.7545233930967998,
+        "round_weighted_brier": 0.1547865488574497,
+        "log_loss": 0.49006375670433044,
+        "roc_auc": 0.8324424661209767,
+        "confusion_matrix": [
+          [
+            1808,
+            1003
+          ],
+          [
+            699,
+            2849
+          ]
+        ],
+        "class_order": [
+          "T",
+          "CT"
+        ],
+        "classification_report": {
+          "T": {
+            "precision": 0.7211806940566414,
+            "recall": 0.6431874777659196,
+            "f1-score": 0.6799548702519744,
+            "support": 2811.0
+          },
+          "CT": {
+            "precision": 0.7396157840083074,
+            "recall": 0.8029875986471251,
+            "f1-score": 0.77,
+            "support": 3548.0
+          },
+          "accuracy": 0.7323478534360749,
+          "macro avg": {
+            "precision": 0.7303982390324744,
+            "recall": 0.7230875382065223,
+            "f1-score": 0.7249774351259872,
+            "support": 6359.0
+          },
+          "weighted avg": {
+            "precision": 0.7314665407540012,
+            "recall": 0.7323478534360749,
+            "f1-score": 0.7301954930458091,
+            "support": 6359.0
+          }
+        },
+        "states": 6359,
+        "demos": 16,
+        "rounds": 356,
+        "calibration_bins": [
+          {
+            "bin": 0,
+            "lower": 0.0,
+            "upper": 0.1,
+            "states": 981,
+            "mean_probability": 0.027748609948917563,
+            "observed_frequency": 0.047910295616717634
+          },
+          {
+            "bin": 1,
+            "lower": 0.1,
+            "upper": 0.2,
+            "states": 363,
+            "mean_probability": 0.14925390789824083,
+            "observed_frequency": 0.26170798898071623
+          },
+          {
+            "bin": 2,
+            "lower": 0.2,
+            "upper": 0.3,
+            "states": 324,
+            "mean_probability": 0.2518772298907056,
+            "observed_frequency": 0.39197530864197533
+          },
+          {
+            "bin": 3,
+            "lower": 0.3,
+            "upper": 0.4,
+            "states": 314,
+            "mean_probability": 0.3510182338535406,
+            "observed_frequency": 0.44904458598726116
+          },
+          {
+            "bin": 4,
+            "lower": 0.4,
+            "upper": 0.5,
+            "states": 525,
+            "mean_probability": 0.45299935573623296,
+            "observed_frequency": 0.5504761904761905
+          },
+          {
+            "bin": 5,
+            "lower": 0.5,
+            "upper": 0.6,
+            "states": 670,
+            "mean_probability": 0.5530313451788319,
+            "observed_frequency": 0.5477611940298508
+          },
+          {
+            "bin": 6,
+            "lower": 0.6,
+            "upper": 0.7,
+            "states": 694,
+            "mean_probability": 0.6484169750460974,
+            "observed_frequency": 0.5878962536023055
+          },
+          {
+            "bin": 7,
+            "lower": 0.7,
+            "upper": 0.8,
+            "states": 494,
+            "mean_probability": 0.7501725705287717,
+            "observed_frequency": 0.597165991902834
+          },
+          {
+            "bin": 8,
+            "lower": 0.8,
+            "upper": 0.9,
+            "states": 530,
+            "mean_probability": 0.8501685457409552,
+            "observed_frequency": 0.7566037735849057
+          },
+          {
+            "bin": 9,
+            "lower": 0.9,
+            "upper": 1.0,
+            "states": 1464,
+            "mean_probability": 0.9677114700440501,
+            "observed_frequency": 0.9412568306010929
+          }
+        ]
+      },
+      "training": {
+        "accuracy": 0.797219752687303,
+        "brier": 0.13532334566116333,
+        "round_weighted_accuracy": 0.8103321978438952,
+        "round_weighted_brier": 0.12774705472095654,
+        "log_loss": 0.40808969736099243,
+        "roc_auc": 0.8880381186158909,
+        "confusion_matrix": [
+          [
+            8207,
+            3277
+          ],
+          [
+            1741,
+            11521
+          ]
+        ],
+        "class_order": [
+          "T",
+          "CT"
+        ],
+        "classification_report": {
+          "T": {
+            "precision": 0.8249899477281866,
+            "recall": 0.7146464646464646,
+            "f1-score": 0.7658641284061217,
+            "support": 11484.0
+          },
+          "CT": {
+            "precision": 0.7785511555615624,
+            "recall": 0.8687226662645151,
+            "f1-score": 0.8211689237348538,
+            "support": 13262.0
+          },
+          "accuracy": 0.797219752687303,
+          "macro avg": {
+            "precision": 0.8017705516448745,
+            "recall": 0.7916845654554898,
+            "f1-score": 0.7935165260704877,
+            "support": 24746.0
+          },
+          "weighted avg": {
+            "precision": 0.8001022381301195,
+            "recall": 0.797219752687303,
+            "f1-score": 0.7955033507309276,
+            "support": 24746.0
+          }
+        },
+        "states": 24746,
+        "demos": 60,
+        "rounds": 1365,
+        "calibration_bins": [
+          {
+            "bin": 0,
+            "lower": 0.0,
+            "upper": 0.1,
+            "states": 4372,
+            "mean_probability": 0.027297935642928296,
+            "observed_frequency": 0.021957913998170174
+          },
+          {
+            "bin": 1,
+            "lower": 0.1,
+            "upper": 0.2,
+            "states": 1270,
+            "mean_probability": 0.1466417203092669,
+            "observed_frequency": 0.13385826771653545
+          },
+          {
+            "bin": 2,
+            "lower": 0.2,
+            "upper": 0.3,
+            "states": 1083,
+            "mean_probability": 0.24857559094303533,
+            "observed_frequency": 0.22068328716528163
+          },
+          {
+            "bin": 3,
+            "lower": 0.3,
+            "upper": 0.4,
+            "states": 1250,
+            "mean_probability": 0.3525364942312241,
+            "observed_frequency": 0.3488
+          },
+          {
+            "bin": 4,
+            "lower": 0.4,
+            "upper": 0.5,
+            "states": 1973,
+            "mean_probability": 0.4528871570905936,
+            "observed_frequency": 0.40547389761784086
+          },
+          {
+            "bin": 5,
+            "lower": 0.5,
+            "upper": 0.6,
+            "states": 2899,
+            "mean_probability": 0.552553094268133,
+            "observed_frequency": 0.5391514315281132
+          },
+          {
+            "bin": 6,
+            "lower": 0.6,
+            "upper": 0.7,
+            "states": 2721,
+            "mean_probability": 0.6474569828490131,
+            "observed_frequency": 0.6725468577728776
+          },
+          {
+            "bin": 7,
+            "lower": 0.7,
+            "upper": 0.8,
+            "states": 2101,
+            "mean_probability": 0.7482979453103648,
+            "observed_frequency": 0.7410756782484531
+          },
+          {
+            "bin": 8,
+            "lower": 0.8,
+            "upper": 0.9,
+            "states": 1988,
+            "mean_probability": 0.8509842330361276,
+            "observed_frequency": 0.8324949698189135
+          },
+          {
+            "bin": 9,
+            "lower": 0.9,
+            "upper": 1.0,
+            "states": 5089,
+            "mean_probability": 0.9679528072836545,
+            "observed_frequency": 0.9660051090587541
+          }
+        ]
+      },
+      "artifacts": {
+        "feature_schema.json": "6feea9bc649ada9794668c4f71336008a3de9f33fed933fb225d57e99c5c54d5",
+        "model.keras": "64cc80b5f93c033ccc9a826c4410391ce2dbe7b7a3584ad7b65345eaedcb79b5",
+        "state_scaler.npz": "7032c6c56eacefaf22a1e549c19019b471ded1869eefcf05e1daefa811325d64",
+        "training_history.json": "0d411fddb60a9d8c39a38fb1955033532b8d29b4a957c8a70600f71194a891b2",
+        "train_predictions.parquet": "4f6f121f4dd6f4ae11854b803fa7ea29afb9437c1cf340249e52f16cdce3ebce",
+        "validation_predictions.parquet": "946554edbc367244f9cf956cf998d1fecff7416fd82f9a3467db07ce6566f163"
+      }
+    },
+    {
+      "fold": 5,
+      "fit_demos": [
+        "04f26f0f092f24fd13e7939dc56e72a3783a61872500b97b09810ed5a2363697",
+        "0bab36ad9a5d715bc8e2f6be5cb702af500c3fede17e0f2d291b28bf4a003e73",
+        "0c1824eecac138f35f26aae024fbac884481c7292f04ced2baefe5683ba11683",
+        "0f2f25fa30ba9bf71c465181e6122434e9980b6b2d006efa584b1eb8675d0e94",
+        "1262d9a0bede3667447a3b39e142f09307d49774f9c699ce43539d491d99836a",
+        "127aa9a2157bcbe1172e829d82f12a36987b4f5d7713165ba44591499d2b4344",
+        "14d1a0cb370491dd916d1f0a295dabe33eace6c3cde6f4e14344baadeb096c67",
+        "184aecfc977a68c86aa4ddb0aae8d9487678252366114ad9c8392d144a771cc4",
+        "209b14455b796c43cacf327d9948c1a06973ae17c6940c23ba2a773fcab44e55",
+        "24b5f337c9431f531ada38239d16fd7af5bf6a7892a01be5f49f591b32a78edb",
+        "299a425dc114384c668a6b26d995d8144359b7b247207c34b14951c42e3dfb9b",
+        "2cfa3c32e79451075651c712d37fe6b1b723b8e17f0ff54bc10e9a44d333c2d6",
+        "30380cba6f7d9a9905e92d52c20372181caa82b84dae9ee1e8804a8992cd823b",
+        "33a7cea6aae72f02b1a7f294cc98a4a0c315d17b93d3390e22d71b168ea76f15",
+        "3ada17dbeb8b7122f1e96f8041cdd0db60728885c43c217ef82047421884b39b",
+        "45ca94f97fcc202fca42ab95b444a670601548a08b7f64cc6125471643d2c8ae",
+        "46869bb5bc7ca6b86d6b67a48cfe3dcfb1cd73f9802387a40fd4b5f589ca7c86",
+        "48abe437155d58189245028b732016d4b5db09bdaebd6981c3baa86498b40fd0",
+        "5363387e5b47ea3c383768136aab6da566d92ce86fac50836f6cd8dd6da9c1fb",
+        "5596dc5a6956992c9b29907fb1a44a777807f895becace6e59d4a7b881add3b3",
+        "585dc788768f6100b762e4560a88ee517ded5f0939945b549934f1dfd16aa732",
+        "58f7255329bbb33f46a5008db5d4a41d9c04cee4a039246b91bbfd2c4f5c9d17",
+        "6218e81e3959d049371c0d55ed7131476433c7f02457fa16fe442c05a23ec167",
+        "69ac3fe3cd39bb5a8ebfdaf23415cbc8401f20ee6bddec17fafe2d6864b8d3ac",
+        "6c9d514df35adfe1104dff1db9e6a44de0fab288b8cef0ea8a3cc446cfb594d7",
+        "71929eee06347f82bc0ae760216485e4ce206ab72d27c72e0d1f4a876eed7852",
+        "7c25978d1439164743299e81c2335ff7c3f6c7dc596be22d5bce8f421c70f459",
+        "7e37b7b21bda9371770f6c2d14c7bbf4410122789a9aa35f7d29674aaf3d7b44",
+        "80e8b0f338d0294de3f87e56e8a4bebcc40330c3b04c2879d25f8e7c81beb078",
+        "887a049a7b60fe202f031880c802425bf3ae120deed6dc313361f848b38ce113",
+        "9019e9ee6cdeee54d93a73625620f3372ee55b8560240b6381f67fdb84676cbb",
+        "902bbd90d6f2acb9129b88e8507b988777ea6dea564e1bd95ce3d0047d366a8c",
+        "99209e1a2c885ef12e9d7b4a0aea0b9285f9b32ec0dffcc63f68441a8d3cd7f9",
+        "a51700b915d9a6672725c2e258fbd2e51afcc85d350e9f76b263f62b8d83d4ec",
+        "ac98e9b4bd03c09b4c4b9f18a192b305d798bc55ed1d81a7ca25dbaea4f7989a",
+        "ae3591f4c56d2f78d82d88aa4920409fc936277785097163029ea303354adfc6",
+        "aff411f36e361dcbdac9b8da4bbc5750bd638c5e292bafa67838b3abeb4ae3a0",
+        "b120a38d7f4dffc3880aa87ebfc76294c69b8c64863cbffbd92cf947a0312fcf",
+        "b246663b653037dbdb8c393a31fe8133fa20568a369df05fcab276f3ec994847",
+        "b4e30748cdf6b565855a1a2a09061af171253f2fd68eddefc3ac3b4b48be907d",
+        "b871426ef794f3841acf859345f4592e76d686b16b93cda7aa499cff19eaecc3",
+        "ba38264c158bc38d90d1817dc4b143de1052cdf00b52baf49e272911a6fd7aaa",
+        "c1470a95f0203eb33c275fa19f6dd34eb7f639bd5bfb470f51ae116edca70852",
+        "c20f551ef270bd343dd359e671d1c2349eb767b7535a8a4bb2d273b886ea2652",
+        "c2462aa9665861d5a4d77cc1a8f16ac71ac95f5748e5cff06f59657a308c3fa6",
+        "c506aec6ce23a5ca0185c185d362fc00c799766c03bcf2030a9d61bbedc001b0",
+        "cbc39301a46806fedb203912d4b067905fd194cb21a731fcb66fdd22e484f246",
+        "d717a9f22d14ed611ca57845e377b645c0a69d50e3fd959754353cb4515e5bed",
+        "d80db7b22a7a18f87034a95b2c8b867699bcdc112ec48ff567b2a4676b06c2b0",
+        "d97eb07a1dd396968ec8e70927b5e9c734939e48a32eb357aac39a127a78a4fc",
+        "de404a3c04391869939bbc6e325fdf52a703bd2d5a3c377106dc3abba8cc2a4a",
+        "de6a1931c64caf550feaa8d1c51d78ac66b56b922793f1075c6897d8e3b785f2",
+        "e267f23d45491cff8793de03f3cfbd40bfff8734d8bcc4bd73774930bdb9b39c",
+        "e5e795c7a966dfe832f619f11fe4b8134758c5fcdbe2e1500c1ef2854c39c746",
+        "e6fc453acf6d65f87051422ab0cdd66b8502d9b885edf8afaa6f7806cbbb2705",
+        "f165599643ae4a6f49a27291ad21591fd9227f2155e8326ef6e736dc4bedb235",
+        "f41c5f657c11cf9443b2bd68d34fe5b3fa684a38e2d8d495ee26b4cf3e0dc7ec",
+        "fd563bae57d0d13aa866b3089126b26fb29d77e5dfcf01ff1a35cba5e2f2f2c9",
+        "ff69b0e6a65cfb9454323c96f75dcb1d1e7dc3a38e00d29c2fe5c6eee4d5419f"
+      ],
+      "validation_demos": [
+        "0018a3e5b214c682c606b6ece03d2dbd07ebef5e7ead5e8227996f5856f73224",
+        "016036e5b8c3b9229d9e09adfeeef958fd911d6e1bad54c006fa757beeda023a",
+        "2483de2c1be025f7918ab1e69d9063278a84b1df773fda31a338f2b4e5f091c4",
+        "4f20e7c3581291b5dde93492e4f8aa9b0e77f20621714179cc8771294cc71b05",
+        "598008e863774eedfed2fb29988a637aa733aefb69502615173fb1a73c7d7538",
+        "6ed3d0ed29588b080bef669fb819c5077933da8f99fbba14c09b9a93330179e1",
+        "7d74d900c088644de659cf778a4198b3c16bb4080cda62abba95f5b88f84b041",
+        "8078db247589264b6b987eaade4d260fd50f8eda19b92749c329799e9b4005df",
+        "ac1e6e2db058801158bcac922552811d15b88eb9cdcf183e2ce74e2b3e2e5b14",
+        "bce1aa97d9fe2dc631b29c743c820cc618ebea143d23af7b457a36bd93f68bee",
+        "d026ccba7e228ab07daf39b7c84fe064cba79d19e02b8274705f126238b65677",
+        "da6e9103c69e54aa2760ab1524a330ca7cee7d12490fe299500cbf60b30c5e4a",
+        "dda452a6ecf1692d581daf7403d70ab77c2fb434f84c68f576b94ff79a182935",
+        "ddcb964b97fc7437c3cc87bc5687737060b5546d69ddc55ca01889cb93224ad2",
+        "e7f2fa0c976407899d4ec05476e6b003b7fe470e391d2e803b62a80b8cef6ac0",
+        "f040ec75c8e543c1d8bcb87f5c5fe9cac986704cac5c5e351563ba2aba50e2d4",
+        "f9da12bddb49515fc78b61893e471c9366b5dcaa6ba24ce0e5d7d5d038e1eaae"
+      ],
+      "validation": {
+        "accuracy": 0.7632640397145517,
+        "brier": 0.15630760788917542,
+        "round_weighted_accuracy": 0.7802677304776655,
+        "round_weighted_brier": 0.14415432291517247,
+        "log_loss": 0.47155970335006714,
+        "roc_auc": 0.8519600675184276,
+        "confusion_matrix": [
+          [
+            2057,
+            1010
+          ],
+          [
+            516,
+            2863
+          ]
+        ],
+        "class_order": [
+          "T",
+          "CT"
+        ],
+        "classification_report": {
+          "T": {
+            "precision": 0.7994558880684026,
+            "recall": 0.6706879686990544,
+            "f1-score": 0.7294326241134752,
+            "support": 3067.0
+          },
+          "CT": {
+            "precision": 0.7392202427059127,
+            "recall": 0.8472920982539213,
+            "f1-score": 0.7895752895752896,
+            "support": 3379.0
+          },
+          "accuracy": 0.7632640397145517,
+          "macro avg": {
+            "precision": 0.7693380653871577,
+            "recall": 0.7589900334764879,
+            "f1-score": 0.7595039568443824,
+            "support": 6446.0
+          },
+          "weighted avg": {
+            "precision": 0.7678802992257322,
+            "recall": 0.7632640397145517,
+            "f1-score": 0.7609594727941255,
+            "support": 6446.0
+          }
+        },
+        "states": 6446,
+        "demos": 17,
+        "rounds": 361,
+        "calibration_bins": [
+          {
+            "bin": 0,
+            "lower": 0.0,
+            "upper": 0.1,
+            "states": 1173,
+            "mean_probability": 0.026097219767520715,
+            "observed_frequency": 0.03751065643648764
+          },
+          {
+            "bin": 1,
+            "lower": 0.1,
+            "upper": 0.2,
+            "states": 344,
+            "mean_probability": 0.14528668862442637,
+            "observed_frequency": 0.22674418604651161
+          },
+          {
+            "bin": 2,
+            "lower": 0.2,
+            "upper": 0.3,
+            "states": 314,
+            "mean_probability": 0.24790312663005415,
+            "observed_frequency": 0.23885350318471338
+          },
+          {
+            "bin": 3,
+            "lower": 0.3,
+            "upper": 0.4,
+            "states": 338,
+            "mean_probability": 0.3543304103542362,
+            "observed_frequency": 0.3757396449704142
+          },
+          {
+            "bin": 4,
+            "lower": 0.4,
+            "upper": 0.5,
+            "states": 404,
+            "mean_probability": 0.45345394003509293,
+            "observed_frequency": 0.4752475247524752
+          },
+          {
+            "bin": 5,
+            "lower": 0.5,
+            "upper": 0.6,
+            "states": 707,
+            "mean_probability": 0.5542049451798327,
+            "observed_frequency": 0.5558698727015559
+          },
+          {
+            "bin": 6,
+            "lower": 0.6,
+            "upper": 0.7,
+            "states": 798,
+            "mean_probability": 0.6479097784760602,
+            "observed_frequency": 0.6127819548872181
+          },
+          {
+            "bin": 7,
+            "lower": 0.7,
+            "upper": 0.8,
+            "states": 541,
+            "mean_probability": 0.7485938579009332,
+            "observed_frequency": 0.6894639556377079
+          },
+          {
+            "bin": 8,
+            "lower": 0.8,
+            "upper": 0.9,
+            "states": 567,
+            "mean_probability": 0.8504039391848986,
+            "observed_frequency": 0.7883597883597884
+          },
+          {
+            "bin": 9,
+            "lower": 0.9,
+            "upper": 1.0,
+            "states": 1260,
+            "mean_probability": 0.9677457490610698,
+            "observed_frequency": 0.9214285714285714
+          }
+        ]
+      },
+      "training": {
+        "accuracy": 0.7868526704245914,
+        "brier": 0.13932549953460693,
+        "round_weighted_accuracy": 0.8018401441373479,
+        "round_weighted_brier": 0.13110163558681068,
+        "log_loss": 0.41740646958351135,
+        "roc_auc": 0.8809491217391919,
+        "confusion_matrix": [
+          [
+            7628,
+            3600
+          ],
+          [
+            1656,
+            11775
+          ]
+        ],
+        "class_order": [
+          "T",
+          "CT"
+        ],
+        "classification_report": {
+          "T": {
+            "precision": 0.8216286083584662,
+            "recall": 0.6793729960812255,
+            "f1-score": 0.7437597503900156,
+            "support": 11228.0
+          },
+          "CT": {
+            "precision": 0.7658536585365854,
+            "recall": 0.8767031494304222,
+            "f1-score": 0.8175380129139762,
+            "support": 13431.0
+          },
+          "accuracy": 0.7868526704245914,
+          "macro avg": {
+            "precision": 0.7937411334475257,
+            "recall": 0.7780380727558238,
+            "f1-score": 0.7806488816519959,
+            "support": 24659.0
+          },
+          "weighted avg": {
+            "precision": 0.7912497060892063,
+            "recall": 0.7868526704245914,
+            "f1-score": 0.783944504190223,
+            "support": 24659.0
+          }
+        },
+        "states": 24659,
+        "demos": 59,
+        "rounds": 1360,
+        "calibration_bins": [
+          {
+            "bin": 0,
+            "lower": 0.0,
+            "upper": 0.1,
+            "states": 4111,
+            "mean_probability": 0.025938036038752946,
+            "observed_frequency": 0.023595232303575773
+          },
+          {
+            "bin": 1,
+            "lower": 0.1,
+            "upper": 0.2,
+            "states": 1225,
+            "mean_probability": 0.14694920098903227,
+            "observed_frequency": 0.14285714285714285
+          },
+          {
+            "bin": 2,
+            "lower": 0.2,
+            "upper": 0.3,
+            "states": 1056,
+            "mean_probability": 0.2490595281970772,
+            "observed_frequency": 0.26515151515151514
+          },
+          {
+            "bin": 3,
+            "lower": 0.3,
+            "upper": 0.4,
+            "states": 1142,
+            "mean_probability": 0.35248149571297677,
+            "observed_frequency": 0.33887915936952717
+          },
+          {
+            "bin": 4,
+            "lower": 0.4,
+            "upper": 0.5,
+            "states": 1750,
+            "mean_probability": 0.45556776463985443,
+            "observed_frequency": 0.4097142857142857
+          },
+          {
+            "bin": 5,
+            "lower": 0.5,
+            "upper": 0.6,
+            "states": 2910,
+            "mean_probability": 0.5535143861041446,
+            "observed_frequency": 0.5123711340206185
+          },
+          {
+            "bin": 6,
+            "lower": 0.6,
+            "upper": 0.7,
+            "states": 3216,
+            "mean_probability": 0.6485287318960647,
+            "observed_frequency": 0.6638681592039801
+          },
+          {
+            "bin": 7,
+            "lower": 0.7,
+            "upper": 0.8,
+            "states": 2161,
+            "mean_probability": 0.7490112074874496,
+            "observed_frequency": 0.7255900046274872
+          },
+          {
+            "bin": 8,
+            "lower": 0.8,
+            "upper": 0.9,
+            "states": 2150,
+            "mean_probability": 0.8496448881958806,
+            "observed_frequency": 0.8302325581395349
+          },
+          {
+            "bin": 9,
+            "lower": 0.9,
+            "upper": 1.0,
+            "states": 4938,
+            "mean_probability": 0.9674061504077602,
+            "observed_frequency": 0.9712434183880113
+          }
+        ]
+      },
+      "artifacts": {
+        "feature_schema.json": "6feea9bc649ada9794668c4f71336008a3de9f33fed933fb225d57e99c5c54d5",
+        "model.keras": "5c458c4fd08fc1697a6bbc65da13d8e1f9e41a3122ea2a738eb800a8d9f40377",
+        "state_scaler.npz": "03142101c24c5b4fbc5258db10545f6921eb628e8d0af4b1ea0d4b7d635fe181",
+        "training_history.json": "4713a587639fa9aa99c215b21bc0ea4afd867dbd8a3df11145fa077b6dac81b7",
+        "train_predictions.parquet": "2abfa74b942d419b096550e551ed4991bc8a7c26f34ad04ac8f7264a8b1a23de",
+        "validation_predictions.parquet": "93d9e80bbb39db28567fee398e64d232d55eb9936eb5a26fb10346676d9eb2fa"
+      }
+    }
+  ],
+  "elapsed_seconds": 17.235000000000582,
+  "monitoring_inference_performed": false,
+  "artifacts": {
+    "feature_schema.json": "6feea9bc649ada9794668c4f71336008a3de9f33fed933fb225d57e99c5c54d5",
+    "model.keras": "50aaaf4a637b9473d52c354b56b7c270764fba3eaf89ec164adb7d6ac1895caf",
+    "state_scaler.npz": "8ceddf7c924072fdf49fdc3167ca6a37f4e80d668d6b65538ae11a14d20651e8",
+    "training_history.json": "c750d083819468d41004d161186a0261bd52bb2ca80ac9f417175afdca75bd46",
+    "train_predictions.parquet": "5db3eec9a78e5baaaa76a6fa7c9ccdabbe75b4b0d596855c49bff928f488b025",
+    "validation_predictions.parquet": "0641718b6e5f251b1f844541f485954b82cace15e836f633100792a3b34f2799"
+  }
+}

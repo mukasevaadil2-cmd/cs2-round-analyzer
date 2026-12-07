@@ -1,0 +1,16 @@
+{
+  "slot": 0,
+  "filename": "2393230__mouz-vs-aurora-m2-mirage.dem",
+  "source_sha256": "ae3591f4c56d2f78d82d88aa4920409fc936277785097163029ea303354adfc6",
+  "status": "accepted",
+  "header": {
+    "build_num": 10752,
+    "map_name": "de_mirage",
+    "playback_ticks": 181207,
+    "playback_time": 2831.359375
+  },
+  "complete_round_count": 21,
+  "states": 390,
+  "rounds": 21,
+  "players": 3900
+}
